@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
-<script src="i18n-ja-auto.js?v=0ab2d1b8"></script><script src="i18n-ja.js?v=0ab2d1b8"></script><script src="i18n.js?v=0ab2d1b8"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-ja-auto.js?v=ab335000"></script><script src="i18n-ja.js?v=ab335000"></script><script src="i18n.js?v=ab335000"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1342,8 +1342,19 @@ function stayHint() {
 /* 11/25 동우님 피드백 '숙소 주소 검색이 안 된다': 숙소 칸 = 이름·주소·구글 지도 링크.
    링크 → 좌표를 바로 읽음(짧은 링크는 서버 /unlink로 풀기) · 주소·이름 → 서버 /addr(한국 = 카카오, 일본어 주소 = 도쿄대 CSIS) → 고르면 좌표.
    좌표가 있으면 엔진이 가장 가까운 장소의 동네에서 출발·복귀(gen.js nearCl). 그냥 적기만 해도 전처럼 글자로 동네를 찾음 */
-const llFromUrl = s => { const m = String(s).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || String(s).match(/[?&](?:q|query|ll|center|destination|daddr)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i) || String(s).match(/@(-?\d+\.\d+),(-?\d+\.\d+)/); return m ? [+m[1], +m[2]] : null; };
+/* 11/30 전도시 시험: 한국 장소 공유 링크는 풀어도 좌표(!3d·@)가 없고 플러스 코드(!20s8Q99H244+946)만 있음 → 오픈 로케이션 코드(공개 알고리즘, github.com/google/open-location-code, Apache-2.0)로 좌표 · 구글 호출 없음 */
+const OLC_A = '23456789CFGHJMPQRVWX', olcLL = s => { const c = String(s).replace(/%2B|\+/i, '').toUpperCase(); if (c.length < 10 || c.length > 15 || [...c].some(x => !OLC_A.includes(x))) return null; let la = -90, ln = -180, r = 20; for (let i = 0; i < 10; i += 2) { la += OLC_A.indexOf(c[i]) * r; ln += OLC_A.indexOf(c[i + 1]) * r; if (i < 8) r /= 20; } let a = r, b = r; for (const x of c.slice(10)) { a /= 5; b /= 4; const k = OLC_A.indexOf(x); la += Math.floor(k / 4) * a; ln += (k % 4) * b; } return [+(la + a / 2).toFixed(7), +(ln + b / 2).toFixed(7)]; };
+const llFromUrl = s => { const m = String(s).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || String(s).match(/[?&](?:q|query|ll|center|destination|daddr)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i) || String(s).match(/@(-?\d+\.\d+),(-?\d+\.\d+)/); if (m) return [+m[1], +m[2]]; const p = String(s).match(/!20s([23456789CFGHJMPQRVWX]{8}(?:\+|%2B)[23456789CFGHJMPQRVWX]{2,3})/i); return p ? olcLL(p[1]) : null; };
 const nameFromUrl = s => { const m = String(s).match(/\/maps\/place\/([^/@?]+)/); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (_) { return ''; } };
+/* 11/30 동우님 '공유 링크면 장소 제목만': 폰 앱 공유 링크는 풀면 /maps/place/이름,+주소/data=…(좌표 없음) → 이름 / 주소로 나눔.
+   쉼표(、)로 자른 조각 중 두 번째부터 숫자·〒가 든 첫 조각 = 주소 시작(이름에 쉼표가 있어도 그대로). 주소가 없으면 { name: 전체, q: '' } */
+const ADR_SEG = /\d|〒|丁目|番地|駅|[都道府県区市町村郡]$|Chome|Ward|City|Prefecture|District|Station|Entrance|Building|Bldg|-(ku|shi|gu|si|gun|do|ro|gil|daero)\b|[구시군읍면동로길층]$|^(일본|대한민국|Japan|Korea|South Korea|日本)$/i;   // 11/30: 주소 조각 표시(숫자·행정 단위·역·건물) — 'JR京都駅 Central Entrance'도 주소 쪽
+/* 11/30 동우님 실제 폰 링크(리치몬드 삿포로): '리치몬드호텔 삿포로오오도오리 4 Chome-4-1 Minami 2 Jonishi, Chuo Ward, …' — 이름과 주소 사이에 쉼표가 없음
+   → 첫 조각 안에서 주소가 시작하는 곳(〒 · 4 Chome · 4-1 · 249 Dongho-ro · 서울특별시 …)부터 주소 */
+const ADR_START = /\s(?=〒|\d+\s*Chome\b|\d+(?:-\d+)+(?:\s|$)|\d{1,5}\s+[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-(?:ro|gil|daero)\b|\d{1,5}\s+[A-Za-z]+(?:cho|machi|dori|ku)\b|[가-힣]+(?:특별시|광역시|특별자치시|특별자치도|도)\s|(?:北海道|東京都|京都府|大阪府|[^\s]{2,3}県)[^\s]*?[市区町村])/i;
+const linkSplit = s => { s = String(s || '').replace(/[‐-―−－]/g, '-').trim(); const p = s.split(/\s*[,、，]\s*/), i = p.findIndex((x, k) => k > 0 && ADR_SEG.test(x.trim()));
+  const m = p[0].match(ADR_START); if (m && m.index > 0) return { name: p[0].slice(0, m.index).trim(), q: [p[0].slice(m.index + 1)].concat(p.slice(1)).join(', ').trim() };   // 첫 조각 안에서 주소 시작
+  return i > 0 ? { name: p.slice(0, i).join(', ').trim(), q: p.slice(i).join(', ').trim() } : { name: s, q: '' }; };
 const urlIn = s => { const m = String(s).match(/https?:\/\/\S+/); return m ? m[0] : String(s).trim(); };   /* 11/25 동우님: 공유하기로 복사하면 링크 앞에 장소 이름이 붙어 올 수 있음 → 링크만 꺼냄 */
 const isMapLink = s => /^https?:\/\/\S*(google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)/i.test(String(s).trim());
 async function linkLL(s) {   // 구글 지도 링크 → { ll, name } (못 읽으면 null)
@@ -1355,9 +1366,9 @@ async function linkLL(s) {   // 구글 지도 링크 → { ll, name } (못 읽�
    한국 여행 = 카카오(/addr) 먼저 · 없으면 구글 / 일본 여행 = 일본어 주소면 CSIS(/addr) 먼저 · 그 밖엔 구글 */
 const jpOnly = s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7a3]/.test(s);
 const gSess = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
-async function placeFind(v, cc, sess) {   // → { list: [{ name, sub, ll? , gid? }], src: 'kakao'|'csis'|'google', off }
-  const lang = GLANG, A = a => ({ name: a.name || a.road || a.jibun, sub: a.name ? (a.road || a.jibun) : '', ll: [a.lat, a.lng] });
-  if (cc === 'kr' || jpOnly(v) || /\d{3}-\d{4}(?!\d)/.test(v)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(v) + '&cc=' + (cc === 'kr' ? 'kr' : 'jp')).then(r => r.json()); if (j && j.hint === 'ko') return { list: [], hint: 'ko' }; const L = ((j && j.list) || []).map(A); if (L.length) return { list: L, src: j.jp ? 'csis' : 'kakao' }; }
+async function placeFind(v, cc, sess, nm) {   // nm = 링크 속 장소 제목(주소를 못 찾으면 서버가 숙소 표에서 이름으로)   // → { list: [{ name, sub, ll? , gid? }], src: 'kakao'|'csis'|'google', off }
+  const lang = GLANG, A = a => ({ name: a.name || a.road || a.jibun, sub: a.name ? (a.road || a.jibun) : '', ll: [a.lat, a.lng], stay: a.stay || '', ...(a.stay ? { name: a.stay, sub: a.road || a.jibun || a.name } : {}) });   // 11/30 stay = 서버가 찾은 그 주소의 숙소 이름 → 후보에 숙소 이름 · 아래 주소
+  if (cc === 'kr' || jpOnly(v) || /\d{3}-\d{4}(?!\d)/.test(v)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(v) + '&cc=' + (cc === 'kr' ? 'kr' : 'jp') + (nm ? '&nm=' + encodeURIComponent(nm) : '')).then(r => r.json()); if (j && j.hint === 'ko') return { list: [], hint: 'ko' }; const L = ((j && j.list) || []).map(A); if (L.length) return { list: L, src: j.jp ? 'csis' : 'kakao', ov: L.some((_, i) => j.list[i].ov) }; }
   const g = await fetch(VZTR_API + '/gac?q=' + encodeURIComponent(v) + GDEV + '&s=' + sess + '&cc=' + cc + '&lang=' + lang).then(r => r.json());
   if (g && g.off) return { list: [], off: 1 };
   return { list: ((g && g.list) || []).map(x => ({ name: x.name, sub: x.sub, gid: x.id })), src: 'google' };
@@ -1366,6 +1377,7 @@ async function placeLL(x, sess) {   // 구글 후보 → 좌표 (세션 끝)
   if (x.ll) return x.ll; const j = await fetch(VZTR_API + '/gdet?id=' + encodeURIComponent(x.gid) + GDEV + '&s=' + sess + '&lang=' + GLANG).then(r => r.json());
   return j && isFinite(j.lat) ? [j.lat, j.lng] : null;
 }
+const OV_NOTE = '<p class="cr">숙소 이름 © <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a></p>';   // 11/30 Overture 숙소 이름 출처(CDLA-Permissive-2.0)
 const srcNote = s => s === 'csis' ? '<p class="cr"><a href="https://geocode.csis.u-tokyo.ac.jp/" target="_blank" rel="noopener">CSISシンプルジオコーディング実験を利用</a></p>' : s === 'google' ? '<p class="cr">Google Maps</p>' : '';
 /* 숙소 칸 공통: 이름·주소·지도 링크 → 후보 목록 → 고르면 onPick(이름, 좌표) */
 /* 11/26 동우님 폰 확인 #4·5·16: 주소로 고르면 이름이 주소 그대로라 가이드북에서 헷갈림 → 고른 뒤 '가이드북에 나올 이름' 칸(비우면 '○○ 숙소') */
@@ -1382,17 +1394,23 @@ function placeWire(inp, box, onType, onPick, onName, nm0) {
   const pick = (name, ll, addr) => { inp.value = name; box.hidden = true; N++; onPick(name, ll); if (onName) { onName(''); nb('', !!addr || looksAddr(name)); } };
   const find = async v => { const my = ++N; v = v.trim(); if (v.length < 2 || !PH_KEY_G()) { box.hidden = true; return; }
     if (isMapLink(urlIn(v))) { const r = await linkLL(urlIn(v)); if (my !== N) return;
-      if (r && r.ll) { pick(r.name || '지도에서 고른 숙소', r.ll, !r.name); return; }
-      if (r && r.name) v = r.name;   // 좌표 없는 공유 링크 → 링크 속 장소 이름·주소로 아래 검색(후보에서 고르기)
-      else { box.hidden = false; box.innerHTML = '<p class="cr">지도 링크에서 위치를 못 읽었어요 · 숙소 주소를 적어 주세요</p>'; return; } }
+      const sp = r && r.name ? linkSplit(r.name) : null;   // 11/30: 링크 속 '이름, 주소' → 이름만 칸에
+      if (r && r.ll) { pick((sp && sp.name) || '지도에서 고른 숙소', r.ll, !r.name); return; }
+      if (sp) {   // 11/30: 좌표 없는 폰 공유 링크 → 주소(없으면 이름)로 위치를 찾아 바로 정함 · 이름 = 링크 속 장소 제목
+        const cc0 = isDom(tr) || isKR(tr) ? 'kr' : 'jp';
+        for (const q of [sp.q, sp.name]) { if (!q || q.length < 2 || (cc0 !== 'kr' && !jpOnly(q) && !/\d{3}-\d{4}(?!\d)/.test(q))) continue;   // 일본: 일본어 주소·우편번호 있는 영어 주소만 무료로 찾음(그 밖엔 구글이라 여기선 안 부름)
+          const R = await placeFind(q, cc0, sess, sp.name).catch(() => null); if (my !== N) return;
+          const a = R && R.list && R.list[0]; if (a && a.ll) { pick(sp.name, a.ll, false); return; } }
+        v = sp.q || sp.name;   // 못 찾으면 아래 후보 목록(전처럼)
+      } else { box.hidden = false; box.innerHTML = '<p class="cr">지도 링크에서 위치를 못 읽었어요 · 숙소 주소를 적어 주세요</p>'; return; } }
     try { const cc = isDom(tr) || isKR(tr) ? 'kr' : 'jp', R = await placeFind(v, cc, sess); if (my !== N) return; const L = R.list;
       if (R.hint === 'ko') { box.hidden = false; box.innerHTML = `<p class="cr">${TX('호텔 이름을 영어나 한글로 적어 주세요', 'Please type the hotel name in English or Korean')}</p>`; return; }
       if (R.off) { box.hidden = false; box.innerHTML = `<p class="cr">${cc === 'kr' ? '찾는 곳이 없어요 · 호텔 이름·도로명 주소를 적거나 구글 지도 링크를 넣어 주세요' : '일본어 주소나 구글 지도 링크로 찾아요 · 호텔 이름 검색은 잠시 쉬어요'}</p>`; return; }
       box.hidden = !L.length; if (!L.length) return;
-      box.innerHTML = L.map((a, i) => `<button type="button" data-si="${i}"><b>${esc(a.name)}</b><span>${W5 && TI(a.name) !== a.name && !/[\uac00-\ud7a3]/.test(TI(a.name)) ? esc(TI(a.name)) + ' · ' : ''}${esc(a.sub || '이 주소로 위치 정하기')}</span></button>`).join('') + srcNote(R.src);   // 11/28 S11: 그 언어 이름이 있으면 같이
+      box.innerHTML = L.map((a, i) => `<button type="button" data-si="${i}"><b>${esc(a.name)}</b><span>${W5 && TI(a.name) !== a.name && !/[\uac00-\ud7a3]/.test(TI(a.name)) ? esc(TI(a.name)) + ' · ' : ''}${esc(a.sub || '이 주소로 위치 정하기')}</span></button>`).join('') + srcNote(R.src) + (R.ov ? OV_NOTE : '');   // 11/28 S11: 그 언어 이름이 있으면 같이
       box.onclick = async e => { const b = e.target.closest('[data-si]'); if (!b) return; const a = L[+b.dataset.si]; const ll = await placeLL(a, sess).catch(() => null); sess = gSess();
         const aq = looksAddr(v);   // 주소로 찾으면 카카오가 그 건물의 가게 이름(예: 노인정)을 붙여 줌 → 주소 그대로 두고 이름은 아래 칸에서
-        if (ll) pick(aq ? (a.sub || a.name) : a.name, ll, aq || !a.sub || looksAddr(a.name)); else { box.innerHTML = '<p class="cr">위치를 못 찾았어요 · 숙소 주소나 구글 지도 링크를 넣어 주세요</p>'; } };
+        if (ll) { if (a.stay) pick(a.stay, ll, false); else pick(aq ? (a.sub || a.name) : a.name, ll, aq || !a.sub || looksAddr(a.name)); } else { box.innerHTML = '<p class="cr">위치를 못 찾았어요 · 숙소 주소나 구글 지도 링크를 넣어 주세요</p>'; } };   // 11/30: 그 주소에 숙소가 있으면(서버 stay) 숙소 이름으로
     } catch (_) { if (my === N) box.hidden = true; } };
   inp.oninput = e => { onType(e.target.value); if (onName) { onName(''); nb('', looksAddr(e.target.value)); } clearTimeout(T); T = setTimeout(() => find(e.target.value), 350); };
 }

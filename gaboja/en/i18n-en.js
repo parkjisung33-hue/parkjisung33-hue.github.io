@@ -829,3 +829,4 @@ window.VZTR_EN['{x}에서 하루 종일'] = a => { const I = window.VZTR_I18N, x
 Object.assign(window.VZTR_EN, {"니혼바시에서 긴자까지 먼저 빼기": "Skip Nihonbashi to Ginza first", "전통·사찰·한옥": "Temples & hanok", "전통·절·신사": "Temples & shrines"});   // 11/29 T 검수 뒤: 짧은 칩 이름(영어 한 줄) · 빠진 '먼저 빼기'
 (function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_EN[k]) window.VZTR_EN[k] = d[k]; }); })({"+#분": "+# min", "+#시간": "+# h", "+#시간 #분": "+# h # min", "예정 #:#": "Planned #:#", "내 일정으로 돌아가기": "Back to my trip"});   // 11/29 동우님 폰: 길안내 '예정 #:#'·시간 조정 '+#분'·내 성향 '내 일정으로 돌아가기' 한국어로 나오던 것
 if (!window.VZTR_EN["시각 접기"]) window.VZTR_EN["시각 접기"] = "Hide times";   // 11/29 시각 칸 접기 버튼
+if (!window.VZTR_EN["숙소 이름 ©"]) window.VZTR_EN["숙소 이름 ©"] = "Lodging names ©";   // 11/30 Overture 숙소 이름 출처 표기

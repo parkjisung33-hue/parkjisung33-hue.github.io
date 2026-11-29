@@ -255,3 +255,4 @@ window.VZTR_ZH_HANS['{x}에서 하루 종일'] = a => { const I = window.VZTR_I1
 Object.assign(window.VZTR_ZH_HANS, {"니혼바시에서 긴자까지 먼저 빼기": "先跳过日本桥到银座", "전통·사찰·한옥": "传统·寺庙·韩屋", "전통·절·신사": "传统·寺庙·神社"});   // 11/29 T 검수 뒤: 짧은 칩 이름(영어 한 줄) · 빠진 '먼저 빼기'
 (function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_ZH_HANS[k]) window.VZTR_ZH_HANS[k] = d[k]; }); })({"+#분": "+#分钟", "+#시간": "+#小时", "+#시간 #분": "+#小时#分钟", "예정 #:#": "原定 #:#", "내 일정으로 돌아가기": "返回我的行程"});   // 11/29 동우님 폰: 길안내 '예정 #:#'·시간 조정 '+#분'·내 성향 '내 일정으로 돌아가기' 한국어로 나오던 것
 if (!window.VZTR_ZH_HANS["시각 접기"]) window.VZTR_ZH_HANS["시각 접기"] = "收起时间";   // 11/29 시각 칸 접기 버튼
+if (!window.VZTR_ZH_HANS["숙소 이름 ©"]) window.VZTR_ZH_HANS["숙소 이름 ©"] = "住宿名称 ©";   // 11/30 Overture 숙소 이름 출처 표기
