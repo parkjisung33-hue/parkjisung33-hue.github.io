@@ -738,7 +738,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 </main>
 <script>
 const TT = {"ko": "VZTR 이용약관", "en": "VZTR Terms of Use", "ja": "VZTR 利用規約", "zh-hans": "VZTR 使用条款", "zh-hant": "VZTR 使用條款"}, HL = {"ko": "ko", "en": "en", "ja": "ja", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant"};
-function show() { const h = location.hash.slice(1), l = Object.keys(TT).find(k => k !== 'ko' && (h === k || h.indexOf(k + '-') === 0)) || 'ko';   /* #en · #en-키 · #ja … 없으면 한국어 */
+function show() { const h = location.hash.slice(1), pl = (location.pathname.match(/\/(en|ja|zh-hans|zh-hant)\//) || [])[1], l = Object.keys(TT).find(k => k !== 'ko' && (h === k || h.indexOf(k + '-') === 0)) || (pl && TT[pl] ? pl : 'ko');   /* #en · #en-키 · #ja … 없으면 주소 언어 폴더(/zh-hans/privacy — 11/29 베타2 q17) → 없으면 한국어 */
   Object.keys(TT).forEach(k => { document.getElementById(k).hidden = k !== l; }); document.documentElement.lang = HL[l]; document.title = TT[l];
   document.querySelectorAll('.lang a').forEach(a => a.setAttribute('aria-current', a.dataset.l === l)); }
 addEventListener('hashchange', show); show();

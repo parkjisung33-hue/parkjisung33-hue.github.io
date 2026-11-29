@@ -28,13 +28,15 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/google/gf.css?v=1">
-<script src="inapp.js?v=1"></script>
+<script src="inapp.js?v=2"></script>
+<script src="alert.js?v=1"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="legal/flags.js?v=1"></script>
-<script src="i18n.js?v=bf876601"></script>
+<script src="i18n.js?v=ef6c3038"></script>
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2">
 <script>/* 11/26: 기기(브라우저) 시스템 모드를 따름 — 다크 = 밤 객실 · 라이트 = 밝은 객실. ?theme=dark|light = 미리보기 */
 (function () { try { var q = new URLSearchParams(location.search).get('theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
+<script src="ts.js?v=1" async></script><!-- 11/29 봇 방지(Turnstile) — 출시 알림 신청 요청에만 토큰 -->
 <!-- 2026-11-25 새 첫 페이지(랜딩) — 시안 10차 확정본(디자인/2026-11-25_VZTR_첫페이지시안/board_v10_src.html)을 그대로 옮김.
      화면 = 설계 크기(PC 1440×900 / 폰 390×844)로 그리고 브라우저 크기에 맞춰 통째로 비율 유지(반응형 등비 스케일).
      버튼: 내 유형 알아보기 → test · 여행 성향들 둘러보기 → types (11/26 밤 깔끔한 주소) · 언어 = i18n.js(영어판 /en/landing.html) -->
@@ -85,6 +87,8 @@ html.ph .lang .lsel { gap: 4px; padding: 0 9px 0 7px; } html.ph .lang .lsel svg 
 html.pc .legal { left: 143px; transform: none; gap: 10px; }   /* 11/26 B안: PC도 로고 바로 옆(로고 오른쪽 끝 129 + 14), 사이 선 없음 — 폰과 같은 방식 */
 html.ph .legal { left: 82px; transform: none; font-size: 10.5px; gap: 7px; }   /* 폰: 로고 바로 오른쪽(가운데 두면 토글과 겹침) */
 .legal a:hover { color: var(--ink); }
+.legal a { position: relative; } .legal a::after { content: ''; position: absolute; inset: -8px -3px; }   /* 11/29 출시 전 점검(Fitts): 누르는 범위만 넓힘(폰 10.5px → 26px 높이) — 보이는 건 그대로 */
+.lang .lsel { position: relative; } .lang .lsel::after { content: ''; position: absolute; inset: -5px 0; }   /* 11/29 같은 이유: 언어 버튼 22px → 32px */
 /* 글 */
 .tx { position: absolute; text-align: center; z-index: 5; }
 html.pc .tx { left: 0; right: 0; bottom: 80px; } html.ph .tx { left: 22px; right: 22px; top: 524px; }   /* 11/26: 폰 전체 위로(566 → 524) */
@@ -176,35 +180,6 @@ html.pc .al1 { padding-top: 10px; }
 html.ph .ctas .gh { padding-bottom: 6px; }
 .al1#myTrip { display: inline-block; text-align: center; text-decoration: none; } .al1#myTrip[hidden] { display: none; }
 .al1:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; border-radius: 8px; }
-.alsc { position: fixed; inset: 0; z-index: 60; background: rgba(10,12,16,.38); opacity: 0; transition: opacity .22s; }
-.alsc.on { opacity: 1; }
-.alsh { position: fixed; left: 50%; bottom: 0; z-index: 61; width: min(100%, 460px); transform: translate(-50%, 104%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
-  background: var(--sh-bg); color: var(--sh-ink); border-radius: 24px 24px 0 0; padding: 26px 22px calc(26px + env(safe-area-inset-bottom, 0px)); font-family: var(--kr); text-align: left; box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
-html.pc .alsh { bottom: 50%; border-radius: 24px; transform: translate(-50%, 50%) scale(.98); opacity: 0; transition: opacity .2s, transform .2s; padding-bottom: 26px; }
-.alsh.on { transform: translate(-50%, 0); } html.pc .alsh.on { transform: translate(-50%, 50%); opacity: 1; }
-:root { --sh-bg: #FFFFFF; --sh-ink: #16171A; --sh-sub: #6B6E75; --sh-in: #F2F2F4; --sh-btn: #16171A; --sh-btx: #FFFFFF; --sh-off: #ECECEF; --sh-offtx: #A3A6AD; --sh-err: #D2463C; }
-:root[data-theme="dark"] { --sh-bg: #1E1A26; --sh-ink: #F2F1F7; --sh-sub: #A29DB6; --sh-in: rgba(255,255,255,.08); --sh-btn: #F2F1F7; --sh-btx: #0E0C15; --sh-off: rgba(255,255,255,.08); --sh-offtx: #6E6880; --sh-err: #FF8A80; }
-.alsh h2 { margin: 0; font: 700 21px/1.3 var(--krb); letter-spacing: -.03em; }
-.alsh .s { margin: 6px 0 18px; font: 500 14px/1.45 var(--kr); color: var(--sh-sub); }
-.alsh input[type=email] { width: 100%; height: 52px; border-radius: 12px; border: 0; background: var(--sh-in); color: var(--sh-ink); padding: 0 16px; font: 500 16px var(--kr); outline: none; }
-.alsh input[type=email]:focus-visible { box-shadow: 0 0 0 2px var(--ac); }
-.alsh input[type=email].bad { box-shadow: 0 0 0 2px var(--sh-err); }
-.alsh .ag { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font: 600 14px/1.4 var(--kr); cursor: pointer; }
-.alsh .ag input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.alsh .ag .ck { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--sh-off); display: grid; place-items: center; margin-top: -1px; }
-.alsh .ag .ck svg { width: 14px; height: 14px; stroke: transparent; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.alsh .ag input:checked + .ck { background: var(--sh-btn); } .alsh .ag input:checked + .ck svg { stroke: var(--sh-btx); }
-.alsh .ag input:focus-visible + .ck { box-shadow: 0 0 0 2px var(--ac); }
-.alsh .ag em { font-style: normal; color: var(--ac); margin-right: 4px; }
-.alsh .ag small { display: block; font: 500 12.5px/1.5 var(--kr); color: var(--sh-sub); margin-top: 3px; }
-.alsh .ag small a { text-decoration: underline; text-underline-offset: 2px; }
-.alsh .go { display: block; width: 100%; margin-top: 20px; height: 54px; border: 0; border-radius: 12px; background: var(--sh-btn); color: var(--sh-btx); font: 700 16px/1 var(--krb); cursor: pointer; }
-.alsh .go:disabled { background: var(--sh-off); color: var(--sh-offtx); cursor: default; }
-.alsh .msg { margin: 12px 0 0; min-height: 1.2em; font: 500 13px/1.45 var(--kr); color: var(--sh-err); text-align: center; }
-.alsh .msg.ok { color: var(--sh-sub); }
-.alsh .x { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border: 0; background: none; color: var(--sh-sub); cursor: pointer; border-radius: 50%; font-size: 22px; line-height: 1; }
-.alsh .done { text-align: center; padding: 18px 0 6px; } .alsh .done b { display: block; font: 700 20px/1.35 var(--krb); margin-bottom: 8px; } .alsh .done span { color: var(--sh-sub); font-size: 14px; line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) { .alsc, .alsh { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .chw, .win > .halo::after { animation: none !important; } .win > .halo::after { opacity: .6; } }
 </style>
 </head>
@@ -373,76 +348,18 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fi
 })();
 </script>
 <script>
-/* ===== 11/26 2주차 출시 알림 신청 (동우님 보드 q6 L1 · q7 확인 메일) — 이메일만 받음 · 동의 두 칸 · 서버 /alert(D1) ===== */
+/* ===== 11/26 2주차 출시 알림 신청 → 11/29 시트·문구는 alert.js(가이드북과 같이 씀, 베타 2차 보드 3·4번) — 여기는 첫 페이지 버튼만 ===== */
 (() => {
-  const OPEN = Date.UTC(2026, 11, 24, 15), lg = () => window.VZTR_LANG || 'ko', isEN = () => lg() !== 'ko';   // 11/26 다국어: isEN = 번역판(글은 LS[언어] → 없으면 영어)   // 11/26 밤 언어는 그 자리에서 바뀜 → 늘 지금 언어로   // 2026-12-25 00:00 KST부터 숨김
   if (window.vztrHit) vztrHit('land');
   /* 11/26 밤 이 기기에 만든 일정이 있으면(써 본 사람) 알림 줄 자리에 '내 일정 이어보기' → /trip */
-  const ASK = /[?&]alert=1(&|$)/.test(location.search);   // 11/28 동우님 보드 D12: 가이드북 메뉴 '알림 받기' → ./?alert=1 = 일정이 있어도 신청 시트를 바로 엶
+  const ASK = /[?&]alert=1(&|$)/.test(location.search);   // 예전 가이드북 메뉴 링크(./?alert=1)로 와도 시트를 바로 엶
   try { const pl = JSON.parse(localStorage.getItem('gaboja-plan') || 'null'); if (pl && Array.isArray(pl.days) && pl.days.length) { document.getElementById('myTrip').hidden = false; if (!ASK) return; } } catch (_) {}
-  const btn = document.getElementById('alBtn'); if (!btn || Date.now() >= OPEN) return;
-  const LS = { en: { b: 'Get notified when we launch Dec 25 ›', h: 'Launch alert for Dec 25', s: 'We’ll send you one email on the day we open.', ph: 'Email address',
-      a1: 'Consent to collect and use personal information', a1s: 'Email address · to send the launch alert · deleted within 7 days after sending', a1n: 'Without consent we can’t send the alert. ', pv: 'Privacy policy',
-      a2: 'Receive the launch alert email (advertising)', a2s: 'One email about the VZTR launch · unsubscribe from the link in the email', go: 'Notify me', req: 'Required', bad: 'Check your email address.', err: 'Couldn’t sign you up. Please try again shortly.', off: 'Sign-up works on vztr.app only.',
-      ok: 'You’re on the list', okS: 'We sent a confirmation email. See you on December 25.', close: 'Close' },
-    ko: { b: '12월 25일 정식 오픈 알림 받기 ›', h: '12월 25일 정식 오픈 알림', s: '문을 여는 날 메일 한 통만 보내 드려요.', ph: '이메일 주소',
-      a1: '개인정보 수집·이용 동의', a1s: '이메일 주소 · 오픈 알림 발송 · 보낸 뒤 7일 안에 삭제', a1n: '동의하지 않으면 알림을 받을 수 없어요. ', pv: '처리방침 보기',
-      a2: '오픈 알림(광고성 정보) 메일 받기', a2s: 'VZTR 정식 오픈 소식 1통 · 수신 거부는 메일 아래 링크로', go: '알림 받기', req: '필수', bad: '이메일 주소를 확인해 주세요.', err: '신청하지 못했어요. 잠시 후 다시 시도해 주세요.', off: '신청은 vztr.app에서만 돼요.',
-      ok: '신청됐어요', okS: '확인 메일을 보냈어요. 12월 25일에 만나요.', close: '닫기' },
-    ja: { b: '12月25日の正式オープン通知を受け取る ›', h: '12月25日 正式オープンのお知らせ', s: 'オープン当日に、メールを1通だけお送りします。', ph: 'メールアドレス',
-      a1: '個人情報の収集・利用への同意', a1s: 'メールアドレス · オープンのお知らせ送信 · 送信後7日以内に削除', a1n: '同意いただけない場合、お知らせは届きません。', pv: 'プライバシーポリシーを見る',
-      a2: 'オープンのお知らせ（広告）メールを受け取る', a2s: 'VZTR正式オープンのお知らせ1通 · 配信停止はメール下部のリンクから', go: 'お知らせを受け取る', req: '必須', bad: 'メールアドレスをご確認ください。', err: '申し込めませんでした。しばらくしてからもう一度お試しください。', off: 'お申し込みはvztr.appでのみできます。',
-      ok: 'お申し込みが完了しました', okS: '確認メールをお送りしました。12月25日にお会いしましょう。', close: '閉じる' },
-    'zh-hans': { b: '12月25日正式上线，提醒我 ›', h: '12月25日正式上线提醒', s: '上线当天只发一封邮件。', ph: '邮箱地址',
-      a1: '同意收集和使用个人信息', a1s: '邮箱地址 · 用于发送上线提醒 · 发送后7天内删除', a1n: '不同意就无法收到提醒。', pv: '查看隐私政策',
-      a2: '接收上线提醒邮件（广告信息）', a2s: 'VZTR正式上线消息1封 · 可通过邮件底部链接退订', go: '提醒我', req: '必选', bad: '请检查邮箱地址。', err: '没能提交，请稍后再试。', off: '只能在vztr.app提交。',
-      ok: '已登记', okS: '确认邮件已发送。12月25日见。', close: '关闭' },
-    'zh-hant': { b: '12月25日正式上線，提醒我 ›', h: '12月25日正式上線提醒', s: '上線當天只寄一封信。', ph: '電子郵件地址',
-      a1: '同意蒐集及使用個人資料', a1s: '電子郵件地址 · 用於寄送上線提醒 · 寄出後7天內刪除', a1n: '不同意就無法收到提醒。', pv: '查看隱私權政策',
-      a2: '接收上線提醒信（廣告資訊）', a2s: 'VZTR正式上線消息1封 · 可從信件底部連結取消訂閱', go: '提醒我', req: '必填', bad: '請確認電子郵件地址。', err: '沒能送出，請稍後再試。', off: '只能在vztr.app送出。',
-      ok: '已登記', okS: '確認信已寄出。12月25日見。', close: '關閉' } };
-  const LSof = () => LS[lg()] || (isEN() ? LS.en : LS.ko);
-  let L = LSof();
-  btn.textContent = L.b; btn.hidden = false;
-  const RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/, PV = ((window.VZTR_LEGAL || {}).v || {}).privacy || '';
-  const ck = '<span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.5"/></svg></span>';
-  const sc = document.createElement('div'); sc.className = 'alsc'; sc.hidden = true;
-  const sh = document.createElement('div'); sh.className = 'alsh'; sh.hidden = true; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'alH'); sh.setAttribute('data-noi18n', '');
-  let mkLang = '', done = false;
-  const $ = id => document.getElementById(id);
-  let E, A1, A2, GO, M;
-  const valid = () => RE.test(E.value.trim()) && A1.checked && A2.checked, upd = () => { GO.disabled = !valid(); };
-  const mk = () => { mkLang = lg(); const priv = isEN() ? '../privacy#' + mkLang : 'privacy';
-    sh.innerHTML = `<button type="button" class="x" id="alX" aria-label="${L.close}">×</button><form id="alF" novalidate><h2 id="alH">${L.h}</h2><p class="s">${L.s}</p>
-      <input type="email" id="alE" name="email" autocomplete="email" inputmode="email" placeholder="${L.ph}" aria-label="${L.ph}" maxlength="120" required>
-      <label class="ag"><input type="checkbox" id="alA1">${ck}<div><em>${L.req}</em>${L.a1}<small>${L.a1s}<br>${L.a1n}<a href="${priv}" target="_blank" rel="noopener">${L.pv}</a></small></div></label>
-      <label class="ag"><input type="checkbox" id="alA2">${ck}<div><em>${L.req}</em>${L.a2}<small>${L.a2s}</small></div></label>
-      <button type="submit" class="go" id="alGo" disabled>${L.go}</button><p class="msg" id="alM" aria-live="polite"></p></form>`;
-    E = $('alE'); A1 = $('alA1'); A2 = $('alA2'); GO = $('alGo'); M = $('alM');
-    [E, A1, A2].forEach(el => el.addEventListener('input', () => { E.classList.remove('bad'); M.textContent = ''; upd(); }));
-    $('alX').addEventListener('click', close); $('alF').addEventListener('submit', submit); };
-  document.body.append(sc, sh);
-  let last = null, hideT = 0;
-  const shell = document.querySelector('.shell');
-  const open = () => { if (!done && mkLang !== lg()) mk(); clearTimeout(hideT); last = document.activeElement; if (shell) shell.inert = true; sc.hidden = sh.hidden = false; void sh.offsetWidth; sc.classList.add('on'); sh.classList.add('on'); setTimeout(() => E.focus({ preventScroll: true }), 280); };
-  const close = () => { if (sh.hidden) return; sc.classList.remove('on'); sh.classList.remove('on'); if (shell) shell.inert = false; hideT = setTimeout(() => { sc.hidden = sh.hidden = true; }, 300); if (last) last.focus({ preventScroll: true }); };
-  btn.addEventListener('click', open); sc.addEventListener('click', close);
-  if (ASK) setTimeout(open, 450);   // 11/28 D12: 메뉴에서 왔으면 시트 바로
-  document.addEventListener('vztr-lang', () => { L = LSof(); btn.textContent = L.b; });
-  document.addEventListener('keydown', e => { if (sh.hidden || !sh.classList.contains('on')) return; if (e.key === 'Escape') close();
-    if (e.key === 'Tab') { const f = [...sh.querySelectorAll('button:not([disabled]),input,a[href]')].filter(x => x.offsetParent); const a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
-  async function submit(e) { e.preventDefault();
-    if (!RE.test(E.value.trim())) { E.classList.add('bad'); M.textContent = L.bad; return; }
-    if (!valid()) return;
-    if (!/^(www\.)?vztr\.app$/.test(location.hostname)) { M.textContent = L.off; return; }   // 미리보기·검수(localhost)는 실제 신청 안 함
-    GO.disabled = true; M.className = 'msg'; M.textContent = '';
-    try { const r = await fetch('/alert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: E.value.trim(), lang: mkLang, pv: PV, ok: 1 }) }), j = await r.json();
-      if (!j.ok) throw new Error(j.e || 'x');
-      if (window.vztrHit) vztrHit('alert');
-      $('alF').innerHTML = `<div class="done" tabindex="-1" id="alOk"><b>${L.ok}</b><span>${L.okS}</span></div>`; $('alOk').focus(); btn.hidden = true; done = true;
-    } catch (err) { M.textContent = String(err && err.message) === 'input' ? L.bad : L.err; upd(); }
-  }
+  const A = window.VZTR_ALERT, btn = document.getElementById('alBtn'); if (!btn || !A || !A.on) return;
+  btn.textContent = A.text().b; btn.hidden = false;
+  btn.addEventListener('click', A.open);
+  document.addEventListener('vztr-alert-done', () => { btn.hidden = true; });
+  if (ASK) setTimeout(A.open, 450);
+  document.addEventListener('vztr-lang', () => { btn.textContent = A.text().b; });
 })();
 </script>
 </body>

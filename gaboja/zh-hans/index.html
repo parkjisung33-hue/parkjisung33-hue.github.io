@@ -36,13 +36,13 @@
   document.documentElement.style.visibility = 'hidden'; location.replace('./' + location.search); } catch (e) {} })();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
-<script src="inapp.js?v=1"></script>
-<script src="i18n-zh-hans-auto.js?v=8c50e47b"></script><script src="i18n-zh-hans.js?v=8c50e47b"></script><script src="i18n.js?v=8c50e47b"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="inapp.js?v=2"></script>
+<script src="alert.js?v=1" defer></script>
+<script src="i18n-zh-hans-auto.js?v=adb45214"></script><script src="i18n-zh-hans.js?v=adb45214"></script><script src="i18n.js?v=adb45214"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <style>
 /* Pretendard 1.3.9 (SIL OFL 1.1) — 공식 배포본(orioncactus/pretendard)을 fonts/에 함께 올림 */
-@font-face { font-family: "Pretendard Variable"; font-weight: 45 920; font-style: normal; font-display: swap;
-  src: local("Pretendard Variable"), url("fonts/PretendardVariable.woff2") format("woff2-variations"), url("fonts/PretendardVariable.woff2") format("woff2"); }
+/* 11/29 보드 U5: Pretendard는 fonts/vztr-fonts.css에서 글자 범위별 조각(fonts/pkr/)으로 정의 — 화면에 나온 글자의 조각만 받음(전엔 2MB 한 파일) */
 /* 크기: 모든 길이는 rem — 기준 글자 크기가 폰 폭에 비례(390px=16px)해서 어느 폰이든 같은 비율로 보임.
    레이아웃: 폰 폭 한 열 앱. 위 = 유리 알약 바(메뉴·제목·간단히/자세히) + 따라오는 날짜 칩, 가운데 = 탭 화면, 아래 = 떠 있는 유리 탭바(일정·오늘·기록) + 일정 추가.
    하루 머리(v8) = 카드 없이 DAY 칩·날짜·'일정 요약 보기' / 제목 한 줄 / 지금 줄(현재 일정이 빛남). 요약 = 납작한 블록(+맨 위 탑승권), 상세 = 카드 없는 목록.
@@ -136,9 +136,6 @@ h2 { margin: 0; font-size: 1.3125rem; font-weight: 800; letter-spacing: -.03em; 
 .pass .place { font-size: 0.8125rem; color: var(--sub); margin-top: 0.375rem; }
 .pass .to { text-align: right; }
 /* 11/14 #21: 일정 요약 시트 — 제목·동선은 고정, 일정표만 스크롤 */
-.thask { position: fixed; left: 50%; transform: translate(-50%, 1rem); bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px)); width: min(calc(100% - 2rem), 26rem); box-sizing: border-box; z-index: 30; display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.75rem 0.75rem 1rem; border-radius: 0.5312rem; font-size: 0.84375rem; font-weight: 600; opacity: 0; transition: opacity .3s, transform .3s; word-break: keep-all; }
-.thask.on { opacity: 1; transform: translate(-50%, 0); } .thask span { flex: 1; min-width: 0; line-height: 1.4; } .thask .btn { flex: none; }
-html.ios-tab.ios26 .thask { bottom: calc(9.75rem + env(safe-area-inset-bottom, 0px)); }
 .tbdnote { display: flex; gap: 0.5rem; align-items: flex-start; background: color-mix(in srgb, var(--blue) 9%, transparent); color: var(--ink); border-radius: 0.4562rem; padding: 0.75rem 0.875rem; margin: 0 0 0.75rem; font-size: 0.8125rem; line-height: 1.5; word-break: keep-all; }
 .tbdnote svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.0625rem; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
 .tbdnote b { font-weight: 700; }
@@ -555,7 +552,17 @@ html.locked, html.locked body { overflow: hidden; }
   display: flex; flex-direction: column; gap: 2px; background: var(--sheet); overflow-y: auto; overscroll-behavior: contain; }
 .drawer.on { transform: translateX(0); }
 .dlegal { margin-top: auto; padding: 1rem 0.875rem 0.25rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.875rem; font-size: 0.75rem; }   /* 11/24 메뉴 맨 아래 법적 고지 · 11/25 피드백 5: 왼쪽 선 = 메뉴 글자와 같은 0.875rem */
-.dlegal a { color: var(--sub); opacity: .8; font-weight: 400; text-decoration: none; }   /* 11/25 피드백 6: 셋 다 같은 굵기·더 연한 회색(처리방침 볼드 뺌) */
+.dlegal a { color: var(--sub); opacity: .8; font-weight: 400; text-decoration: none; position: relative; }   /* 11/25 피드백 6: 셋 다 같은 굵기·더 연한 회색(처리방침 볼드 뺌) */
+.dlegal a::after { content: ''; position: absolute; inset: -0.5rem -0.4rem; }   /* 11/29 출시 전 점검(Fitts): 누르는 범위만 넓힘(18px → 34px 높이) — 보이는 건 그대로 */
+details.sec > summary { position: relative; }
+details.sec > summary::before { content: ''; position: absolute; inset: -0.75rem 0 -0.25rem; }   /* 11/29 머지 검수: 좌우로 늘리면 한 줄 칸(nowrap) 넘침으로 잡혀 위아래만 — 높이 21→37px는 그대로 */   /* 11/29 같은 이유: 현지 정보 등 접는 칸 제목(21px)을 카드 여백까지 누를 수 있게 */
+/* 11/29 동우님 보드 U3 = '보이는 건 그대로, 누르는 범위만 44px' (애플 권장 44pt). 잰 크기 → 넓힌 뒤: 시트 닫기·지도 핀 36→44 · 요약 보기 32→44 · 간단/자세히·테마 34→44 · 전화 36→44 · 건너뛰기 32×24→44×44 */
+.shd .ib, .rlist .pin, .li .pin, .dayline .sumlink, .seg button, .crow .tel, .stop .more { position: relative; }
+.shd .ib::after, .rlist .pin::after, .li .pin::after { content: ''; position: absolute; inset: -4px; }
+.dayline .sumlink::after { content: ''; position: absolute; inset: -6px 0; }
+.seg button::after { content: ''; position: absolute; inset: -5px 0; }
+.crow .tel::after { content: ''; position: absolute; inset: -4px 0; }
+.stop .more::after { content: ''; position: absolute; inset: -10px -6px; }
 .drawer .brand { font-size: 1.625rem; padding: 0.25rem 0.75rem 0.75rem; }
 .drawer .brand span { margin-top: 0.4375rem; }
 .drawer .brand span { font-family: var(--mono); font-weight: 400; font-size: 0.71875rem; letter-spacing: .1em; color: var(--sub); display: block; }
@@ -737,6 +744,7 @@ body { letter-spacing: 0; }
 .altrow .tg { font-size: 0.6875rem; color: var(--sub); }
 .cele { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--canvas) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: celefade .25s ease-out both; }
 .cele[hidden] { display: none; }
+html.vnosh body > *:not(.nosh) { visibility: hidden; }   /* 11/29 베타2 q10·q15: 못 찾은 보기 링크 = 안내가 뜨기 전 몇 초간 예시 일정이 비치던 것 */
 .cele.nosh { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 60; }   /* 11/28 I2: 공유 가이드북 못 찾음 = 뒤 일정이 비치지 않게 */
 .cele-in { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.5rem; text-align: center; max-width: 22rem; }
 .cele-st { position: relative; width: 13rem; height: 13rem; margin-bottom: 0.5rem; }
@@ -1467,6 +1475,14 @@ details.sec > summary .cnt { min-width: 0; overflow: hidden; text-overflow: elli
 .shlist button:active { transform: scale(.985); }
 .shlist .shic { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--blue) 10%, transparent); }
 .shlist .shic svg { width: 1.125rem; height: 1.125rem; color: var(--blue); }
+/* 11/29 동우님 보드 U1(UI 팁 1·3): 링크를 복사하면 누른 줄이 직접 대답 — 한 번 맥박 + 아이콘이 흐리게 겹치며 체크로(0.22초). 토스트는 그대로 */
+.shlist .shic > svg { grid-area: 1 / 1; transition: opacity .22s ease, filter .22s ease, transform .22s ease; }
+.shlist .shic .okck { opacity: 0; filter: blur(4px); transform: scale(.6); stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.shlist .okx .shic > svg:not(.okck) { opacity: 0; filter: blur(4px); transform: scale(.6); }
+.shlist .okx .shic .okck { opacity: 1; filter: none; transform: none; }
+.shlist button.okp { animation: okp .42s cubic-bezier(.3,.7,.3,1); }
+@keyframes okp { 0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 40%, transparent); } 40% { transform: scale(1.03); } 100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; } }
+@media (prefers-reduced-motion: reduce) { .shlist button.okp { animation: none; } .shlist .shic > svg { transition: none; } }
 .shlist .sht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.125rem; }
 .shlist .sht b { font-size: 0.9375rem; font-weight: 700; line-height: 1.3; }
 .shlist .sht small { font-size: 0.78125rem; color: var(--sub); font-weight: 500; line-height: 1.3; }
@@ -1600,6 +1616,7 @@ details.sec > summary .cnt { min-width: 0; overflow: hidden; text-overflow: elli
 @media (prefers-reduced-motion: reduce) { .vzrt .sw, .vzrt .bd::after, .stop.land .pt, .stop.land .rail::after, .stop.lift .rail::after, .ldlist .ldfl.a i::after { animation: none !important; } .vzrt .rf, .vzrt .bd { transition: none; } }
 /* 11/24 최종 검수: 기록 카드 제목이 도장(4rem, 오른쪽 위에 얹힘) 밑으로 들어가던 것 → 글자 칸 오른쪽을 도장만큼 비움 */
 .trip .ttl2.one, .trip .codes.one { max-width: calc(100% - 4.25rem); }
+.trip .ttl2.one, .trip .codes.one { padding-right: 0; white-space: nowrap; }   /* 11/29 베타2(q02·q07): 요약 줄('11곳 예정 · 00:39(다음 날) 마무리')도 제목처럼 도장 자리를 두 번 비워 3줄로 꺾이던 것 */
 .trip .ttl2.one { padding-right: 0; }   /* 11/25 도장 자리를 max-width와 padding-right(4.5rem) 두 번 비워 제목 칸이 95px까지 좁아지던 것 — max-width만 */
 
 /* ============================================================
@@ -1684,7 +1701,7 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
     <div class="hbox glass"><!-- 11/19 A2: 맨 위 + DAY 한 상자 -->
     <div class="pill">
       <button class="ib" id="menuBtn" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-      <div class="ttl"><b class="one">오사카·교토 3박 4일</b><span class="one" id="topSub">12. 4 – 12. 7 · 집에서 집까지</span></div>
+      <div class="ttl"><b class="one"></b><span class="one" id="topSub"></span></div><!-- 11/29 베타2 q09: 느린 망에서 스크립트 전까지 예시 제목(오사카·교토)이 보이던 것 → 비워 두고 JS가 채움 -->
       <div class="seg" id="modeSeg" role="group" aria-label="보기 방식">
         <button id="modeSimple" aria-pressed="true">요약</button>
         <button id="modeDetail" aria-pressed="false">상세</button>
@@ -1711,7 +1728,7 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
       <div class="crow"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 3 2.5 14 0 17M12 3.5c-2.5 3-2.5 14 0 17"/></svg></span><span class="nm2"><b class="one">영사안전콜센터</b><span class="src one">24시간 · 유료</span></span><a class="tel" href="tel:+82-2-3210-0404">+82-2-3210-0404</a></div>
       <div class="grp2">생활 정보</div>
       <div class="nrow"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><span class="one"><b>면세품</b> <span class="src">짐을 부치기 전에 세관 확인 먼저</span></span><span></span></div>
-      <div class="nrow"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l3 4 3-4M9 13h6M12 13v4"/></svg></span><span class="one"><b>팁</b> <span class="src">팁 문화 없음</span></span><span></span></div>
+      <div class="nrow"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l3 4 3-4M9 13h6M12 13v4"/></svg></span><span class="one"><b>팁</b> <span class="src">안 줘도 돼요</span></span><span></span></div>
     </details>
   </section>
 
@@ -1768,7 +1785,7 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
     </div>
   </div>
   <button data-m="install"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg><span>홈 화면에 추가</span></button>
-  <a data-m="alert" id="alertRow" href="./?alert=1"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span>출시 알림 받기</span></a><!-- 11/28 D12: 출시 알림 신청 = 첫 페이지(landing)의 신청 시트 · 12/25 00시(KST)부터 숨김 -->
+  <button data-m="alert" id="alertRow"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span>출시 알림 받기</span></button><!-- 11/28 D12 → 11/29 보드 3번: 첫 페이지로 넘어가지 않고 여기서 신청 시트(alert.js) · 12/25 00시(KST)부터 숨김 -->
   <script>try { if (Date.now() >= Date.UTC(2026, 11, 24, 15)) document.getElementById('alertRow').hidden = true; } catch (_) {}</script>
   <div class="dlegal"><a href="privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="terms" target="_blank" rel="noopener">이용약관</a><a href="mailto:hello@vztr.app">문의</a></div><!-- 11/24 법적 고지 링크(개인정보위 작성지침: 서비스 메뉴·설정에서 쉽게 확인) -->
 </nav>
@@ -1788,14 +1805,14 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
 <script src="kr-stn.js?v=1"></script>
 <script src="types.js"></script>
 <script src="chars.js?v=fit3"></script>
-<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=15"><\/script><script src="gen.js?v=20"><\/script><script src="samples.js?v=8"><\/script>');</script>
+<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=15"><\/script><script src="gen.js?v=21"><\/script><script src="samples.js?v=8"><\/script>');</script>
 <script>/* 11/19 W8 보기 전용 공유 링크(#v=id): 서버에 보관된 가이드북을 샘플처럼 띄움 — 이 기기엔 저장 안 함(made 없음). 편집 반영은 VZTR_VIEW_EDITS */
-(function () { var m = location.hash.match(/^#v=([A-Za-z0-9]{12})$/); if (!m) return;
+(function () { var m = location.hash.match(/^#v=([A-Za-z0-9]{12})$/); if (!m) { if (/^#v=/.test(location.hash)) { window.VZTR_VIEW = -1; document.documentElement.classList.add('vnosh'); } return; }   /* 11/29 베타2 q08: 잘리거나 틀린 보기 링크(#v=zzz)는 예시 일정 대신 '찾지 못했어요' */
   try { var x = new XMLHttpRequest(); x.open('GET', 'https://vztr-api.d-chive33-a29.workers.dev/plan/' + m[1], false); x.send();
     var j = JSON.parse(x.responseText), p = j && j.data && j.data.plan;
     if (p && Array.isArray(p.days)) { p.viewMade = p.made; delete p.made; window.GABOJA_SAMPLE_PLAN = p; window.VZTR_VIEW_EDITS = j.data.edits || null; window.VZTR_VIEW = 1; }
     else window.VZTR_VIEW = -1;
-  } catch (e) { window.VZTR_VIEW = -1; } })();</script>
+  } catch (e) { window.VZTR_VIEW = -1; } if (window.VZTR_VIEW === -1) document.documentElement.classList.add('vnosh'); })();</script>
 <script>
 // k: m 이동 · p 장소 · f 식사 · x 꼭 지킬 것 · w 기상·취침(자세히에서만) · u 직접 추가
 // fly: 비행기(고정) · est: 끝 시각이 일정에 없음(머무름 숨김) · info: 장소 DB 확인값 · 문장은 명사형 시험
@@ -1873,6 +1890,11 @@ try { if (!/sample|#v=/.test(location.hash)) { const pl = JSON.parse(localStorag
 const minFix = t => typeof t === 'string' ? t.replace(/(\d{2,4})분/g, (m, x) => +x >= 60 ? Math.floor(x / 60) + '시간' + (x % 60 ? ' ' + x % 60 + '분' : '') : m) : t;
 const minFixItems = L => (L || []).forEach(c => { if (c) ['mv', 'n', 'say', 'sh'].forEach(k => { if (c[k]) c[k] = minFix(c[k]); }); });
 const minFixNotes = N => Object.values(N || {}).forEach(a => (a || []).forEach(n => { if (n && n.t) n.t = minFix(n.t); }));
+/* 11/29 출시 전 점검(보안 15 XSS): 공유 링크(#v=·#g=)·옛 주소 이사(#mig=)로 남이 만든 일정이 들어올 수 있음 → 시각·날짜·편명 코드·좌표처럼
+   esc 없이 HTML에 들어가는 칸이 있어, 불러올 때 글자 칸에서 < > " ' ` 를 뺌. 사람이 쓰는 글(이름·안내·메모 = 화면에서 esc 함)은 그대로 둠 */
+const SAFE_TXT = new Set(['n', 'say', 'sh', 'mv', 't', 'nick', 'myTitle', 'inp', 'memo', 'city', 'title']);
+const planSafe = (o, k) => typeof o === 'string' ? ((k === 'href' || k === 'url') && !/^(https?:\/\/|tel:)/i.test(o) ? '' : SAFE_TXT.has(k) ? o : o.replace(/[<>"'`]/g, '')) :   /* 링크 칸은 https·tel만(javascript: 막음) */ Array.isArray(o) ? o.map(x => planSafe(x, k)) : o && typeof o === 'object' ? (Object.keys(o).forEach(j => { o[j] = planSafe(o[j], j); }), o) : o;
+try { if (PLAN) planSafe(PLAN); } catch (_) {}
 try { if (PLAN) { PLAN.days.forEach(d => minFixItems(d.items)); minFixNotes(PLAN.notes); PLAN.assumed = (PLAN.assumed || []).map(minFix); } } catch (_) {}
 if (PLAN) { DAYS.length = 0; PLAN.days.forEach(d => DAYS.push(d)); Object.keys(NOTES).forEach(k => delete NOTES[k]); Object.assign(NOTES, PLAN.notes || {}); }
 const T0 = PLAN ? PLAN.title : '오사카·교토 3박 4일', TM = T0.match(/^(.+?) (\d+)박 (\d+)일$/), TD = T0.match(/^(.+?) 당일치기$/);   // 13b 당일치기 제목
@@ -1880,7 +1902,7 @@ const TRIP_TITLE = PLAN && PLAN.myTitle ? String(PLAN.myTitle).slice(0, 16) : TM
 const TRIP_SUB = PLAN ? PLAN.sub : '12. 4 – 12. 7 · 집에서 집까지', TRIP_DATES = TRIP_SUB.split(' · ')[0];
 if (PLAN) CHECKS.ok = { t:'영업시간 확인 11.11~11.13', s:'확인 11.13' }, CHECKS.no = { t:'영업시간 확인 못 함 · 가기 전 확인', s:'확인 필요' };
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));   // 11/29 보안 점검: ' 도
 // 현지 정보 = 도시마다 (내 일정의 PLAN.local, gen.js가 도시 설정 cfg.local에서 넣음). 샘플은 위 HTML(오사카) 그대로
 const TIP_IC = { police: '<path d="M7 17v-5a5 5 0 0 1 10 0v5"/><path d="M5 17h14v3H5z"/><path d="M12 3v1.5M5.2 5.7l1 1M18.8 5.7l-1 1M3 11.5h1.5M19.5 11.5H21"/>', plus: '<path d="M12 5v14M5 12h14"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/>', bldg: '<path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10l9-6 9 6"/>', globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 3 2.5 14 0 17M12 3.5c-2.5 3-2.5 14 0 17"/>', doc: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/>', coin: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l3 4 3-4M9 13h6M12 13v4"/>' };
 function renderTips(L) {
@@ -1951,6 +1973,7 @@ const W5 = !!window.VZTR_FX;   // 11/26 다국어: W5 = 번역판(영어·일본
 const W5EN = window.VZTR_LANG === 'en', TRIPK = W5 ? 'gaboja-trip-' + window.VZTR_LANG : 'gaboja-trip';   // 신청 중 여행 저장 칸(언어마다 따로 — 영어 = 예전 gaboja-trip-en 그대로)
 const GLANG = W5 ? ({ ja: 'ja', 'zh-hans': 'zh-CN', 'zh-hant': 'zh-TW' })[window.VZTR_LANG] || 'en' : 'ko';   // 구글 장소 검색 결과 언어
 function koOf(d, c) {   // 이 일정의 한글 이름·좌표 (이동 = 다음 장소)
+  if (!isKrTrip()) return null;   // 11/29 베타2 q13: 일본 여행(장소 이름이 한글 표기)에도 네이버·카카오·'한글로 보여 주기'가 나오던 것 → 한국 여행에서만
   const L = d.list || [], t = c.k === 'm' ? L.slice(L.indexOf(c) + 1).find(x => x.k !== 'm') || null : c; if (!t) return null;
   const P = window.GABOJA_DATA && GABOJA_DATA.places, p = t.pid && P && P[t.pid];
   const n = p ? p.n : String(t.q || t.to || t.sh || '').trim(); if (!n || HOME_RE.test(n) || !/[가-힣]/.test(n)) return null;
@@ -2001,15 +2024,8 @@ function setTheme(t, save) {
   if (save) { try { localStorage.setItem('gaboja-theme', t); } catch (_) {} }
   syncBar();
 }
-try { const q = new URLSearchParams(location.search).get('theme'), t = q === 'dark' || q === 'light' ? q : localStorage.getItem('gaboja-theme'); setTheme(t || 'light'); } catch (_) { setTheme('light'); }   // 11/15 #2: 처음엔 밝게 · 11/19 ?theme=dark|light = 미리보기용(저장 안 함)
-// 11/15 #2: 탑승권 빛줄기가 지나간 뒤, 기기가 다크 모드이고 아직 안 물어봤으면 한 번만 물어봄
-setTimeout(() => {
-  try { if (new URLSearchParams(location.search).get('theme') || localStorage.getItem('gaboja-theme') || localStorage.getItem('gaboja-theme-ask') || !matchMedia('(prefers-color-scheme: dark)').matches) return; localStorage.setItem('gaboja-theme-ask', '1'); } catch (_) { return; }
-  const a = document.createElement('div'); a.className = 'thask glass'; a.setAttribute('role', 'dialog'); a.setAttribute('aria-label', '다크 모드');
-  a.innerHTML = '<span>어두운 화면으로 볼까요?</span><button class="btn sec sm" data-a="no">그대로</button><button class="btn pri sm" data-a="dark">어둡게</button>';   // 11/18 G54
-  document.body.appendChild(a); requestAnimationFrame(() => a.classList.add('on'));
-  a.onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'dark') setTheme('dark', true); else { try { localStorage.setItem('gaboja-theme', 'light'); } catch (_) {} } a.classList.remove('on'); setTimeout(() => a.remove(), 300); };
-}, 2800);
+try { const q = new URLSearchParams(location.search).get('theme'), t = q === 'dark' || q === 'light' ? q : localStorage.getItem('gaboja-theme'); setTheme(t || 'system'); } catch (_) { setTheme('system'); }   // 11/29 동우님 보드 5번(베타2 q01·q05·q17): 처음엔 기기 모드 그대로(다크 폰 = 바로 다크, 묻지 않음) · 예전 11/15 #2: 처음엔 밝게 · 11/19 ?theme=dark|light = 미리보기용(저장 안 함)
+// 11/29 보드 5번: 예전 '어두운 화면으로 볼까요?'(11/15 #2) 묻기는 뺌 — 기기 모드를 따름
 try { const ty = JSON.parse(localStorage.getItem('gaboja-type')); if (ty && /^[LH][SE][FR][JP]$/.test(ty.code)) { document.documentElement.dataset.grp = ty.code.slice(0, 2); const tn = document.getElementById('typeN'); tn.textContent = ty.code.slice(0, 3) + (ty.code[3] === 'J' ? 'O' : 'U');   /* 11/23 4축 글자 화면 표시 O·U */ tn.hidden = false; const av = document.getElementById('typeAv'); if (av && window.GABOJA_CHAR) { av.innerHTML = GABOJA_CHAR(ty.code, { bg: false }); if (window.GABOJA_FIT) requestAnimationFrame(() => GABOJA_FIT(av.querySelector('svg'), 1.5)); av.dataset.c = ty.code; av.classList.add('gfx'); av.hidden = false; } const TY = window.GABOJA_TYPES && window.GABOJA_TYPES[ty.code]; document.getElementById('typeNm').textContent = TY && TY.name ? TY.name : '내 여행 유형'; document.querySelector('[data-m="type"]').href = 'test?from=app#r-' + ty.code; } } catch (_) {}
 document.querySelector('.pill .ttl b').textContent = TRIP_TITLE;
 
@@ -2029,7 +2045,7 @@ const EXT_IC = '<svg class="extic" viewBox="0 0 24 24" aria-hidden="true"><path 
 const PIN_IC = '<svg class="pinic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';   // 11/25 고정 표시 핀 아이콘
 const isCar = c => !!c && !!c.fly && c.ride === 'car';
 const dayOf = c => c && /^\d/.test(c.id || '') ? DAYS[parseInt(c.id, 10) - 1] : null;   // 일정 id '2-5' → 그 날 (직접 추가 'u3'는 null)
-const tmx = (d, c) => d && d.tbd ? '–' : c.s;   // 시각 미정인 날은 시각 대신 –
+const tmx = (d, c) => d && d.tbd ? '–' : String(c.s).replace('(다음 날)', '⁺¹');   // 시각 미정인 날은 시각 대신 – · 11/29 베타2(q02·q11): 좁은 시각 칸에서 '00:39(다음 날)'이 세 줄로 꺾이던 것 → 탑승권처럼 '00:39⁺¹'
 const rideWord = c => isCar(c) ? '차 출발' : c.ride === 'train' ? '열차' : '비행기';
 /* ---------- 시간대 제약 (11/13) ----------
    밤에만 의미 있는 일정(야경·일루미네이션·바·이자카야·포장마차 등) = 'night' → 17:30 전에 못 둠(옮김·추가 막음)
@@ -2947,13 +2963,32 @@ let lastFocus = null, sheetId = null, openTok = 0;
 // 다음 화면 그리기 때 실행 (그리기가 멈춘 환경에서도 50ms 뒤엔 실행)
 function nextFrame(fn) { let done = false; const go = () => { if (!done) { done = true; fn(); } }; requestAnimationFrame(go); setTimeout(go, 50); }
 const X_BTN = '<button class="ib" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+/* 11/29 동우님 보드 U2(UI 팁 2 'Expand the same element'): 일정 칸·타일을 눌러 시트가 열리면, 아래에서 올라오는 대신 '누른 칸 자리·크기'에서 시작해 시트로 펼쳐짐.
+   늘려 찌그러뜨리지 않고: 시트를 칸 높이로 옮겨 칸 모양으로 잘라 둔 뒤(clip-path) 제자리·전체로 0.38초. 닫힐 때는 지금처럼 아래로. 메뉴·버튼으로 연 시트·움직임 줄이기 설정은 그대로 */
+let xpSrc = null, xpAt = 0;
+document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.tile, .stop, .li'); if (t) { xpSrc = t; xpAt = Date.now(); } }, true);
+function sheetFrom(sh) {
+  const src = xpSrc; xpSrc = null;
+  if (!src || Date.now() - xpAt > 900 || !src.isConnected || !src.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const s = src.getBoundingClientRect();
+  sh.style.transition = 'none'; sh.classList.add('on'); const f = sh.getBoundingClientRect();
+  if (!f.height || s.width > f.width + 1) { sh.style.transition = ''; return true; }
+  const dy = Math.round(s.top - f.top), L = Math.max(0, s.left - f.left), R = Math.max(0, f.right - s.right), B = Math.max(0, f.height - s.height);
+  sh.style.transform = 'translate(-50%, ' + dy + 'px)'; sh.style.clipPath = 'inset(0px ' + R + 'px ' + B + 'px ' + L + 'px round 12px)';
+  void sh.offsetWidth;
+  const E = '.38s cubic-bezier(.2,.8,.2,1)';
+  sh.style.transition = 'transform ' + E + ', clip-path ' + E;
+  sh.style.transform = ''; sh.style.clipPath = 'inset(0px 0px 0px 0px round 0.6813rem 0.6813rem 0px 0px)';
+  clearTimeout(sh._xp); sh._xp = setTimeout(() => { sh.style.transition = ''; sh.style.clipPath = ''; }, 420);
+  return true;
+}
 function openSheet(html) {
   if (typeof st !== 'undefined') st.stayP = null;   // 리뷰 #7
   lastFocus = document.activeElement;
   $('#sheetIn').innerHTML = html; $('#sheet').scrollTop = 0; pushLayer();
   const tok = ++openTok;
   $('#scrim').hidden = false; document.documentElement.classList.add('locked');
-  nextFrame(() => { if (tok !== openTok) return; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); });
+  nextFrame(() => { if (tok !== openTok) return; $('#scrim').classList.add('on'); if (!sheetFrom($('#sheet'))) $('#sheet').classList.add('on'); });   // 11/29 U2
   setTimeout(() => { const f = $('#sheet').querySelector('input, button, a'); f && f.focus({ preventScroll: true }); }, 60);
 }
 // 5. 메뉴·시트를 열면 기록 한 칸 → 폰 '뒤로'를 누르면 페이지를 떠나지 않고 닫힘
@@ -2981,7 +3016,20 @@ const FM = (k, o) => {
 /* 11/28 P1(폰 피드백 '일본어판 토스트가 한국어'): 한국어 조각을 문자열로 이어 붙이면 사전 틀이 안 맞아 번역이 안 됨 → 이름·시각·시간이 든 알림은 전부 FM(틀, {x}), 조각을 ' · '로 잇는 건 TJ(조각마다 번역한 뒤 이음). TT = 조각 하나 번역(한국어판은 그대로) */
 const TT = s => window.T ? T(String(s)) : s;
 const TJ = (...p) => p.filter(Boolean).join(' · ');
+/* 11/29 보드 U1: 복사 줄(내 링크·보기 링크·위챗)은 복사가 끝날 때까지 시트를 열어 두고 → 성공이면 그 줄이 맥박+체크 후 0.65초 뒤 닫힘, 실패면 바로 닫힘.
+   끝났는지는 copyLater가 띄우는 토스트로 앎(복사 함수는 그대로) · 6초 안에 소식이 없으면 그냥 닫음 */
+let okBtn = null, okT = 0;
+function okHold(k) { okBtn = document.querySelector('.shlist [data-sh="' + k + '"]'); clearTimeout(okT); okT = setTimeout(() => { okBtn = null; closeAll(); }, 6000); if (!okBtn) { clearTimeout(okT); closeAll(); } }
+function okDone(m) {
+  const bad = /못|안 됨|찾지|부족|만든 뒤|눌러 주세요/.test(m); if (!bad && !/복사/.test(m)) return;   // '공유 준비 중…' 같은 중간 알림은 기다림
+  const b = okBtn; okBtn = null; clearTimeout(okT);
+  if (bad || !b || !b.isConnected) { closeAll(); return; }
+  const ic = b.querySelector('.shic'); if (ic && !ic.querySelector('.okck')) ic.insertAdjacentHTML('beforeend', '<svg class="okck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+  b.classList.remove('okp'); void b.offsetWidth; b.classList.add('okp', 'okx');
+  setTimeout(() => { closeAll(); b.classList.remove('okp', 'okx'); }, 650);
+}
 function toast(m, undo, ms) {
+  if (okBtn) okDone(String(m));
   const t = $('#toast'); $('#toastTx').textContent = m; undoFn = undo || null;
   $('#toastBtn').hidden = !undo; t.classList.toggle('has', !!undo); t.classList.add('on');
   clearTimeout(tt); tt = setTimeout(() => { t.classList.remove('on', 'has'); undoFn = null; }, ms || (undo ? 6500 : 2200));   // 11/28 I10(B18): 되돌리기 알림은 6.5초(전엔 4.5초 — 놓치기 쉬웠음)
@@ -3026,6 +3074,7 @@ const STAYS = [30, 60, 90, 120, 180];
 /* ---------- 장소 사진 (11/14) — ① 위키·Openverse 사진(ph) → ② 구글 장소 사진(키 있을 때) → ③ 스트리트뷰 → ④ 선 아이콘.
    사진은 원본 URL로 직접 표시(저장 안 함). 저작자·라이선스는 사진 아래 한 줄. 실패(onerror)하면 다음 단계. ---------- */
 const VZTR_API = 'https://vztr-api.d-chive33-a29.workers.dev';   // 11/19 E0: 구글 사진 = 우리 서버(Cloudflare Worker)가 대신 찾음 → 페이지에 사진 키 없음 (server/worker.js)
+(() => { const s = document.createElement('script'); s.src = 'ts.js?v=1'; s.async = true; document.head.appendChild(s); })();   // 11/29 봇 방지(Turnstile) — 저장·메일·신청 요청에만 토큰(ts.js)
 const GDEV = (() => { try { if (/[?&]dev=1/.test(location.search)) localStorage.setItem('vztr-dev', '1'); if (/[?&]dev=0/.test(location.search)) localStorage.removeItem('vztr-dev'); return localStorage.getItem('vztr-dev') === '1' ? '&dev=1' : ''; } catch (_) { return ''; } })();   // 11/26 작업용 기기(?dev=1 한 번)는 구글 유료 호출 안 함 → 서버가 대신 '없음' 응답
 const PH_KEY_G = () => /^(https:\/\/(www\.)?(larchive\.page|vztr\.app)|https:\/\/vztr-api\.d-chive33-a29\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin), PH_KEY_M = () => window.GABOJA_MAPS_KEY || '';
 // 11/24 오사카관광국 사진(license 'OCTB'): 일본어 외 표기 = '©Osaka Convention & Tourism Bureau' 그대로(관광국 회신 11/24, 한·영 같은 문구)
@@ -3137,7 +3186,8 @@ function shareReady() {   // 공유 창을 열 때 미리: 주소가 없으면 �
 function viewLink() { const p = rawPlan(), m = p && cloudGet()[p.made]; return m ? 'https://vztr.app/#v=' + m.id : ''; }   // 11/19 W8: 남에게 보내는 보기 전용 링크
 function cloudLink() { const p = rawPlan(), m = p && cloudGet()[p.made]; return m ? 'https://vztr.app/#g=' + m.id + '.' + m.key : ''; }
 function cloudOpen() {   // #g=id.key 로 열면 서버 가이드북을 이 기기에 넣고(지금 여행은 '내 여행'에 보관) 다시 엶
-  const g = location.hash.match(/#g=([A-Za-z0-9]{12})\.([A-Za-z0-9]{20})/); if (!g) return;
+  const g = location.hash.match(/#g=([A-Za-z0-9]{12})\.([A-Za-z0-9]{20})/);
+  if (!g) { if (/#g=/.test(location.hash)) { if (!rawPlan()) noShare(); else toast('가이드북을 찾지 못했어요'); try { history.replaceState(null, '', location.pathname); } catch (_) {} } return; }   // 11/29 베타2 q08: 잘린 내 링크(#g=id만·키 틀린 길이)도 안내
   setTimeout(() => toast('가이드북 불러오는 중'), 300);
   fetch(VZTR_API + '/plan/' + g[1]).then(r => r.json()).then(j => {
     const d = j && j.data;
@@ -3270,7 +3320,8 @@ function sheetHtml(d, c) {
   const chgB = canClose(c) ? '<button class="btn pri" type="button" data-closed="' + c.id + '">바꾸기</button>' : '', prim = chgB + arcB, np = (prim.match(/<button class="btn/g) || []).length;
   if (np) {
     h += '<div class="acts sec' + np + ' d14p">' + prim + '</div>';
-    if (nvB || n2) h += '<button class="btn d14more" type="button" data-more aria-expanded="false"><span>더 보기</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pbtns d14box" hidden>' + nvB + (n2 ? '<div class="acts sec' + n2 + '">' + row2 + '</div>' : '') + '</div>';
+    const row2m = w5m ? '<button class="btn sec" type="button" data-kosh="' + c.id + '">한글로 보여 주기</button>' : gmB, n2m = (row2m.match(/<(?:a|button) class="btn/g) || []).length;   // 11/29 베타2(q02·q06): 위 주 버튼(바꾸기·일정에서 빼기)과 같은 버튼이 '더 보기' 안에 또 나오던 것 → 빼기·비슷한 곳(=바꾸기)은 위에만
+    if (nvB || n2m) h += '<button class="btn d14more" type="button" data-more aria-expanded="false"><span>더 보기</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pbtns d14box" hidden>' + nvB + (n2m ? '<div class="acts sec' + n2m + '">' + row2m + '</div>' : '') + '</div>';
   } else if (nvB || n2) h += '<div class="pbtns">' + nvB + (n2 ? '<div class="acts sec' + n2 + '">' + row2 + '</div>' : '') + '</div>';
   if (w5m) h += '<div class="w5alt">' + w5m + '</div>';   // 11/25 리뷰: 영어판 한국 = 주 버튼 줄이 먼저, 네이버·카카오는 그 아래 다른 앱으로
   return h + '</div>';
@@ -3285,7 +3336,7 @@ function memoSheet() {
   const nTodo = tm.filter(m => !m.done).length + DAYS.reduce((a, d) => a + d.list.reduce((b, c) => b + (c.memo ? c.memo.filter(m => !m.done).length : 0), 0), 0), nDone = memoTotal() - nTodo;
   let h = '<div class="shd"><div><h3 id="sheetTitle">메모 모아 보기</h3><p class="sub one">할 일 ' + nTodo + ' · 완료 ' + nDone + ' · 체크하면 완료로 옮겨져요</p></div>' + X_BTN + '</div><div class="body">'
     + '<span class="mtitle">할 일 ' + nTodo + '</span>'
-    + '<div class="mpost"><span class="mh">여행 전체</span>' + memoLines(tm, 'trip', 'todo') + memoAdd('trip', '예: 환전 · 유심 · 보조배터리') + '</div>'
+    + '<div class="mpost"><span class="mh">여행 전체</span>' + memoLines(tm, 'trip', 'todo') + memoAdd('trip', (window.VZTR_LANG || 'ko') === 'ko' && isKrTrip() ? '예: 충전기 · 보조배터리 · 우산' : '예: 환전 · 유심 · 보조배터리') + '</div>'
     + grp('todo')
     + (nTodo ? '' : '<p class="sub">' + (nDone ? '체크 안 된 메모 없음' : '일정을 눌러 메모를 적으면 여기에 모여요') + '</p>')
     + (nDone ? '<details class="mfold" id="memoDone"' + (keep ? ' open' : '') + '><summary><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>완료 ' + nDone + '</summary><div class="mfbody">'
@@ -3379,6 +3430,7 @@ function loadEdits() {
     if (!e) { migrateMemos(all); return; }
   }
   if (e.v !== 1) return;
+  try { planSafe(e); } catch (_) {}   // 11/29 보안 점검: 공유받은 편집본도 같은 규칙
   try {
     (e.days || []).forEach(sd => { const d = DAYS.find(x => x.no === sd.no); if (!d || !Array.isArray(sd.list) || !Array.isArray(sd.slots)) return; minFixItems(sd.list); d.list = sd.list; d.slots = sd.slots; if (Array.isArray(sd.wake)) d.wake = sd.wake; d.lates = sd.lates || null; d.clash = !!sd.clash; d.tbd = !!sd.tbd; });
     if (e.notes) { minFixNotes(e.notes); Object.keys(NOTES).forEach(k => delete NOTES[k]); Object.assign(NOTES, e.notes); }
@@ -3412,7 +3464,7 @@ function fixNotes(d, c) {
 // 엔진 입력 = PLAN.inp (없는 옛 일정은 유형·날짜·도시로 복원). 다른 날·메모(같은 장소)·여행 메모는 그대로
 function loadGen(cb) {
   if (window.GABOJA_GEN) { loadGD(() => cb(window.GABOJA_GEN)); return; }
-  loadGD(() => { try { fetch('gen.js?v=20').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
+  loadGD(() => { try { fetch('gen.js?v=21').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
 }
 let regenBusy = false;
 function regenDay(d, c, dep, arr, fno, done0) {
@@ -3449,6 +3501,7 @@ document.addEventListener('input', e => {
   if (el.dataset.rf === 'dep' || el.dataset.rf === 'arr') {
     const v = el.value.replace(/\D/g, '').slice(0, 4); el.value = v.length > 2 ? v.slice(0, 2) + ':' + v.slice(2) : v;
     const bad = (v.length >= 2 && +v.slice(0, 2) > 23) || (v.length === 4 && +v.slice(2) > 59), w = el.closest('.tmw'); if (w) { w.dataset.bad = bad ? '1' : ''; w.classList.remove('auto'); }
+    { const bx = el.closest('.rideedit'), h = bx && bx.querySelector('#rfHint'); if (h && h.dataset.k === 'miss') { h.textContent = ''; h.dataset.k = ''; } }   // 11/29 베타2: 시각을 직접 넣으면 '못 찾았어요' 안내 지움
     return;
   }
   if (el.dataset.rf !== 'no') return;
@@ -3459,7 +3512,7 @@ document.addEventListener('input', e => {
     hint.textContent = '시각 찾는 중…';
     fetch(VZTR_API + '/flight?' + new URLSearchParams({ no, date: box.dataset.date })).then(r => r.json()).then(j => {
       if (my !== rfN) return;
-      if (!j || !j.dep || !j.dep.t) { hint.textContent = j && j.e === 'nokey' ? '' : '그날 이 편을 못 찾았어요 · 시각을 직접 넣어 주세요'; return; }
+      if (!j || !j.dep || !j.dep.t) { hint.textContent = j && j.e === 'nokey' ? '' : '그날 이 편을 못 찾았어요 · 시각을 직접 넣어 주세요'; hint.dataset.k = j && j.e === 'nokey' ? '' : 'miss'; return; }
       [['dep', j.dep.t], ['arr', j.arr.t]].forEach(([k, v]) => { const i = box.querySelector('[data-rf="' + k + '"]'); if (i && v) { i.value = v; const w = i.closest('.tmw'); if (w) { w.dataset.bad = ''; w.classList.add('auto'); } } });
       hint.textContent = j.dep.iata + ' ' + j.dep.t + ' → ' + j.arr.iata + ' ' + j.arr.t + (j.arr.date && j.arr.date !== j.dep.date ? '(+1)' : '') + ' · 항공편 정보 AeroDataBox';
     }).catch(() => { if (my === rfN) hint.textContent = ''; });
@@ -3679,15 +3732,17 @@ function suggest(d, p, du, tw) {
   const hmI = L.findIndex(x => /집 도착/.test(x.sh || x.n || '')), hiGap = hmI < 0 ? L.length : (hmI > 0 && L[hmI - 1].k === 'm' ? hmI - 1 : hmI);
   const meal = !!p && (p.k === 'restaurant' || (p.k === undefined && (p.t || []).includes('맛집'))), cafeP = !!p && !meal && (p.k === 'cafe' || (p.t || []).includes('카페'));
   const WIN = meal ? [[690, 840], [1050, 1230]] : cafeP ? [[840, 1050]] : [];
+  /* 11/29 베타2(q01·q02·q03·q06·q08): ① 하루 첫 일정(기상 등) 앞 = 08:00 자리로 치던 것 → 그 앞엔 안 넣음 ② 도착하는 날 = 비행기·기차(fly)로 그 도시에 닿기 전(집·출발 공항에 있는 시간)엔 안 넣음 */
+  const fi = L.findIndex(x => x.fly), lo = fi >= 0 && !L.slice(0, fi).some(x => x.pid) ? fi + 1 : 1;
   const free = [], fw = [];
-  for (let i = 0; i <= Math.min(L.length, hiGap); i++) {
-    const pe = i ? toMin(L[i - 1].e) : 480, ns = i < L.length ? toMin(L[i].s) : 1350, s = Math.max(pe, o, from);
+  for (let i = lo; i <= Math.min(L.length, hiGap); i++) {
+    const pe = toMin(L[i - 1].e), ns = i < L.length ? toMin(L[i].s) : 1350, s = Math.max(pe, o, from);
     if (s + du <= Math.min(ns, c)) free.push({ i, s });
     WIN.forEach(w => { const s2 = Math.max(pe, o, from, w[0]); if (s2 <= w[1] && s2 + du <= Math.min(ns, c)) fw.push({ i, s: s2 }); });
   }
   const g1 = pick(fw.length ? fw : free); if (g1) return { s: g1.s, why: nearWhy(g1.dt, '빈 시간' + (p && p.o ? ' · 영업 중' : '')), add: g1.dt ? g1.dt.add : null };
   const push = [];
-  for (let i = 1; i <= Math.min(L.length, hiGap); i++) {
+  for (let i = lo; i <= Math.min(L.length, hiGap); i++) {
     const pe = toMin(L[i - 1].e), s = Math.max(pe, o, from);
     if (L[i] && s > toMin(L[i].s)) continue;   // 하고 있는 일정 한가운데엔 안 넣음
     if (s + du <= Math.min(c, DAY_CAP) && !(L[i] && L[i].fly) && !L[i - 1].fly) push.push({ i, s });
@@ -3956,11 +4011,11 @@ function menuSheet(k) {
   else if (k === 'memo') { memoSheet(); }
   else if (k === 'tips') { closeAll(); if ($('#v-plan').hidden) document.querySelector('.tabs [data-v="v-plan"]').click(); $('#tips').open = true; setTimeout(() => $('#tips').scrollIntoView({ behavior: 'smooth', block: 'start' }), 250); }
   else if (k === 'link') {   // 11/19 W8: 보기 전용 링크(받은 사람은 보기만, 내 가이드북은 안 바뀜)
-    closeAll();
+    okHold(k);   // 11/29 U1(전엔 closeAll 바로)
     copyLater(shareWait(), '보기 전용 링크 복사됨');
   }
   else if (k === 'mine') {   // 11/19 W12: 서버에 보관된 내 가이드북 링크 (가진 사람은 열고 고칠 수 있음)
-    closeAll();
+    okHold(k);   // 11/29 U1
     const u = cloudLink();
     if (/#sample=|#v=/.test(location.hash)) { toast('내 가이드북 화면에서 눌러 주세요'); return; }
     if (!u) { shareWait().then(v => { const c = cloudLink(); if (v && c) copyLater(Promise.resolve(c), '내 링크 복사됨 · 다른 폰에서 열면 그대로 이어져요'); }); return; }
@@ -3981,7 +4036,7 @@ function menuSheet(k) {
     const go = u => { const href = u ? 'https://wa.me/?text=' + encodeURIComponent('VZTR · ' + String(stt).trim() + ' ' + u) : ''; if (w) { if (href) { try { w.opener = null; } catch (_) {} w.location.href = href; } else w.close(); } else if (href) window.open(href, '_blank', 'noopener'); };
     if (u0) go(u0); else shareWait().then(go, () => go(''));
   }
-  else if (k === 'wx') { closeAll(); copyLater(shareWait(), '링크를 복사했어요 · 위챗에 붙여 넣어 보내 주세요'); }   // 11/28 I14: 위챗 = 웹 공유 URL 없음 → 링크 복사
+  else if (k === 'wx') { okHold(k); copyLater(shareWait(), '링크를 복사했어요 · 위챗에 붙여 넣어 보내 주세요'); }   // 11/28 I14: 위챗 = 웹 공유 URL 없음 → 링크 복사
   else if (k === 'share') {
     closeAll();
     if (!navigator.share) { toast('이 브라우저는 공유를 지원하지 않아요 · 링크를 복사해 주세요'); return; }
@@ -4150,6 +4205,7 @@ $('#addBtn').onclick = () => {
 $('#menuBtn').onclick = () => { lastFocus = $('#menuBtn'); pushLayer(); const tok = ++openTok; $('#scrim').hidden = false; nextFrame(() => { if (tok !== openTok) return; $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); }); setTimeout(() => $('#drawer [data-m]').focus({ preventScroll: true }), 60); };
 $('#menuBtn').addEventListener('click', () => setTimeout(() => { try { fitLines(); } catch (_) {} }, 80));   // F-08: 메뉴를 열 때 유형 이름 한 줄 맞춤
 $('#drawer').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return;
+  if (b.dataset.m === 'alert') { $('#drawer').classList.remove('on'); if (window.VZTR_ALERT) setTimeout(VZTR_ALERT.open, 120); return; }   // 11/29 보드 3번
   if (b.tagName === 'A') { e.preventDefault(); const href = b.getAttribute('href'); layerOn = false; try { history.replaceState(null, ''); } catch (_) {} location.href = href; return; } $('#drawer').classList.remove('on'); menuSheet(b.dataset.m); };
 $('#scrim').onclick = closeAll;
 if (window.VZTR_FX) document.querySelectorAll('.dlegal a[href$=".html"]').forEach(a => { a.href = '../' + a.getAttribute('href') + '#' + window.VZTR_LANG; });   // 11/24 영어판 = 상위 폴더의 문서 영어 부분 · 11/26 다국어 #ja 등
@@ -4221,6 +4277,9 @@ renderDays(); renderPlan(); renderNow(); renderTrail(); arcCount(); memoCount();
 window.addEventListener('beforeprint', () => { try { buildPrintDoc(); } catch (_) {} });   // 브라우저 메뉴·Ctrl+P로 인쇄해도 빈 쪽 안 나오게
 try { if (new URLSearchParams(location.search).get('print') === '1') { buildPrintDoc(); } } catch (_) {}   // 점검용: 인쇄 문서만 만듦 (인쇄 창 안 띄움)
 try { if (/#g=/.test(location.hash)) cloudOpen(); else cloudSync(1500); } catch (_) {}   // 11/19 W12
+/* 11/29 동우님 보드 8번(베타2 q09): 오프라인 지원은 출시 뒤 — 지금은 망이 끊기고 이어질 때 한 줄씩만 */
+window.addEventListener('offline', () => toast('연결이 끊겼어요 · 이 화면은 그대로 볼 수 있어요 · 새로고침은 연결된 뒤에', null, 6000));
+window.addEventListener('online', () => { toast('다시 연결됐어요'); try { cloudSync(1500); } catch (_) {} });
 try { if (window.VZTR_VIEW === 1) setTimeout(() => toast('공유받은 가이드북이에요 · 보기 전용'), 500); else if (window.VZTR_VIEW === -1) noShare(); } catch (_) {}   // 11/19 W8 · 11/28 I2: 못 불러오면 남의 예시 일정 대신 안내 화면
 /* 11/28 I2(V5·B90·B77): 보기 전용 링크(#v=)·공유 링크(#g=)를 못 불러왔을 때 — 뒤에 깔린 예시 일정(오사카·교토)을 보여 주지 않고 안내 + '내 여행 만들기'만 */
 function noShare() {

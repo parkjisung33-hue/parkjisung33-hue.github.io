@@ -67,7 +67,9 @@
     cafeGapMin: 180, cafeMaxLike: 2, cafeMaxNone: 1,   // R3
     stayCafe: 60, stayFashion: 45, stayOtherShop: 30,  // R4
     capF: 9, capR: 7,                                 // R5
+    moveCheckin: 960,                                 // 11/29 E1 옮기는 날 체크인 목표 16:00 [판단: 보통 체크인 15:00 + 오후 구경 한 곳] — 짐만 맡겼으면 이 시각쯤 돌아와 체크인
   };
+  const MVCI = DAYRULE.moveCheckin;
   const MORN_EXC = /회(?!전)|횟집|해산물|고기|갈비|구이|야키니쿠|焼肉|징기스칸|모츠나베|라멘|라면|술집|이자카야|야키토리|스시|초밥|오마카세|코스|카이센동|생선|장어|우설|카츠|쿠시카츠|샤브|삼겹|곱창|바베큐|BBQ|술|밤/;
   const MORN_INC = /브런치|빵|베이커리|죽|국밥|해장|토스트|샌드위치|모닝|카페|우동|소바|오니기리|주먹밥|팬케이크|와플|커피|스콘|도넛|크루아상|크로와상|베이글|샐러드|설렁탕|곰탕|순두부|백반|도시락|케이크|쌀국수|유바|오반자이|디저트/;
   const morningOK = p => { const x = [p.n, p.sh, p.say, p.mu, p.sig, (p.tg || []).join(' ')].join(' '); return !MORN_EXC.test(x) && MORN_INC.test(x); };
@@ -86,6 +88,9 @@
   const FOODST = /요코초|横丁|포장마차|포차|야타이|술집|이자카야|먹거리|시장|맛집 ?(동네|거리|골목)|떡볶이타운|통닭거리|펍|주점|다찌|막걸리|먹자|양조|브루어리|다치노미|낮술/;
   const foodX = p => !p ? '' : p.kind === 'restaurant' ? 'r' : ['street', 'market', 'bar'].includes(p.kind) && (p.tg || []).some(t => t === '맛집' || t === '야타이') && FOODST.test([p.n, p.say, p.say2].join(' ')) ? 'f' : '';
   const foodGap = (a, b) => a === 'r' && b === 'r' ? DAYRULE.restGapMin : DAYRULE.foodGapMin;
+  /* 11/29 E2: 저녁 뒤 2차(19:00 이후 술집·술집 골목·야타이)는 '먹는 곳 간격' 90분 대신 20분 — 밤엔 술 한잔 취향이 저녁 바로 뒤 술집 골목에 막혀 하루도 안 들어가던 것(교토 폰토초 등) [판단] */
+  const drinkP = p => !!p && p.kind !== 'restaurant' && (p.kind === 'bar' || (p.tg || []).includes('술집·밤') || (p.tg || []).includes('야타이'));
+  const fGapOf = (p, s, fa, fb) => fa === 'r' && fb === 'r' ? DAYRULE.restGapMin : drinkP(p) && s >= 1140 ? 20 : DAYRULE.foodGapMin;
   /* 11/28 G6 체인 = 이름 첫 단어가 같고(2글자↑) 서로 다른 동네 장소가 2곳 이상인 것 — 도시·동네 이름·음식 이름 같은 첫 단어는 체인이 아님(GEO). 값 = 같은 체인 장소 id 목록 */
   const GEO = new Set(['도쿄', '오사카', '교토', '삿포로', '서울', '부산', '고베', '나라', '후쿠오카', '제주', '경주', '강릉', '전주', '여수', '수원', '속초', '통영', '대구', '인천', '오타루', '난바', '도톤보리', '카페', '더', '원조', '찻집', '스시', '우동', '카레', '킷사', '깃사', '커피샤', '징기스칸', '모츠나베', '오코노미야키', '야키토리', '마루야마', '홋카이도', '가모강', '하카타', '시부야', '긴자', '니혼바시', '아키하바라', '후쿠오카시', '나가타', '이모네']);
   Object.values(D.clName || {}).forEach(v => String(v).split(/[·,()\s]/).forEach(w => { if (w.length >= 2) GEO.add(w); }));
@@ -209,6 +214,10 @@
     for (const [w, n] of h.cn || []) if (w === wd && Math.ceil(date.getDate() / 7) === n) return { ok: false, why: '매월 ' + n + '번째 ' + WDK[date.getDay()] + '요일 휴무' };
     // 휴무일: 'MM-DD'는 매년, 'YYYY-MM-DD'는 그 해 그날만 ('..'로 기간)
     for (const c of h.cd || []) { const [a, b] = c.split('..'), v = a.length > 5 ? ymd : md; if (b ? (a <= b ? v >= a && v <= b : v >= a || v <= b) : v === a) return { ok: false, why: '휴무일' }; }
+    if (p.ss) {   // 11/29 T 공연: 회차 시작 시각에만 · 도착(t) 뒤 60분 안 회차 · 끝 = 시작 + 머무는 시간
+      for (const st of (p.ss[wd] || p.ss.all || [])) { const S = toMin(st); if (S >= t && S - t <= 60) return { ok: true, start: S, end: S + stay, waited: S > t, opensAt: null, ran: [st, toT(S + stay)] }; }
+      return { ok: false, why: '공연 시각 아님' };
+    }
     const winter = [11, 0, 1].includes(date.getMonth());
     const mo = date.getMonth() + 1, byM = h.m && Object.keys(h.m).find(k => { const [a, b] = k.split('-').map(Number); return a <= b ? mo >= a && mo <= b : mo >= a || mo <= b; });
     const ranges = (h.w && h.w[wd]) || (byM && h.m[byM]) || (winter && h.wi) || h.o; if (!ranges || !ranges.length) return { ok: true, start: t, unknown: true };
@@ -318,7 +327,8 @@
     // 11/26 R1~R5 하루 규칙 도우미 (상수 = DAYRULE)
     const CAFE_MAX = likes.has('카페') ? DAYRULE.cafeMaxLike : DAYRULE.cafeMaxNone, PLACE_CAP0 = (F ? DAYRULE.capF : DAYRULE.capR) - (CK || CS ? (F ? 1 : 2) : 0);   // 11/28 D1 아이·어르신 하루 −1곳(여유형은 −2: 여유형 기본 7곳은 거리상 잘 안 차서 −1로는 안 줄었음)
     const SPARSE = new Set(); { const cc = {}; Object.values(PL).forEach(p => { if (p.kind !== 'hub' && p.kind !== 'restaurant') cc[p.city] = (cc[p.city] || 0) + 1; }); Object.keys(cc).forEach(c => { if (cc[c] < 60) SPARSE.add(c); }); }   // 11/28 회귀 보정: 장소 DB가 작은 도시(제주 34곳 등)는 빈 시간 채울 때 더 멀리·이동 더 늘어도 허용
-    let NEARW = 1, RETC = null;   // RETC = 마지막 날 역 보관함 방식일 때 돌아올 곳(역 동네 키)   // 11/28 G8 마지막 날 '숙소 근처 우선' 배수(아래 날 루프에서)
+    let NEARW = 1, RETC = null, OLDCL = '', CURSLOT = '', NIGHTRES = false;   // 11/29 E2 NIGHTRES = 밤 취향(술·야경)이면 낮 조각은 하루 장소 수에서 한 자리 남겨 둠
+      // OLDCL = 11/29 E1 같은 도시 숙소 옮기는 날 옛 숙소 동네(짐 맡긴 뒤 되돌아가지 않게)   // RETC = 마지막 날 역 보관함 방식일 때 돌아올 곳(역 동네 키)   // 11/28 G8 마지막 날 '숙소 근처 우선' 배수(아래 날 루프에서)
     let PLACE_CAP = PLACE_CAP0;   // 11/28 G5: 도착일은 가볍게 — 날마다 바뀜(아래 날 루프 처음: 도착 첫날 알차게 5 · 여유롭게 4)
     const kOf = x => (x && x.pid && PL[x.pid] ? PL[x.pid].kind : '');
     const isStopX = x => !!(x && x.pid && PL[x.pid] && !x.fly && x.k !== 'm');
@@ -328,7 +338,7 @@
       for (const x of list) {
         if (!x || x.k === 'm' || x.s == null) continue;
         const kd = kOf(x), st = isStopX(x);
-        if (st) { const fx = foodX(PL[x.pid]); if (fx) { if (pf && (fx === 'f' || pf.fx === 'f') && x.s - pf.e < foodGap(pf.fx, fx)) return true; pf = { fx, e: x.e }; } }   // 11/28 G1 R1b
+        if (st) { const fx = foodX(PL[x.pid]); if (fx) { if (pf && (fx === 'f' || pf.fx === 'f') && x.s - pf.e < fGapOf(PL[x.pid], x.s, pf.fx, fx)) return true; pf = { fx, e: x.e }; } }   // 11/28 G1 R1b
         if (kd === 'restaurant') {
           if (x.s < DAYRULE.morningBefore && !morningOK(PL[x.pid])) return true;
           if (pr && x.s - pr.e < DAYRULE.restGapMin) return true; pr = x;
@@ -342,7 +352,7 @@
     // 지금까지 그날 줄(DAYIT) + 이 조각에서 방금 넣은 줄(extra)에 이 장소(p, s~e)를 이어 붙이면 어긋나는 이유(없으면 '')
     const placeWhy = (p, s, e, extra, isMust) => {
       const list = DAYIT.concat(extra || []), kd = p.kind, fxp = foodX(p);
-      if (fxp && list.some(x => isStopX(x) && foodX(PL[x.pid]) && (fxp === 'f' || foodX(PL[x.pid]) === 'f') && !(s >= x.e + DAYRULE.foodGapMin || x.s >= e + DAYRULE.foodGapMin))) return '먹는 곳 간격 1시간 반 안';   // 11/28 G1 R1b
+      if (fxp && list.some(x => isStopX(x) && foodX(PL[x.pid]) && (fxp === 'f' || foodX(PL[x.pid]) === 'f') && !(s >= x.e + fGapOf(p, s, 'f', fxp) || x.s >= e + DAYRULE.foodGapMin))) return '먹는 곳 간격 1시간 반 안';   // 11/28 G1 R1b
       if (kd === 'restaurant') {
         if (s < DAYRULE.morningBefore && !morningOK(p)) return '아침 메뉴 아님(11:30 전)';
         if (list.some(x => kOf(x) === 'restaurant' && isStopX(x) && !(s >= x.e + DAYRULE.restGapMin || x.s >= e + DAYRULE.restGapMin))) return '식당 간격 3시간 안';
@@ -459,18 +469,21 @@
       const ordOf = (a, b) => chrono.indexOf(a) <= chrono.indexOf(b) ? [a, b] : [b, a];   // 제목 속 두 장소는 실제 가는 순서로
       const [n1, n2] = hd.length > 1 ? ordOf(hd[0], hd[1]) : [hd[0], undefined];
       const acnt = {}; pl.forEach(x => { const a = String(PL[x.pid].area || D.clName[PL[x.pid].cl] || '').split(/[·(]/)[0].trim(); if (a) acnt[a] = (acnt[a] || 0) + 1; });
-      const ars = Object.keys(acnt).sort((a, b) => acnt[b] - acnt[a]), ar = ars[0] || '', mood = MOOD[top[0]] || '산책';   // 동네 = 그날 가장 많이 간 동네(예전: 첫 장소 동네)
+      const ars = Object.keys(acnt).sort((a, b) => acnt[b] - acnt[a]), ar0 = ars[0] || '', mood = MOOD[top[0]] || '산책';   // 동네 = 그날 가장 많이 간 동네(예전: 첫 장소 동네)
+      /* 11/29 E3 (가상 베타 2차 q04·q13·q15·q17·q18: '긴자 쇼핑 산책'인데 시부야) — '동네 + 성격' 제목은 그 동네가 그날 장소의 절반 이상일 때만. 아니면 실제 가는 순서대로 '첫 동네에서 마지막 동네까지' */
+      const arOf = x => String(PL[x.pid].area || D.clName[PL[x.pid].cl] || '').split(/[·(]/)[0].trim(), ar = ar0 && acnt[ar0] * 2 >= pl.length ? ar0 : '';
+      const arSeq = pl.map(arOf).filter(Boolean), arA = arSeq[0], arZ = arSeq[arSeq.length - 1], arR = !ar && arA && arZ && arA !== arZ ? arA + '에서 ' + arZ + '까지' : '', arR2 = !ar && arA && arZ && arA !== arZ ? arA + ' → ' + arZ : '';   // 길면 화살표(13자 안)
       const LWN = /^(신궁|신사|공원|타워|성|미술관|박물관|해변|해수욕장|폭포|온천|정원|전망대|시계탑|동물원|수족관|운하|호수)$/   /* '상점가·골목·시장'만 남으면 무슨 곳인지 모름 → 뺌 */, lw = x => { const w = String(x || '').split(' '); return w.length > 1 && LWN.test(w[w.length - 1]) ? w[w.length - 1] : ''; }, l2 = lw(n2);
-      const mid = [n2 && n1 + '에서 ' + n2 + '까지', n2 && n1 + josa(n1) + ' ' + n2, l2 && n1 + josa(n1) + ' ' + l2, l2 && n1 + ' → ' + l2, ar && ar + ' ' + mood];   // 이름만 덩그러니는 안 씀(영어판 틀로 못 옮김)
+      const mid = [n2 && n1 + '에서 ' + n2 + '까지', n2 && n1 + josa(n1) + ' ' + n2, l2 && n1 + josa(n1) + ' ' + l2, l2 && n1 + ' → ' + l2, ar && ar + ' ' + mood, arR, arR2];   // 이름만 덩그러니는 안 씀(영어판 틀로 못 옮김)
       const alt = [];   // 같은 제목 반복일 때 쓸 다른 후보(번역 틀은 위 것과 같은 모양만): 셋째 장소와 짝 · 두 번째 동네
       if (hd.length > 2) { const [a, b] = ordOf(hd[0], hd[2]), [c, d] = ordOf(hd[1], hd[2]); alt.push(b && a + '에서 ' + b + '까지', d && c + '에서 ' + d + '까지', b && a + josa(a) + ' ' + b, d && c + josa(c) + ' ' + d); }
-      ars.slice(1, 3).forEach(a2 => alt.push(a2 + ' ' + mood));
+      ars.slice(1, 3).forEach(a2 => { if (acnt[a2] * 2 >= pl.length) alt.push(a2 + ' ' + mood); });   // 11/29 E3: 절반 넘는 동네만
       Object.keys(cnt0).sort((a, b) => cnt0[b] - cnt0[a]).forEach(m => { if (ar && MOOD[m] && MOOD[m] !== mood) alt.push(ar + ' ' + MOOD[m]); });   // 같은 동네·다른 성격('개항장 카페 산책')
       const F1 = chrono.slice(0, 2), L1 = chrono.slice(-2).reverse();   // 첫날 = 도착해서 가는 첫 장소들 · 마지막 날 = 떠나기 전 마지막 장소들
       // 11/28 번역: 첫 단어만 줄인 이름('치이카와' 등)은 장소 사전에 없어 영어판에 한글로 남음 → 줄이지 않음(긴 이름이면 동네+종류 제목 '○○ 쇼핑 산책'으로)   // 이름이 길면 첫 단어만('시모키타자와 빈티지 골목' → '시모키타자와') — 가장 먼저 가는 곳을 제목에 쓰려고
       const C = DT || (i > 1 && i < N) ? mid.concat(alt) : i === 1 ? F1.flatMap(n => ['도착하자마자 ' + n, n + '부터 시작']).concat([ar && '도착, ' + ar + ' ' + mood]) : L1.flatMap(n => ['마지막으로 ' + n]).concat(['돌아가는 날']);
       const ok = x => x && x.length <= 13;
-      return C.find(x => ok(x) && !(taken && taken.has(x))) || C.find(ok) || (ar && (ar + ' ' + mood).length <= 13 ? ar + ' ' + mood : t0.split(' — ')[0]);
+      return C.find(x => ok(x) && !(taken && taken.has(x))) || C.find(ok) || (ar && (ar + ' ' + mood).length <= 13 ? ar + ' ' + mood : arR && arR.length <= 13 ? arR : arR2 && arR2.length <= 13 ? arR2 : t0.split(' — ')[0]);
     };
     const homeTx = (hc, h) => '약 ' + mnTx(h) + (hc ? ' (차 기준, 추정)' : ' (가정)');
     // 11/20 문 앞 기준 (input.door — start.html이 서버 /door = 카카오 길찾기로 받아 넣음, 저장 안 함): 키 '허브>o|b' = { c: 차 분, p: 대중교통 분, pv: '공항버스 6002', early: 첫차 전일 수 있음 }
@@ -528,6 +541,12 @@
       const r2 = String(input.stay2.tx).trim(), m2 = C.bases.find(b => b.re && new RegExp(b.re).test(r2)) || C.bases.find(b => r2.includes(b.name.split('·')[0].trim()));
       const H2 = stayHome(C, r2, m2, input.stay2.ll), B2 = m2 || (H2 ? C.bases.slice().sort((a, b) => mins(a.key, H2) - mins(b.key, H2))[0] : null) || C.bases[0];
       const nm2 = H2 ? D.clName[H2] || B2.name : B2.name, from = Math.min(nights, Math.max(2, Math.round(+input.stay2.from) || nights));
+      if (!H2) {   // 11/29 E1 (가상 베타 2차 q03: 경주 여행 두 번째 숙소 '전주한옥마을' → 경주 안 숙소로 계산 · 전주 짐 → 석굴암 → 밤 전주 체크인) — 다른 도시 이름·장소면 두 번째 숙소를 쓰지 않고 알림
+        const oc = [...new Set(Object.values(D.cfg || {}).map(c => c.main).concat(Object.values(D.cfg || {}).map(c => c.side)).filter(Boolean))].find(c => c !== C.main && c !== C.side && r2.includes(c))
+          || ((Object.values(PL).find(p => p.city !== C.main && p.city !== C.side && p.kind !== 'hub' && p.n && p.n.length >= 3 && (r2.includes(p.n) || p.n.includes(r2) && r2.length >= 3)) || {}).city)
+          || (Object.keys(D.clName || {}).filter(k => D.cityOf[k] && D.cityOf[k] !== C.main && D.cityOf[k] !== C.side).map(k => [k, String(D.clName[k]).split('·').map(w => w.trim()).filter(w => w.length >= 2)]).filter(([k, ws]) => ws.some(w => r2.includes(w)) && !Object.keys(D.clName).some(k2 => (D.cityOf[k2] === C.main || D.cityOf[k2] === C.side) && String(D.clName[k2]).split('·').some(w => (w = w.trim()).length >= 2 && r2.includes(w)))).map(([k]) => D.cityOf[k])[0]);   // 11/29: 다른 도시 동네 이름(경주 여행에 '명동')도
+        if (oc) { assumed.push('두 번째 숙소 ‘' + r2.slice(0, 20) + '’ → ' + oc + '의 숙소라 이번 일정엔 안 넣었어요'); return null; }
+      }
       if (!H2) assumed.push('두 번째 숙소 ‘' + r2.slice(0, 20) + '’ → 목록에 없는 동네라 ' + nm2 + ' 기준으로 계산');
       return { from, A: { key: base, name: baseName, q: BQ }, B: { key: H2 || B2.key, bkey: B2.key, name: String(input.stay2.name || '').trim().slice(0, 14) || (ADDR(r2) ? nm2 + ' 숙소' : r2.slice(0, 14)), q: r2, calc: nm2 } };
     })() : null;
@@ -662,10 +681,10 @@
     const PIN = new Map();
     const pieceIn = pc => { let v = PIN.get(pc.id); if (v != null) return v; v = 0; const ids = pc.steps.map(s => s.place); if (ids.length > 1) v = Math.min(...perms(ids).map(o => o.reduce((m, x, k) => m + (k ? leg(o[k - 1], x).m : 0), 0))); PIN.set(pc.id, v); return v; };
     const legPen = (pc, slot, at, lf) => { if (!at || !pc.steps.length) return 0; const a = pc.steps[0].place, z = pc.steps[pc.steps.length - 1].place, from = posFrom(at);
-      lf = lf || leftNow(at); let p = (leg(from, a).m / 8 + (slot === 'am' && NEARW > 1 ? leg(a, RETC || base).m / 8 * (NEARW - 1) : 0)) + pieceIn(pc) / 12 + (pc.steps.some(s => lf.has(cl(s.place))) ? 16 : 0) + (slot === 'am' ? 0 : leg(z, RETC || base).m / (slot === 'night' ? 12 : 24)) * NEARW;   // 11/28 되돌아가기 감점 1.25→16 · G8: NEARW > 1 = 숙소가 역·공항에서 먼 마지막 날 — 짐 찾으러 돌아와야 하니 숙소에서 먼 조각일수록 더 감점
+      lf = lf || leftNow(at); let p = (leg(from, a).m / 8 + (slot === 'am' && NEARW > 1 ? leg(a, RETC || base).m / 8 * (NEARW - 1) : 0)) + pieceIn(pc) / 12 + (pc.steps.some(s => lf.has(cl(s.place))) ? 16 : 0) + (slot === 'am' ? 0 : leg(z, RETC || base).m / (slot === 'night' ? 12 : 24)) * NEARW + (slot === 'night' ? Math.max(0, leg(z, RETC || base).m - 40) / 3 : 0) + (OLDCL && pc.steps.some(s => cl(s.place) === OLDCL) ? 14 : 0);   // 11/29 E1: 밤 조각이 숙소에서 40분 넘게 멀면 더 감점(기치조지 21:33 → 숙소 22:39) · 옮기는 날 옛 숙소 동네 감점   // 11/28 되돌아가기 감점 1.25→16 · G8: NEARW > 1 = 숙소가 역·공항에서 먼 마지막 날 — 짐 찾으러 돌아와야 하니 숙소에서 먼 조각일수록 더 감점
       const mq = DAYMUST.filter(id => PL[id] && !pc.steps.some(s => s.place === id)); if (mq.length) p += Math.min(...mq.map(id => Math.min(...pc.steps.map(s => leg(s.place, id).m)))) / (mustQ.length ? 8 : 10);   // 직접 고른 곳(넣었든 아직이든) 가까이
       return p; };
-    function candidates(city, slot, at) { const lf0 = at ? leftNow(at) : null; return PC.filter(pc => pc.city === city && pc.slots.includes(slot) && !used.has(pc.id) && !pc.steps.some(st => usedPlaces.has(st.place) || SEEN.has(st.place))).map(pc => [score(pc) - legPen(pc, slot, at, lf0) + cafePref(pc.steps.filter(st => PL[st.place] && PL[st.place].kind === 'cafe').length, slot), pc]).sort((a, b) => b[0] - a[0]).map(x => x[1]); }
+    function candidates(city, slot, at) { const lf0 = at ? leftNow(at) : null, U = PREFS.length ? unmet() : []; return PC.filter(pc => pc.city === city && pc.slots.includes(slot) && !used.has(pc.id) && !pc.steps.some(st => usedPlaces.has(st.place) || SEEN.has(st.place))).map(pc => [score(pc) - legPen(pc, slot, at, lf0) + cafePref(pc.steps.filter(st => PL[st.place] && PL[st.place].kind === 'cafe').length, slot) + (U.length ? prefBoost(pc.steps.map(st => st.place), slot, U) : 0), pc]).sort((a, b) => b[0] - a[0]).map(x => x[1]); }
     // 조각을 지금 시각·위치에서 실제로 넣어 봄
     /* 11/24: 조각 안 장소 순서도 이동이 가장 짧게 — 원래 순서보다 4분 넘게 줄 때만 바꿔 봄(영업시간·밤/아침 전용에 걸리면 다음 순서). 실패 이유는 원래 순서 기준 */
     function tryPiece(pc, date, t, at) {
@@ -686,7 +705,7 @@
         if (pos !== st.place) { const L = leg(pos, st.place); if (CS && !L.walk && L.m > 45 && !(AWAYD && !items.length && !DAYIT.some(isStopX)) && String(pc.id).indexOf('must:') !== 0) return { fail: p.n + ' 이동 너무 김' };   // 11/28 D1 어르신: 대중교통 한 번 45분 넘는 곳 안 감
           if (L.m > 0) { items.push(mvItem(st.place, cur, L)); cur += L.m; } }
         // 11/26 R4 머무는 시간 상한 · R2 아침 메뉴 아니면 11:00까지 미룸(60분 넘게 미뤄야 하면 조각 실패) · R1 앞 식당 끝 + 180분까지 미룸(45분 넘게면 실패)
-        const stay = Math.round(stayCap(p, st.stay) * (CK || CS ? 1.3 : 1)); let c0 = cur;   // 11/28 D1 아이·어르신은 한 곳에 30% 더 오래(느린 걸음) — 같은 시간에 가는 곳이 줄어듦
+        const stay = Math.round(stayCap(p, st.stay) * ((CK || CS) && !p.ss ? 1.3 : 1)); let c0 = cur;   // 11/28 D1 아이·어르신은 한 곳에 30% 더 오래(느린 걸음) — 같은 시간에 가는 곳이 줄어듦
         if (p.kind === 'restaurant') {
           if (c0 < DAYRULE.morningBefore && !morningOK(p)) { if (DAYRULE.morningBefore - c0 > 60) return { fail: p.n + ' 아침 메뉴 아님(11:30 전)' }; c0 = DAYRULE.morningBefore; }
           else if (c0 >= MEALWIN.lunchFrom && c0 < DAYRULE.morningBefore) c0 = DAYRULE.morningBefore;   // 11/28 G1: 11:00~11:30 '점심'도 이르다는 지적 → 아침 메뉴 식당도 11:00 넘으면 11:30부터 (브런치는 11:00 전)
@@ -695,15 +714,15 @@
         }
         { const fxp = foodX(p);   // 11/28 G1 R1b: 먹거리 거리·시장·술집 골목이 낀 쌍 = 앞 끝 + 90분까지 미룸(60분 넘게 미뤄야 하면 조각 실패)
           if (fxp) { const lf = DAYIT.concat(items).filter(x => isStopX(x) && foodX(PL[x.pid]) && (fxp === 'f' || foodX(PL[x.pid]) === 'f')).reduce((m, x) => Math.max(m, x.e), -1);
-            if (lf >= 0 && c0 < lf + DAYRULE.foodGapMin) { if (lf + DAYRULE.foodGapMin - c0 > 60) return { fail: p.n + ' 먹는 곳 간격 1시간 반 안' }; c0 = lf + DAYRULE.foodGapMin; } } }
+            const fg = fGapOf(p, c0, 'f', fxp); if (lf >= 0 && c0 < lf + fg) { if (lf + fg - c0 > 60) return { fail: p.n + ' 먹는 곳 간격 1시간 반 안' }; c0 = lf + fg; } } }
         const o = openAt(p, date, c0, stay); if (!o.ok) return { fail: p.n + ' ' + o.why };
         const s = o.start, e = s + stay, isMust = String(pc.id).indexOf('must:') === 0;
         if (o.end && e > o.end + 1) return { fail: p.n + ' 닫는 시각' };
         { const why = placeWhy(p, s, e, items, isMust); if (why) return { fail: p.n + ' ' + why }; }
         { const labM = FOODK[p.kind] && st.meal && st.meal !== '간식' && ((s >= 570 && s <= 870 && rl) || (s >= 1050 && s <= 1260 && rd));   // R5 하루 장소 수 상한 (점심·저녁 자리는 남겨 둠, must는 넘겨도 넣음)
-          if (!isMust && !labM && dayStops(items) + 1 + (rl ? 1 : 0) + (rd ? 1 : 0) > PLACE_CAP) return { fail: p.n + ' 하루 장소 수 상한' }; }
+          if (!isMust && !labM && !p.ss && dayStops(items) + 1 + (rl ? 1 : 0) + (rd ? 1 : 0) + (NIGHTRES && CURSLOT !== 'night' ? 1 : 0) > PLACE_CAP) return { fail: p.n + ' 하루 장소 수 상한' }; }
         const tw = twOf(p, nightPc);
-        if (!isMust && twOf(p, false) !== 'night' && darkAt(p, s, date)) return { fail: p.n + ' 일몰 뒤 야외' };   // 11/28 G4 (밤 조각 안이어도 낮 야외 장소는 어두워진 뒤엔 안 넣음 — 제주 '밤 조각'에 용두암·샘물이 들어 있었음)
+        if ((!isMust || CK || CS) && twOf(p, false) !== 'night' && darkAt(p, s, date)) return { fail: p.n + ' 일몰 뒤 야외' };   // 11/29 E5 (가상 베타 2차 q05: 아이 동반인데 고른 해변·폭포가 19~20시) — 아이·어르신은 직접 고른 곳도 해 진 뒤 야외는 안 넣음('못 넣은 곳'으로 알림)   // 11/28 G4 (밤 조각 안이어도 낮 야외 장소는 어두워진 뒤엔 안 넣음 — 제주 '밤 조각'에 용두암·샘물이 들어 있었음)
         if (tw === 'night' && s < 1050) return { fail: p.n + ' 밤 전용(17:30 이후)' };   // 11/13: 야경·바 같은 밤 전용을 낮 시각에 넣지 않음
         if (tw === 'morning' && s >= 720) return { fail: p.n + ' 아침 전용(정오 전)' };
         if (FOODK[p.kind]) { const lab = st.meal && st.meal !== '간식' && ((s >= 570 && s <= 870 && rl) || (s >= 1050 && s <= 1260 && rd)); if (lab) { if (s <= 870) rl = false; else rd = false; } else if (fd.m + pm + rl + rd >= 3) return { fail: p.n + ' 하루 식사 3번 넘음' }; pm++; }   // 11/24 #9 끼니 자리(점심·저녁)는 남겨 둠
@@ -730,6 +749,7 @@
       return null;
     }
     function place(city, slot, date, t, at, until) {
+      CURSLOT = slot;
       if (mustQ.length) { const m = takeMust(date, t, at, until); if (m) return m; }
       const list = candidates(city, slot, at);
       for (const strict of [true, false]) for (const pc of list) {   // 1차: 끼니 겹치지 않는 조각 먼저, 없으면 겹치는 끼니는 '간식'으로
@@ -751,8 +771,24 @@
     const PN = likes.has('자연·산책'), PC_ = likes.has('전시·문화'), PF = likes.has('@famous'), PT = THM.size > 0;
     const PREF_NEED = [PN, PC_, PF, PT].filter(Boolean).length >= 2 ? 2 : [PN, PC_, PF, PT].some(Boolean) ? 1 : 0;
     const prefHit = p => !!p && ((SEE[p.kind] && ((PN && (p.tg || []).includes('자연·산책')) || (PC_ && (p.tg || []).includes('전시·문화')) || (PF && (p.fame || 0) >= 2))) || (PT && thHit(p.th) && (SEE[p.kind] || p.kind === 'shop')));
-    function pscore(id, p, slot, at, lf) {
-      if (p.kind === 'restaurant' || p.kind === 'hub') return -99;
+    /* 11/29 E2 (가상 베타 2차 q01·q02·q07·q11·q13·q17: 카페·빈티지 0곳 · 술·야경 없음 · 전시 거의 없음) — 고른 취향마다 '그날 한 곳은 꼭'. 취향 = 시작 화면 문장이 풀린 꼬리표(LIKE_TAGS)로 알아봄.
+       낮 취향(카페·쇼핑·골목·전시·자연·유명·주제) = 조각 고를 때 그날 아직 없는 취향 장소가 든 조각에 +6, 다 짠 뒤에도 없으면 하루 순서 다시 줄 세우기에서 취향 밖 한 곳을 가까운 취향 장소로 맞바꿈(영업·끼니·카페 규칙 그대로) ·
+       밤 취향(술·야경) = 밤 조각을 열고(여유형도) 술집 조각에 +9. 아이·어르신은 밤 취향 없음 */
+    const hasL = (...a) => a.some(x => likes.has(x)), tgL = (p, a) => (p.tg || []).some(t => a.includes(t));
+    const PREFS = [
+      hasL('카페', '빵', '말차') && { k: 'cafe', f: p => p.kind === 'cafe' || (p.kind !== 'restaurant' && tgL(p, ['빵', '말차'])) },
+      hasL('쇼핑', '옷·빈티지', '신발', '향수') && { k: 'shop', f: p => p.kind === 'shop' || (p.kind === 'street' && tgL(p, ['쇼핑', '옷·빈티지'])) },
+      hasL('@local') && { k: 'local', f: p => (p.kind === 'street' && (p.fame || 0) <= 1) || (p.kind === 'shop' && tgL(p, ['잡화·소품', '서점'])) },
+      PC_ && { k: 'culture', f: p => p.kind === 'museum' || (SEE[p.kind] && tgL(p, ['전시·문화'])) },
+      PN && { k: 'nature', f: p => !!SEE[p.kind] && tgL(p, ['자연·산책']) },
+      PF && { k: 'famous', f: p => !!SEE[p.kind] && (p.fame || 0) >= 2 },
+      PT && { k: 'theme', f: p => thHit(p.th) && (SEE[p.kind] || p.kind === 'shop') },
+      hasL('술집·밤') && !CK && !CS && { k: 'bar', night: 1, f: p => p.kind === 'bar' || (p.kind !== 'restaurant' && tgL(p, ['술집·밤', '야타이'])) },
+    ].filter(Boolean);
+    const unmet = list => { const L = (list || DAYIT).filter(x => x && x.pid && PL[x.pid] && !x.fly && x.k !== 'm'); return PREFS.filter(q => !L.some(x => q.f(PL[x.pid]))); };
+    const prefBoost = (ids, slot, U) => { let b = 0; (U || unmet()).forEach(q => { if ((!q.night || slot === 'night') && ids.some(id => PL[id] && q.f(PL[id]))) b += q.night ? 9 : 6; }); return b; };
+    function pscore(id, p, slot, at, lf, U) {
+      if (p.kind === 'restaurant' || p.kind === 'hub' || (p.th || []).includes('park')) return -99;   // 11/29 T 테마파크는 '테마파크 하루'로만
       if (p.kind === 'bar' && slot !== 'night') return -99;
       let s = (G[1] === 'S' ? (SEE[p.kind] ? 3 : 1) : (ENJ[p.kind] ? 3 : 1)) + (G[0] === 'H' ? p.fame * 1.2 : -p.fame * 0.8);
       (p.tg || []).forEach(x => { if (likes.has(x)) s += likeW(x); if (tagW && tagW[x]) s += tagW[x]; });
@@ -762,11 +798,11 @@
       if (likes.has('@famous')) s += (p.fame || 0) * 0.8;
       if (CK && kidP(p)) s += 3; if ((CW || CS) && steepP(p)) s -= 5;   // 11/28 D1
       if (thHit(p.th)) s += 5; s += (p.fame || 0) * LVK;   // 11/22 테마·레벨
-      return s - leg(posFrom(at), id).m / 10 - ((lf || leftNow(at)).has(cl(id)) ? 4 : 0) + rand() + cafePref(p.kind === 'cafe' ? 1 : 0, slot);   // 11/24: 지금 선 곳에서 실제 거리 · 11/26 R3 카페 오후 쪽
+      return s - leg(posFrom(at), id).m / 10 - ((lf || leftNow(at)).has(cl(id)) ? 4 : 0) - (OLDCL && cl(id) === OLDCL ? 6 : 0) + rand() + cafePref(p.kind === 'cafe' ? 1 : 0, slot) + (U && U.length ? prefBoost([id], slot, U) * 0.8 : 0);   // 11/29 E2 그날 아직 없는 취향   // 11/24: 지금 선 곳에서 실제 거리 · 11/26 R3 카페 오후 쪽
     }
     function fill(city, slot, date, t, at, until) {
-      const lfN = leftNow(at);   // 11/28 R2: 후보마다 다시 구하지 않고 한 번만
-      const pool = Object.entries(PL).filter(([id, p]) => p.city === city && !usedPlaces.has(id) && !SEEN.has(id)).map(([id, p]) => [pscore(id, p, slot, at, lfN), id, p]).filter(x => x[0] > -50).sort((a, b) => b[0] - a[0]);
+      const lfN = leftNow(at), U = PREFS.length ? unmet() : null;   // 11/28 R2: 후보마다 다시 구하지 않고 한 번만
+      const pool = Object.entries(PL).filter(([id, p]) => p.city === city && !usedPlaces.has(id) && !SEEN.has(id)).map(([id, p]) => [pscore(id, p, slot, at, lfN, U), id, p]).filter(x => x[0] > -50).sort((a, b) => b[0] - a[0]);
       for (const [, a, A] of pool.slice(0, 12)) {
         const pair = pool.filter(([, b]) => b !== a && leg(a, b).m <= 15).sort((x, y) => (y[0] - leg(a, y[1]).m / 6) - (x[0] - leg(a, x[1]).m / 6)).slice(0, 4).map(x => x[1]);   // 11/24: 같은 동네 → 15분 안(가까울수록 먼저)
         for (const b of pair.concat([null])) {
@@ -855,11 +891,23 @@
       for (let i = DT ? 1 : 2; i <= (DT ? 1 : N - 1); i++) { const c = dayCity(i); if (c) (byCity[c] = byCity[c] || []).push(i); }
       Object.keys(byCity).forEach(c => {
         const sc = p => (PN && (p.tg || []).includes('자연·산책') ? 1 : 0) + (PC_ && (p.tg || []).includes('전시·문화') ? 1 : 0) + (PF ? 1 : 0);
-        const L = Object.keys(PL).filter(id => { const p = PL[id]; return p.city === c && SEE[p.kind] && !foodX(p) && (p.fame || 0) >= 2 && sc(p) > 0 && !usedPlaces.has(id) && !banSet.has(id) && !SEEN.has(id); })
+        const L = Object.keys(PL).filter(id => { const p = PL[id]; return p.city === c && SEE[p.kind] && !foodX(p) && !(p.th || []).includes('park') && (p.fame || 0) >= 2 && sc(p) > 0 && !usedPlaces.has(id) && !banSet.has(id) && !SEEN.has(id); })
           .map(id => [sc(PL[id]) * 10 + (PL[id].fame || 0) * 3 + rand() * 4, id]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-        byCity[c].forEach(di => { const dd = new Date(start); dd.setDate(start.getDate() + di - 1); const id = L.find(x => !AUTOM.has(x) && openAt(PL[x], dd, 660, Math.min(PL[x].st || 60, 120)).ok);   // 11/28 R2: 그날 휴무·기간 아닌 곳은 건너뜀(월요일 휴무 박물관 등)
+        byCity[c].forEach(di => { const dd = new Date(start); dd.setDate(start.getDate() + di - 1);
+          const mvK = SW && di === SW.from ? SW.B.key : KX && KXD[di] && KXD[di].move ? KX.info[KXD[di].sleep].key : '';   // 11/29 E1: 숙소 옮기는 날 = 새 숙소 근처(25분 안) 명소만 — 짐 맡기고 옛 동네로 되돌아가던 것(신주쿠 → 아사쿠사 짐 → 도쿄도청)
+          const id = L.find(x => !AUTOM.has(x) && (!mvK || leg(mvK, x).m <= 25) && openAt(PL[x], dd, 660, Math.min(PL[x].st || 60, 120)).ok);   // 11/28 R2: 그날 휴무·기간 아닌 곳은 건너뜀(월요일 휴무 박물관 등)
           if (id) { (MUSTD[di - 1] = MUSTD[di - 1] || []).push(id); AUTOM.add(id); usedPlaces.add(id); } });
       });
+    }
+    /* 11/29 T 테마 '이것만은 꼭!' 4개(가상 베타 2차 보드 7번) — trad(전통·사찰·한옥)·sea(바다·수족관) = 장소 테마 꼬리표(th)라 기존 테마 규칙(조각 +9 · 그날 한 곳 PREFS)으로 들어감.
+       park(테마파크) = 중간 날 하루를 그 파크에서 하루 종일(문 열 때 → 닫기 전 · 아이·어르신 18:30까지, 점심·저녁은 파크 안) · show(공연) = 중간 날 하나에 자동 대표 일정처럼 우선 배치(공연 시각 = 장소 영업시간, 못 넣으면 말없이 건너뜀).
+       장소 = th에 'park'·'show'가 달린 곳(공식 출처로 넣은 곳 — 데이터구조 add_venues_1129.py). 그 도시에 없으면 아무 일 없음. 숙소 옮기는 날·당일치기 도시 날은 안 씀 */
+    const PARKD = {};
+    if (!BLANK && !DT && (THM.has('park') || THM.has('show'))) {
+      const dCity = i => KX ? KXD[i].play : kyotoIdx.has(i) ? C.side : C.main, free = i => !(MUSTD[i - 1] || []).some(id => !AUTOM.has(id)) && !(SW && SW.from === i) && !(KX && KXD[i] && (KXD[i].move || KXD[i].play !== KXD[i].home));
+      const dd = i => { const x = new Date(start); x.setDate(start.getDate() + i - 1); return x; };
+      if (THM.has('park')) for (let i = 2; i < N; i++) { if (!free(i)) continue; const c = dCity(i), id = Object.keys(PL).find(id => PL[id].city === c && (PL[id].th || []).includes('park') && !banSet.has(id) && !usedPlaces.has(id) && openAt(PL[id], dd(i), 600, 360).ok); if (id) { PARKD[i] = id; usedPlaces.add(id); break; } }
+      if (THM.has('show')) for (let i = N - 1; i >= 2; i--) { if (PARKD[i] || !free(i)) continue; const c = dCity(i), id = Object.keys(PL).find(id => PL[id].city === c && (PL[id].th || []).includes('show') && !banSet.has(id) && !usedPlaces.has(id) && !SEEN.has(id) && (PL[id].h ? openAt(PL[id], dd(i), toMin((PL[id].h.o || [['19:00']])[0][0]), 60).ok : true)); if (id) { (MUSTD[i - 1] = MUSTD[i - 1] || []).push(id); AUTOM.add(id); usedPlaces.add(id); break; } }
     }
     const days = [], notes = {}, TT = new Set(); let carry = 0;   // TT = 앞 날짜 제목(G3: 같은 제목 반복 금지)
     if (SW) SW.tbA = TB;
@@ -877,7 +925,7 @@
       const city = KX ? KXD[i].play : kyotoIdx.has(i) ? C.side : C.main;
       AWAYD = KX ? city !== KXD[i].home : city === C.side;   // 11/28 R2: 오늘 노는 도시 ≠ 숙소 도시 (어르신 45분 제한에서 '그날 첫 이동' 제외용)
       const away = KX ? city !== KXD[i].home && !KXD[i].move : city === C.side;   // 숙소 도시 밖으로 당일치기 (예전: 교토 가는 날)
-      RETC = null; NEARW = i === N && !DT && TB && TB[0] >= 30 ? 2.5 : 1;   // 11/28 G8 (해운대 숙소 → 남포 구경 → 짐 찾으러 43분 → 부산역 45분): 숙소가 역·공항에서 30분 넘게 멀면 마지막 날은 숙소 근처 먼저
+      RETC = null; OLDCL = ''; NIGHTRES = (likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && i < N; NEARW = i === N && !DT && TB && TB[0] >= 30 ? 2.5 : 1;   // 11/28 G8 (해운대 숙소 → 남포 구경 → 짐 찾으러 43분 → 부산역 45분): 숙소가 역·공항에서 30분 넘게 멀면 마지막 날은 숙소 근처 먼저
       PLACE_CAP = i === 1 && !DT ? (F ? 5 : 4) : PLACE_CAP0;   // 11/28 G5 도착일 가볍게 [판단: 도착일 장소 11~14곳이 과하다는 지적 3건 — 입국·짐·체크인에 시간이 가므로 알차게 5 · 여유롭게 4]
       ate.l = ate.d = ate.b = false; fd.m = fd.c = 0; mustQ = (MUSTD[i - 1] || []).slice(); DAYMUST = mustQ.slice();
       const it = [], nt = []; let t, at = base; const blocks = []; POS = base; DAYIT = it;
@@ -915,7 +963,7 @@
               const o = openAt(PL[s.pid], date, Math.max(arr, s.floor), s.stay); if (!o.ok) return null;
               const s1 = o.start; if (o.end && s1 + s.stay > o.end + 1) return null;
               if (s.x.tw === 'night' && s1 < 1050) return null; if (s.x.tw === 'morning' && s1 >= 720) return null;
-              if (!DAYMUST.includes(s.pid) && twOf(PL[s.pid], false) !== 'night' && darkAt(PL[s.pid], s1, date)) return null;   // 원래 시각보다 늦어질 때만 막음(원래 순서까지 막으면 순서 최적화가 통째로 꺼져 되돌아가기가 늘었음)   // 11/28 G4 일몰 뒤 야외 (실제 동작: 원래 순서여도 막음 — 구성 단계 runSteps가 이미 걸러서 보통 안 걸림)
+              if ((!DAYMUST.includes(s.pid) || CK || CS) && twOf(PL[s.pid], false) !== 'night' && darkAt(PL[s.pid], s1, date)) return null;   // 원래 시각보다 늦어질 때만 막음(원래 순서까지 막으면 순서 최적화가 통째로 꺼져 되돌아가기가 늘었음)   // 11/28 G4 일몰 뒤 야외 (실제 동작: 원래 순서여도 막음 — 구성 단계 runSteps가 이미 걸러서 보통 안 걸림)
               if (s.w && (s1 < s.w[0] || s1 > s.w[1])) return null;
               if (!s.w && !s.night && s1 >= 1080 && s1 > s.s0) return null;
               wait += s1 - arr; pl.push({ s, L, from: p, dep: t1, s1, o }); t1 = s1 + s.stay; p = s.pid;
@@ -936,7 +984,7 @@
           } };
           ORDER();
           // 순서를 정한 뒤 식사(meal()이 고른 식당)만: 앞·뒤 장소 사이에서 더 가까운 식당으로 바꿔 봄(같은 도시 · 그 시각 영업 · 테마 식당이었으면 테마 식당끼리 · 피할 것 그대로)
-          let swapped = 0;
+          let swapped = 0, chg = false;   // 11/29 chg = 장소를 맞바꿨음 → 아래 '원래 순서로 되돌리기'를 하지 않음(되돌리면 빠진 장소의 잠금만 풀려 다른 날 또 나왔음)
           cur.forEach((s, q) => {
             if (!s.x._ml || !s.ml) return;
             const pv = q ? cur[q - 1].pid : P0, nxp = q < cur.length - 1 ? cur[q + 1].pid : toBase ? base : null, ct = PL[s.pid].city, th = thHit(PL[s.pid].th);
@@ -946,7 +994,7 @@
             for (const id of cand) {
               const p = PL[id], o2 = cur.slice(), x2 = { ...s.x, pid: id, n: s.ml + ' — ' + p.n, sh: p.sh || p.n, l: p.l, say: p.say || '', q: p.q, info: p.oTx ? [['영업', p.oTx]] : null, ck: p.h ? 'ok' : 'no' };
               o2[q] = { ...s, x: x2, pid: id, stay: Math.min(s.stay, p.st || 60) < 30 ? s.stay : Math.min(s.stay, p.st || 60) };
-              const r = sim(o2); if (r && r.cost < best.cost - 3) { usedPlaces.delete(s.pid); usedPlaces.add(id); best = r; cur = o2; swapped++;
+              const r = sim(o2); if (r && r.cost < best.cost - 3) { usedPlaces.delete(s.pid); usedPlaces.add(id); best = r; cur = o2; swapped++; chg = true;
                 if (!p.h) nt.push({ lv: 'amber', ref: p.sh || p.n, t: (p.sh || p.n) + ' 영업시간 전날 확인' });
                 for (let z = nt.length - 1; z >= 0; z--) if (nt[z].ref === (s.x.sh || PL[s.pid].n) && / 영업시간 전날 확인$/.test(nt[z].t)) nt.splice(z, 1);
                 break; }
@@ -963,20 +1011,47 @@
               for (const q of order) {
                 const s = cur[q], pv = q ? cur[q - 1].pid : P0, nxp = q < cur.length - 1 ? cur[q + 1].pid : toBase ? base : null, ct = PL[s.pid].city;
                 const dt = id => leg(pv, id).m + (nxp ? leg(id, nxp).m : 0), d0 = dt(s.pid);
-                const cands = Object.keys(PL).filter(id => { const p = PL[id]; return p.city === ct && !usedPlaces.has(id) && !SEEN.has(id) && !banSet.has(id) && prefHit(p) && dt(id) <= d0 + 25; })
+                const cands = Object.keys(PL).filter(id => { const p = PL[id]; return p.city === ct && !(p.th || []).includes('park') && !usedPlaces.has(id) && !SEEN.has(id) && !banSet.has(id) && prefHit(p) && dt(id) <= d0 + 25; })
                   .map(id => [(PF ? 2 : 1) * (PL[id].fame || 0) + (thHit(PL[id].th) ? 3 : 0) - dt(id) / 8, id]).sort((a, b) => b[0] - a[0]).slice(0, 6);
                 for (const [, id] of cands) { const p = PL[id], tw = twOf(p, false);
                   for (const sy of [Math.min(p.st || 60, 90), 45]) {
                     const stay = stayCap(p, sy), x2 = { k: 'p', s: s.x.s, e: s.x.s + stay, n: p.n, sh: p.sh || p.n, l: p.l, say: p.say || '', q: p.q, ck: p.h ? 'ok' : 'no', info: p.oTx ? [['영업', p.oTx]] : null, pid: id, tw: tw || undefined, _sl: null };
                     const o2 = cur.slice(); o2[q] = { x: x2, pid: id, stay, s0: s.s0, ml: '', w: null, floor: 0, night: s.night || tw === 'night' };
                     const r = sim(o2); if (!r || r.cost > best.cost + 18) continue;
-                    usedPlaces.delete(s.pid); usedPlaces.add(id); best = r; cur = o2; ok1 = true;
+                    usedPlaces.delete(s.pid); usedPlaces.add(id); best = r; cur = o2; ok1 = true; chg = true;
                     for (let z = nt.length - 1; z >= 0; z--) if (nt[z].ref === (s.x.sh || PL[s.pid].n) && / 영업시간 전날 확인$/.test(nt[z].t)) nt.splice(z, 1);
                     if (!p.h) nt.push({ lv: 'amber', ref: p.sh || p.n, t: (p.sh || p.n) + ' 영업시간 전날 확인' });
                     break; }
                   if (ok1) break; }
                 if (ok1) break; }
               if (!ok1) break; else ORDER();
+            }
+          }
+          /* 11/29 E2 취향마다 한 곳 맞바꾸기 — 위(주제 취향 PREF_NEED)와 같은 방식을 카페·쇼핑·골목까지: 그날(이 구간 앞뒤 포함) 아직 없는 낮 취향마다, 이 구간에서 고른 어떤 취향에도 안 맞는 한 곳을 그 취향 장소로(돌아가는 길 +25분 안 · 이동 +18분 안 · sim 규칙 통과 · 카페는 하루 상한 안) */
+          if (PREFS.length && !BLANK && !KRM) {
+            const dayL = () => out.concat(it.slice(j)).filter(isStop).concat(cur.map(s => ({ pid: s.pid })));
+            const anyPref = p => PREFS.some(q => q.f(p));
+            for (const q0 of unmet(dayL()).filter(q => !q.night)) {
+              if (q0.k === 'cafe' && dayL().filter(x => PL[x.pid] && PL[x.pid].kind === 'cafe').length >= CAFE_MAX) continue;
+              let ok1 = false;
+              const order = cur.map((s, q) => q).filter(q => { const s = cur[q], p = PL[s.pid]; return !s.ml && !DAYMUST.includes(s.pid) && s.x.k !== 'f' && p.kind !== 'restaurant' && !s.x.tw && (!anyPref(p) || PREFS.every(z => !z.f(p) || dayL().filter(x => PL[x.pid] && z.f(PL[x.pid])).length >= 2)); });
+              for (const q of order) {
+                const s = cur[q], pv = q ? cur[q - 1].pid : P0, nxp = q < cur.length - 1 ? cur[q + 1].pid : toBase ? base : null, ct = PL[s.pid].city;
+                const dt = id => leg(pv, id).m + (nxp ? leg(id, nxp).m : 0), d0 = dt(s.pid);
+                const cands = Object.keys(PL).filter(id => { const p = PL[id]; return p.city === ct && p.kind !== 'restaurant' && p.kind !== 'hub' && !usedPlaces.has(id) && !SEEN.has(id) && !banSet.has(id) && q0.f(p) && !(p.th || []).includes('park') && !(CK && adultP(p)) && dt(id) <= d0 + 25; })
+                  .map(id => [(PL[id].fame || 0) * (G[0] === 'H' ? 1 : -0.5) + (thHit(PL[id].th) ? 3 : 0) - dt(id) / 8, id]).sort((a, b) => b[0] - a[0]).slice(0, 6);
+                for (const [, id] of cands) { const p = PL[id], tw = twOf(p, false);
+                  for (const sy of [Math.min(p.st || 60, 90), 45]) {
+                    const stay = stayCap(p, sy), x2 = { k: 'p', s: s.x.s, e: s.x.s + stay, n: p.n, sh: p.sh || p.n, l: p.l, say: p.say || '', q: p.q, ck: p.h ? 'ok' : 'no', info: p.oTx ? [['영업', p.oTx]] : null, pid: id, tw: tw || undefined, _sl: null };
+                    const o2 = cur.slice(); o2[q] = { x: x2, pid: id, stay, s0: s.s0, ml: '', w: null, floor: 0, night: s.night || tw === 'night' };
+                    const r = sim(o2); if (!r || r.cost > best.cost + 18) continue;
+                    usedPlaces.delete(s.pid); usedPlaces.add(id); best = r; cur = o2; ok1 = true; chg = true;
+                    for (let z = nt.length - 1; z >= 0; z--) if (nt[z].ref === (s.x.sh || PL[s.pid].n) && / 영업시간 전날 확인$/.test(nt[z].t)) nt.splice(z, 1);
+                    if (!p.h) nt.push({ lv: 'amber', ref: p.sh || p.n, t: (p.sh || p.n) + ' 영업시간 전날 확인' });
+                    break; }
+                  if (ok1) break; }
+                if (ok1) break; }
+              if (ok1) ORDER();
             }
           }
           /* 빈 시간 채우기: 줄여서 생긴 빈 시간(또는 원래 있던 빈 시간)이 75분 넘으면, 앞·뒤 장소 사이 돌아가는 길이 20분 안이고 하루 이동이 14분 넘게 늘지 않는 구경거리 하나를 끼움
@@ -1002,7 +1077,7 @@
             }
             if (!hit) break;
           }
-          if (!added && (best === r0 || r0.cost - best.cost < 3)) { done(); continue; }
+          if (!added && !chg && (best === r0 || r0.cost - best.cost < 3)) { done(); continue; }
           // 다시 만들기: 장소 사이 이동 줄은 새로, 장소 줄은 시각·끼니 이름·문 여는 시각 표시만 고침
           const nr = []; const refs = new Set(st.map(s => s.x.sh || PL[s.pid].n));
           for (let q = nt.length - 1; q >= 0; q--) if (nt[q].lv === 'red' && refs.has(nt[q].ref) && / 문 열 때 맞춰 도착$/.test(nt[q].t)) nt.splice(q, 1);
@@ -1031,6 +1106,18 @@
       // 11/28 G1: 저녁 시작 = 마지막 끼니(식당·먹거리 거리) 끝 + 4시간 30분을 17:30 ~ def(18:00·18:30) 사이로 — 점심이 일러도 저녁이 한참 뒤가 되지 않게. 끼니가 없었으면 def
       const dinnerAt = def => { const le = it.filter(x => isStopX(x) && foodX(PL[x.pid])).reduce((m, x) => Math.max(m, x.e), -1); return le < 0 ? def : Math.min(def, Math.max(DAYRULE.dinnerEarliest, le + DAYRULE.mealGapMax)); };
       const addMeal = kind => { const m = meal(kind, city, date, t, at); push(m.items); nt.push(...m.warn); t = m.end; at = m.loc; POS = m.pos || POS; };
+      /* 11/29 T 공연(오늘 must에 공연이 있으면): 회차 시각에 맞춰 출발 — 지금(t) 뒤 회차 중 until 전에 끝나는 첫 회차 → 그 10분 전 도착하게 기다렸다가 넣음 */
+      const showGo = until => { const id = mustQ.find(x => PL[x] && PL[x].ss); if (!id) return; const p = PL[id], L = leg(posFrom(at), id).m, ses = (p.ss[WD[date.getDay()]] || p.ss.all || []).map(toMin);
+        const S = ses.find(S => S - L - 10 >= t && S + (p.st || 60) <= until); if (S == null) return; t = S - L - 10; flushMust(until); };
+      /* 11/29 E4 (가상 베타 2차 q01·q06·q07·q10·q19·q20: 오후 4~5시간 공백) — 다음 고정 시각(until: 저녁·출발)까지 110분 넘게 비면 ① 근처 한 곳 ② 방금 숙소 휴식이면 휴식을 늘림(최대 2시간 반) ③ 그래도 비면 '자유 시간 — 동네'(근처 산책·기념품) */
+      const gapFill = (until, slot) => {
+        if (until - t < 110) return;
+        addBlock(slot || 'pm', until - 10); if (until - t < 110) return;
+        const lx = it[it.length - 1];
+        if (lx && lx.sh === '숙소 휴식' && lx.e === t) { const ext = Math.max(0, Math.min(until - 20 - t, 150 - (lx.e - lx.s))); lx.e += ext; t += ext; if (until - t < 110) return; }
+        const nm = D.clName[at] || baseName, len = until - 20 - t; if (len < 60) return;
+        it.push({ k: 'p', s: t, e: t + len, sh: '자유 시간', n: '자유 시간 — ' + nm, say: '근처 산책·기념품', q: D.clQ[at] || nm }); t += len;
+      };
       // 11/25 KRM: 기차 경로 줄 — 역 타는 곳(20분, 갈아탈 땐 '갈아타기') → 기차(승차권 카드) → 내려서 10분 → 시내 이동. 끝 시각을 돌려줌
       let railUsed = false, railReal = 0, railEst = false, busUsed = false;
       /* 11/25 실제 열차 시각: input.rt['서울역|강릉역|20261202'] = [{ no, grade, dep, arr }] (시작 화면이 서버 /train = 국토교통부 TAGO 로 받아 넣음)
@@ -1069,12 +1156,13 @@
         const late = t >= toMin('14:30');
         if (late) { it.push({ k: 'p', s: t, e: t + 30, sh: '체크인', n: baseName + ' · 숙소 체크인', q: BQ }); t += 30; }
         else { it.push({ k: 'p', s: t, e: t + 30, sh: '숙소 · 짐', n: baseName + ' · 숙소에 짐 맡기기', say: bagSay, q: BQ }); t += 30; }
-        if (!ate.l && t < toMin('12:30')) addMeal('점심');
+        if (!ate.l && t <= toMin('14:00')) addMeal('점심');   // 11/29 E4 (가상 베타 2차: 도착일 점심 없음) — 12:30 넘어 짐 맡겨도 14:00까지면 점심(끼니 창 ~14:30)
         if (t <= toMin('15:30')) addBlock('pm', toMin(F ? '18:00' : '17:00'));
         if (late) { if (!F && t < toMin('17:00')) rest(40, '숙소 휴식'); }
         else if (!F) rest(60, '숙소 체크인 · 휴식'); else if (t < toMin('17:30')) { backMv('숙소로 · 약 ', '숙소로'); it.push({ k: 'p', s: t, e: t + 30, sh: '체크인', n: '숙소 체크인', q: BQ }); t += 30; at = base; POS = base; }
+        if (!ate.d) gapFill(dinnerAt(toMin('18:00')));   // 11/29 E4: 체크인·휴식 뒤 저녁까지 2시간 가까이 비면 근처 한 곳
         if (!ate.d) { t = Math.max(t, dinnerAt(toMin('18:00'))); if (t <= toMin('20:30')) addMeal('저녁'); }
-        if (F && !CK && !CS && t <= toMin('20:30')) addBlock('night', toMin('22:30'));
+        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30')) addBlock('night', toMin('22:30'));   // 11/29 E2: 야경·술 취향이면 여유형도 첫날 밤 조각
       };
       // 13b 당일치기: 도착 뒤 ~ 돌아가는 길(leave) 전까지 숙소 없이 채움 — 끼니 시간대면 식사, 아니면 조각(점심·저녁 전에 끊음)
       const dayFill = leave => {
@@ -1124,7 +1212,7 @@
           it.push({ k: 'm', s: leave, e: leave + R.min, mode: 'home', n: '집에서 출발', mv: '집 → ' + baseName + ' · 지하철 약 ' + mnTx(R.min) + ' (가정)', to: BQ });
           t = r5(leave + R.min); route = ['집', baseName];
         }
-        if (!DT) { arriveTail(mode === 'car' ? '체크인 전 짐·주차' : '체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin('22:30')); }
+        if (!DT) { arriveTail(mode === 'car' ? '체크인 전 짐·주차' : '체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin(CK || CS ? '19:30' : '22:30')); }
         title = (mode === 'home' ? '집에서 바로 ' : '도착하자마자 ') + (blocks[0] || '동네 산책');
         if (DT) { const ro = route; backDom(true); title = '당일치기 — ' + (blocks[0] || '동네 산책'); route = ro.concat(route.slice(1)); }
       } else if (i === N && DOM) backDom(false);
@@ -1134,7 +1222,7 @@
         const t1 = Rt ? railGo(Rt, arr + ex, BQ) : (it.push({ k: 'm', s: arr + ex, e: arr + ex + tr, mode: 'train', n: TB[1], mv: TB[1] + ' · 약 ' + mnTx(tr), to: BQ }), arr + ex + tr);
         nt.push({ lv: 'gray', t: '입국 심사·짐 찾기 약 1시간 · 붐비면 더 걸려요' });
         if (Rt && Rt.segs.filter(g => g.t === 'rail' && !g.bus).length >= 2) nt.push({ lv: 'gray', t: '직통 열차가 없어 갈아타요 · 시간이 오래 걸려요' });   // 11/28 G10
-        t = r5(t1); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin('22:30')); }
+        t = r5(t1); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin(CK || CS ? '19:30' : '22:30')); }
         title = '도착하자마자 ' + (blocks[0] || '동네 산책'); route = [AP.name + '공항'].concat(Rt ? Rt.segs.filter(g => g.t === 'rail').flatMap(g => [g.from, g.to]) : [], [baseName]);
         if (DT) { const ro = route; backIntl(true); title = '당일치기 — ' + (blocks[0] || '동네 산책'); route = ro.concat(route.slice(1)); }
       }
@@ -1150,23 +1238,37 @@
         it.push({ k: 'p', s: arr, e: arr + 60, sh: AP.name + '공항', n: AP.name + '공항 도착', l: AP.l, say: AP.say, q: AP.q });
         const tr = TB[0];
         it.push({ k: 'm', s: arr + 60, e: arr + 60 + tr, mode: 'train', n: TB[1], mv: TB[1] + ' · 약 ' + mnTx(tr) + '', to: BQ });
-        t = r5(arr + 60 + tr); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin('22:30')); }
+        t = r5(arr + 60 + tr); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin(CK || CS ? '19:30' : '22:30')); }
         title = '도착하자마자 ' + (blocks[0] || '동네 산책'); route = ['집', DA[2], AP.name + '공항', baseName];
         if (DT) { const ro = route; backIntl(true); title = '당일치기 — ' + (blocks[0] || '동네 산책'); route = ro.concat(route.slice(1)); }
       } else if (i === N) backIntl(false);
+      else if (PARKD[i]) {   // 11/29 T 테마파크 하루 종일
+        const pid = PARKD[i], p = PL[pid], wakeM = toMin(AV.early || CS ? '08:30' : '07:30');
+        it.push({ k: 'w', s: wakeM, n: '기상', say: '편한 신발 · 입장권·앱 미리' });
+        const L = leg(base, pid), want = Math.max(wakeM + 60, toMin('08:00')) + L.m, o = openAt(p, date, want, 720), s0 = o.ok ? Math.max(o.start, want) : toMin('10:00');
+        if (L.m) it.push(mvItem(pid, s0 - L.m, L));
+        const close = o.ok && o.end ? o.end : s0 + 600, e0 = Math.min(close, toMin(CK || CS ? '18:30' : '20:30'));
+        it.push({ k: 'p', s: s0, e: e0, n: p.n, sh: p.sh || p.n, l: p.l, say: '하루 종일 · 점심·저녁은 파크 안에서', q: p.q, ck: o.unknown || !p.h ? 'no' : 'ok', info: p.oTx ? [['영업', p.oTx]] : null, pid, oh: o.ran });
+        if (!p.h || o.unknown) nt.push({ lv: 'amber', ref: p.sh || p.n, t: (p.sh || p.n) + ' 영업시간 전날 확인' });
+        nt.push({ lv: 'gray', t: '운영 시간은 날마다 달라요 · 공식 달력 확인' });
+        ate.l = true; ate.d = e0 >= toMin('19:00'); t = e0; at = cl(pid); POS = pid; blocks.push(p.sh || p.n);
+        backMv('숙소로 · 약 ', '숙소로');
+        if (!ate.d) { t = Math.max(t, toMin('18:30')); if (t <= toMin('21:00')) addMeal('저녁'); backMv('숙소로 · 약 ', '숙소로'); }
+        title = '§' + (p.sh || p.n) + '에서 하루 종일'; route = [baseName, nmS(p), baseName];
+      }
       else {
         const wake = AV.early || CS ? '09:00' : F ? '07:30' : '08:30'; /* 11/28 D1 어르신 = 늦은 시작 */ let wakeM = toMin(wake);   // 이른 아침 빼기 = 중간 날 09:00 기상
         if (i === 2 && carry) wakeM = Math.max(wakeM, Math.min(carry + 420, toMin('11:30')));   // 전날 한밤 도착이면 늦게 일어남
-        let mvFrom = null, mvIn = false;   // mvIn = 옮기는 날 새 숙소에 이미 체크인 카드를 넣었음
+        let mvFrom = null, mvIn = false, mvBag = false;   // mvIn = 옮기는 날 새 숙소에 이미 체크인 카드를 넣었음 · mvBag = 짐만 맡겼음(11/29 E1: 오후 이른 시각에 체크인하러 돌아옴)
         if (SWD && SWD.move) {   // 11/25 같은 도시 안 숙소 바꾸는 날 = 체크아웃 → 짐 들고 이동 → 새 숙소에 짐 맡기기 → 그 동네에서 하루
-          const oldB = SW.A.key, oldN = SW.A.name, oldQ = SW.A.q; mvFrom = oldN; swSet(SW.B); const mv = mins(oldB, base);
+          const oldB = SW.A.key, oldN = SW.A.name, oldQ = SW.A.q; mvFrom = oldN; swSet(SW.B); if (oldB !== base) OLDCL = oldB; const mv = mins(oldB, base);
           const ck = Math.max(wakeM + 45, toMin(F ? '09:00' : '10:00'));
           it.push({ k: 'w', s: wakeM, n: '기상', say: '짐 싸기 · 오늘 ' + baseName + ro(baseName) + ' 숙소 옮기는 날' });
           it.push({ k: 'p', s: ck, e: ck + 20, sh: '체크아웃', n: oldN + ' · 체크아웃', q: oldQ });
           if (oldB !== base && mv) it.push({ k: 'm', s: ck + 20, e: ck + 20 + mv, mode: 'train', n: '짐 들고 이동', mv: oldN + ' → ' + baseName + ' · 짐 들고 · 약 ' + mnTx(mv) + estTx(oldB, base), to: BQ, tc: base });
           const tA = ck + 20 + (oldB !== base ? mv : 15);
           if (tA >= toMin('14:30')) { it.push({ k: 'p', s: tA, e: tA + 30, sh: '체크인', n: baseName + ' · 숙소 체크인', q: BQ }); mvIn = true; }   // 11/28 G7·G12: 체크인 시간대(14:30~)에 도착하면 짐만 맡기지 않고 바로 체크인
-          else it.push({ k: 'p', s: tA, e: tA + 30, sh: '숙소 · 짐', n: baseName + ' · 숙소에 짐 맡기기', say: '체크인 전 짐만 보관', q: BQ });
+          else { it.push({ k: 'p', s: tA, e: tA + 30, sh: '숙소 · 짐', n: baseName + ' · 숙소에 짐 맡기기', say: '체크인 전 짐만 보관 · ' + toT(MVCI) + '쯤 체크인', q: BQ }); mvBag = true; }
           t = tA + 30; at = base; POS = base;
         } else if (KX && KXD[i].move) {   // 11/23 KX: 자는 도시가 바뀌는 날 = 체크아웃 → 짐 들고 이동 → 새 숙소에 짐 맡기기 → 그 도시에서 하루
           const oldB = base, oldN = baseName, oldQ = BQ; mvFrom = oldN; kxSet(KXD[i].sleep); const Rt = KRM ? krRoute(oldB, base) : null, mv = Rt ? Rt.m : mins(oldB, base);
@@ -1181,7 +1283,7 @@
           if (Rt) tA = railRun(Rt, st0 != null ? Math.max(ck + 20, st0) : ck + 20, BQ);   // 11/25 KRM: 기차로 짐 들고 이동 (도착 = 실제 열차 시각이면 그 시각 · 리뷰: 예전엔 조사값 mv로 셈)
           else it.push({ k: 'm', s: ck + 20, e: ck + 20 + mv, mode: 'train', n: '짐 들고 이동', mv: KXD[i].wake + ' → ' + KXD[i].sleep + ' · 짐 들고 · 약 ' + mnTx(mv) + estTx(oldB, base), to: BQ, tc: base });
           if (tA >= toMin('14:30')) { it.push({ k: 'p', s: tA, e: tA + 30, sh: '체크인', n: baseName + ' · 숙소 체크인', q: BQ }); mvIn = true; }   // 11/28 G7·G12: 체크인 시간대(14:30~)에 도착하면 짐만 맡기지 않고 바로 체크인
-          else it.push({ k: 'p', s: tA, e: tA + 30, sh: '숙소 · 짐', n: baseName + ' · 숙소에 짐 맡기기', say: '체크인 전 짐만 보관', q: BQ });
+          else { it.push({ k: 'p', s: tA, e: tA + 30, sh: '숙소 · 짐', n: baseName + ' · 숙소에 짐 맡기기', say: '체크인 전 짐만 보관 · ' + toT(MVCI) + '쯤 체크인', q: BQ }); mvBag = true; }
           t = tA + 30; at = base; POS = base;
         } else {
         it.push({ k: 'w', s: wakeM, n: '기상', say: away ? '편한 신발 · ' + city + '까지 이동' : '' });   // 11/22 #4 출발지 = 숙소 동네 → 11/28 G14: '○○ 숙소에서 출발'을 뺌 — 기상(07:30)과 길안내 출발(09:00)이 90분 달라 기상 줄이 곧 출발처럼 읽혔음. 출발 시각·출발지는 이어지는 이동 줄과 길안내 탭이 보여 줌
@@ -1193,10 +1295,19 @@
         addBlock('am', toMin('13:30'));
         if (!ate.l && t + 90 <= toMin('12:30')) addBlock('am', toMin('12:30'));   // 11/28 회귀 보정: 점심 전 1시간 반 넘게 비면 오전 조각 하나 더(점심이 11:30으로 늦춰져 생긴 빈틈)
         if (!ate.l) { t = Math.max(t, toMin('12:00')); if (t <= toMin('14:30')) addMeal('점심'); }
-        const pmEnd = () => Math.min(toMin(F ? '18:30' : '17:00'), Math.max(t + 60, dinnerAt(toMin('18:30')) + 20));   // 11/28 G1: 오후 조각은 저녁(점심 끝 + 4시간 30분)에 맞춰 끝냄
+        const pmEnd0 = () => Math.min(toMin(F ? '18:30' : '17:00'), Math.max(t + 60, dinnerAt(toMin('18:30')) + 20));   // 11/28 G1: 오후 조각은 저녁(점심 끝 + 4시간 30분)에 맞춰 끝냄
+        const shTo = (() => {   // 11/29 T 오늘 공연이 저녁 전 회차(16:30~19:30)면 오후 조각을 그 40분 전까지 — 아이·어르신은 이른 회차, 그 밖은 19:30 넘는 회차가 있으면 저녁 뒤로
+          const id = mustQ.find(x => PL[x] && PL[x].ss); if (!id) return 1e9; const ses = (PL[id].ss[WD[date.getDay()]] || PL[id].ss.all || []).map(toMin).filter(S => S >= 990);
+          if (!ses.length || (!CK && !CS && ses.some(S => S >= 1170))) return 1e9; return ses[0] - 40; })();
+        const pmEnd = () => Math.min(mvBag ? Math.min(pmEnd0(), MVCI) : pmEnd0(), shTo);   // 11/29 E1: 옮기는 날 짐만 맡겼으면 오후 조각은 체크인 시각(MVCI)까지
         addBlock('pm', pmEnd());
         // 오후가 길게 비면 조각 하나 더 (알차게 = 저녁 전까지, 여유롭게 = 휴식 전까지 1시간 40분 이상 남을 때)
         if (t + 100 <= toMin(F ? '18:30' : '16:30') && t + 100 <= pmEnd() + 40) addBlock('pm', pmEnd());
+        let ciRest = false;
+        if (mvBag && !BLANK) {   // 11/29 E1 (가상 베타 2차 q03·q04·q05·q06·q20: 짐 맡기고 밤 20~22시 체크인) — 오후 이른 시각에 숙소로 돌아와 체크인 · 잠깐 쉬고 저녁
+          backMv('숙소로 · 약 ', '숙소로'); t = Math.max(t, MVCI - 30); it.push({ k: 'p', s: t, e: t + (F && !CS && !CK ? 30 : 50), sh: '체크인', n: baseName + ' · 숙소 체크인', say: '짐 찾고 방에서 잠깐 쉬기', q: BQ }); t += F && !CS && !CK ? 30 : 50; at = base; POS = base; mvIn = true; mvBag = false; ciRest = true;
+          if (dinnerAt(toMin('18:30')) - t >= 100) addBlock('pm', dinnerAt(toMin('18:30')) - 10);   // 체크인 뒤 저녁까지 오래 비면 근처 한 곳
+        }
         { /* 11/28 점심 자리를 브런치(11:30 전 식사)가 차지한 날은 브런치 → 저녁이 6~7시간 비므로, 오후에 카페 한 곳(식사로 안 셈)을 사이에 */
           const le = it.filter(x => isStopX(x) && foodX(PL[x.pid])).reduce((m, x) => Math.max(m, x.e), -1);
           if (le >= 0 && le < DAYRULE.morningBefore + 30 && t >= toMin('13:30') && t <= toMin('16:30') && !(KRM && away) && dayStops() + 1 + (ate.d ? 0 : 1) <= PLACE_CAP) {
@@ -1205,10 +1316,13 @@
             for (const id of cs) { const p = PL[id], r = tryPiece({ id: 'must:snack:' + id, name: p.sh || p.n, steps: [{ place: id, stay: Math.min(p.st || 60, 45) }], auto: 1 }, date, t, at);   // 'must:' = 하루 장소 수 상한 예외(간식 한 곳)
               if (r && !r.fail && r.end <= toMin('17:30')) { usedPlaces.add(id); push(r.items); nt.push(...r.warn); t = r.end; at = r.loc; POS = r.pos || r.loc; break; } } } }
         const krB = KRM && away ? krRoute(at, base).m : 0;
-        if ((!F || CS) && !(KRM && away) && !(KX && away && (backL() || { m: 0 }).m > 45)) rest(away ? 45 : Math.max(40, Math.min(75, dinnerAt(toMin('18:30')) - 10 - t - 10)), '숙소 휴식');   // 리뷰: 먼 당일치기(나라↔고베 등)는 숙소 왕복 휴식 대신 그 도시에서 저녁까지
+        if ((!F || CS) && !ciRest && !(KRM && away) && !(KX && away && (backL() || { m: 0 }).m > 45)) rest(away ? 45 : Math.max(40, Math.min(75, dinnerAt(toMin('18:30')) - 10 - t - 10)), '숙소 휴식');   // 리뷰: 먼 당일치기(나라↔고베 등)는 숙소 왕복 휴식 대신 그 도시에서 저녁까지
+        if (!ate.d && mustQ.length) showGo(toMin('19:40'));   // 11/29 T 저녁 전 회차(17시 등)면 공연 → 저녁
+        if (!ate.d && !(KRM && away)) gapFill(dinnerAt(toMin('18:30')));   // 11/29 E4 (가상 베타 2차 q01·q07·q19: 오후 4~5시간 공백) — 휴식 뒤 저녁까지 2시간 가까이 비면 근처 한 곳
         if (!ate.d) { t = Math.max(t, dinnerAt(toMin('18:30'))); if (t <= toMin('21:00')) addMeal('저녁'); }
-        if ((F || likes.has('@night')) && !CK && !CS && t <= toMin('20:30') && krB <= 60) addBlock('night', toMin('22:00'));   // 야경·밤 산책을 고르면 여유형도 밤 조각 하나
-        if (mustQ.length) flushMust(toMin('22:00'));
+        if (mustQ.length) showGo(toMin(CK || CS ? '20:45' : '22:30'));   // 11/29 T 저녁 뒤 회차
+        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30') && krB <= 60) addBlock('night', toMin('22:00'));   // 야경·밤 산책을 고르면 여유형도 밤 조각 하나
+        if (mustQ.length) flushMust(toMin(CK || CS ? '19:30' : '22:00'));   // 11/29 E5: 아이·어르신은 남은 must도 19:30까지만(밤 10시 끝 → 못 넣은 곳 메모)
         const atEnd = at;
         if (KRM && away) { t = r5(railGo(krRoute(at, base), t, BQ)); at = base; POS = base; }   // 11/25 KRM: 당일치기 날은 순서 다시 줄 세우기 없이(기차 줄이 고정) 기차로 숙소
         else { reseqDay(); if (posFrom(at) !== base) backMv('숙소로 · 약 ', '숙소로'); }
@@ -1223,9 +1337,11 @@
         if (R.pre && mode === 'train' && !dt && TB[0] >= 35 && RAIL.SC[R.toName] && D.cityOf[RAIL.SC[R.toName]] === D.cityOf[base] && hub - 10 - (toMin('10:30') + TB[0] + 20) >= 150) { HF = { hc: RAIL.SC[R.toName] }; leave = hub - 10; }   // 11/28 G8: 숙소가 역에서 35분↑ 멀고 시간 넉넉하면 짐은 역 보관함에 — 숙소로 짐 찾으러 왕복하지 않음
         let leave2 = leave;
         if (dt) dayFill(leave); else t = checkoutMorning(leave);
-        if (leave - t >= 150) { addBlock('am', leave - 60); }
+        if (leave - t >= 150) { addBlock('am', !ate.l && leave >= toMin('14:30') ? Math.min(leave - 60, toMin('13:30')) : leave - 60); }   // 11/29 E4: 늦게 떠나면 오전 조각은 점심 자리(13:30)를 남김
         if (leave - t >= 50 && !ate.l && t <= toMin('14:30')) { const m = meal('점심', city, date, t, at); if (!m.items.length || m.end + leg(m.pos || m.loc, HF ? HF.hc : base).m <= leave) { push(m.items); t = m.end; at = m.loc; POS = m.pos || POS; } else { it.push({ k: 'f', s: t, e: t + 40, n: (t < 660 ? '브런치' : '점심') + ' — ' + baseName + ' 근처', sh: '점심', say: '출발 전 간단히', q: BQ }); t += 40; at = base; POS = base; } }
-        if (R.pre && leave - t >= 150) { addBlock('pm', leave - 60); }
+        if (!dt) for (let g = 0; g < 2 && leave - t >= 150; g++) if (!addBlock(t >= toMin('17:30') ? 'night' : 'pm', leave - 60)) break;   // 11/29 E4: 마지막 날 늦게 떠나면 오후 조각 두 번까지(예전: 기차·비행기만 한 번 · 차·집에서 바로·해외 출국은 점심 뒤 빈칸)
+        if (!dt && !ate.d && leave - 60 >= toMin('18:30') && t <= toMin('19:00')) { const m = meal('저녁', city, date, Math.max(t, dinnerAt(toMin('18:00'))), at); if (m.items.length && m.end + leg(m.pos || m.loc, HF ? HF.hc : base).m + 20 <= leave) { push(m.items); t = m.end; at = m.loc; POS = m.pos || POS; } else ate.d = false; }   // 11/29 E4: 밤 열차·출국(21:10·23:55 등)이면 떠나기 전 저녁
+        if (!dt) { const bk = (backL() || { m: 0 }).m, fr = leave - bk - t; if (fr >= 120) { const nm = D.clName[at] || baseName; it.push({ k: 'p', s: t, e: t + fr - 30, sh: '자유 시간', n: '자유 시간 — ' + nm, say: '근처 산책·기념품', q: D.clQ[at] || nm }); t += fr - 30; } }   // 11/29 E4: 장소를 다 쓴 작은 도시 마지막 날 — 빈칸 대신 자유 시간
         if (mustQ.length) flushMust(leave - 60);
         if (posFrom(at) !== base) backMv(dt ? '돌아가는 길 · 약 ' : '짐 찾으러 · 약 ', dt ? '이동' : '숙소로');
         if (t > leave) leave2 = t;
@@ -1257,8 +1373,11 @@
         const RtB = KRM ? krRoute(base, 'AP:' + OUTK) : null;
         const dep = toMin(back[0]), arr = spanEnd(back[0], back[1]), airport = dep - 120, rb = RtB ? railBy(RtB, airport) : null, leave = rb != null ? rb : airport - ((RtB ? RtB.m : TB[0]) + 5); let leave2 = leave;   // 11/25 실제 열차: 체크인 시각까지 닿는 가장 늦은 편
         if (dt) dayFill(leave); else t = checkoutMorning(leave);
-        if (leave - t >= 150) { addBlock('am', leave - 60); }
+        if (leave - t >= 150) { addBlock('am', !ate.l && leave >= toMin('14:30') ? Math.min(leave - 60, toMin('13:30')) : leave - 60); }   // 11/29 E4: 늦게 떠나면 오전 조각은 점심 자리(13:30)를 남김
         if (leave - t >= 50 && !ate.l && t <= toMin('14:30')) { const m = meal('점심', city, date, t, at); if (!m.items.length || m.end + leg(m.pos || m.loc, HF ? HF.hc : base).m <= leave) { push(m.items); t = m.end; at = m.loc; POS = m.pos || POS; } else { it.push({ k: 'f', s: t, e: t + 40, n: (t < 660 ? '브런치' : '점심') + ' — ' + baseName + ' 역 근처', sh: '점심', say: '공항 가기 전 간단히', q: BQ }); t += 40; at = base; POS = base; } }
+        if (!dt) for (let g = 0; g < 2 && leave - t >= 150; g++) if (!addBlock(t >= toMin('17:30') ? 'night' : 'pm', leave - 60)) break;   // 11/29 E4: 마지막 날 늦게 떠나면 오후 조각 두 번까지(예전: 기차·비행기만 한 번 · 차·집에서 바로·해외 출국은 점심 뒤 빈칸)
+        if (!dt && !ate.d && leave - 60 >= toMin('18:30') && t <= toMin('19:00')) { const m = meal('저녁', city, date, Math.max(t, dinnerAt(toMin('18:00'))), at); if (m.items.length && m.end + leg(m.pos || m.loc, HF ? HF.hc : base).m + 20 <= leave) { push(m.items); t = m.end; at = m.loc; POS = m.pos || POS; } else ate.d = false; }   // 11/29 E4: 밤 열차·출국(21:10·23:55 등)이면 떠나기 전 저녁
+        if (!dt) { const bk = (backL() || { m: 0 }).m, fr = leave - bk - t; if (fr >= 120) { const nm = D.clName[at] || baseName; it.push({ k: 'p', s: t, e: t + fr - 30, sh: '자유 시간', n: '자유 시간 — ' + nm, say: '근처 산책·기념품', q: D.clQ[at] || nm }); t += fr - 30; } }   // 11/29 E4: 장소를 다 쓴 작은 도시 마지막 날 — 빈칸 대신 자유 시간
         if (mustQ.length) flushMust(leave - 60);
         if (posFrom(at) !== base) backMv(dt ? '돌아가는 길 · 약 ' : '짐 찾으러 · 약 ', dt ? '이동' : '숙소로');
         if (t > leave) leave2 = t;
@@ -1313,7 +1432,7 @@
       const flyS = it.filter(x => x.fly && x.s != null).map(x => x.s);
       const items = it.filter(x => x.s != null).map(x => { const o = { ...x }; if (x.fly) { o.s = toT(x.s); o.e = toT(x.e); } else { o.s = toT(r5(x.s)); if (x.e != null) { let e = Math.max(r5(x.e), r5(x.s)); const nf = flyS.find(f => f >= x.s && f < e); if (nf != null) e = Math.max(nf, r5(x.s)); o.e = toT(e); } }   /* 5분 올림이 뒤 열차·비행기 출발 시각을 넘지 않게 */   /* 비행기·열차 = 실제 시각 그대로 */ delete o.tc; delete o.meal; delete o._sl; delete o._ml;   /* pid는 남김: 앱의 '문 닫았어요'가 장소 DB에서 같은 종류를 찾을 때 씀 */ if (!o.info) delete o.info; return o; });
       const seen = new Set(); notes[i] = nt.filter(n => { const k = n.t; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
-      days.push({ no: i, tbd: ((i === 1 && !outOk) || (i === N && !backOk)) && !(DOM && mode === 'car') || undefined, city, base: baseName, date: fmtD(date), title: (dayTitle => (TT.add(dayTitle), dayTitle))(themeTitle(title, items, i, city, TT)), route: route.filter((x, k, a) => x && x !== a[k - 1]).join(' → '), drop: blocks.length ? blocks[blocks.length - 1] + ' 먼저 빼기' : '', codes: '', items, ...(areaDay ? { area: areaDay } : {}) });
+      days.push({ no: i, tbd: ((i === 1 && !outOk) || (i === N && !backOk)) && !(DOM && mode === 'car') || undefined, city, base: baseName, date: fmtD(date), title: (dayTitle => (TT.add(dayTitle), dayTitle))(title.charAt(0) === '§' ? title.slice(1) : themeTitle(title, items, i, city, TT)), route: route.filter((x, k, a) => x && x !== a[k - 1]).join(' → '), drop: blocks.length ? blocks[blocks.length - 1] + ' 먼저 빼기' : '', codes: '', items, ...(areaDay ? { area: areaDay } : {}) });
     }
     const wd = DOM && mode === 'train' ? '열차' : '비행기';
     // 시각 미입력 = 그날 시각을 숨기고 순서만(앱이 days[].tbd로 처리). 안내 글에 가정 시각을 넣지 않음

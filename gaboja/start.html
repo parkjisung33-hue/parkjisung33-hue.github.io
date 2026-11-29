@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#EFEFF1">
 <meta name="theme-color" content="#18191C" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
-<script src="inapp.js?v=1"></script>
+<script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="i18n.js?v=2"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
@@ -33,8 +33,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
 /* Pretendard 1.3.9 (SIL OFL 1.1) — 앱 시안과 같은 fonts/ 파일 */
-@font-face { font-family: "Pretendard Variable"; font-weight: 45 920; font-style: normal; font-display: swap;
-  src: local("Pretendard Variable"), url("fonts/PretendardVariable.woff2") format("woff2-variations"), url("fonts/PretendardVariable.woff2") format("woff2"); }
+/* 11/29 보드 U5: Pretendard는 fonts/vztr-fonts.css에서 글자 범위별 조각(fonts/pkr/)으로 정의 — 화면에 나온 글자의 조각만 받음(전엔 2MB 한 파일) */
 /* 레이아웃: 앱 시안(index.html)과 같은 토큰·유리 질감. 한 화면 한 질문 → 아래 출발 안내판(코드 4칸)이 답할 때마다 넘어가며 채워짐 → 결과 = 탑승권.
    크기는 전부 rem (390px 폰 = 16px 기준, 앱과 같은 규칙) */
 :root {
@@ -143,6 +142,7 @@ a { color: inherit; }
 .prog.blue i::after { background: var(--blue); }
 .barR { font-size: 0.8125rem; font-weight: 600; color: var(--sub); min-width: 2.75rem; text-align: right; padding: 0.5rem 0.25rem; white-space: nowrap; }
 .barR.btn { color: var(--ink); }
+.barR { position: relative; } .barR::after { content: ''; position: absolute; inset: -5px 0; }   /* 11/29 보드 U3: 누르는 범위만 35.5→45px */
 
 /* 화면 */
 main { flex: 1; display: flex; flex-direction: column; position: relative; overflow-x: clip; }
@@ -571,7 +571,7 @@ html.ios26 .foot, html.ios26 .board { bottom: calc(max(0.75rem, env(safe-area-in
 .gz .ln { margin-bottom: 1.375rem; }
 .gz .ln .fill { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--ink); opacity: .85; animation: fillgo .8s cubic-bezier(.2,.8,.2,1) .2s both; transform-origin: center; }
 @keyframes fillgo { from { opacity: 0; } }
-.gz .ln .pv { position: absolute; top: 100%; left: clamp(1.25rem, var(--to), calc(100% - 1.25rem));   /* 11/28 B92: 0·100%에서 숫자 라벨이 카드 밖으로 튀어나가던 것 */ transform: translateX(-50%); margin-top: 0.3125rem; font-size: 0.75rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; animation: dotgo .8s cubic-bezier(.2,.8,.2,1) .2s both; }
+.gz .ln .pv { position: absolute; top: 100%; left: clamp(3.75rem, var(--to), calc(100% - 3.75rem));   /* 11/29 보드 6번: '여유롭게 쪽 80%'로 길어져 끝에서 카드 밖으로 안 나가게 */   /* 11/28 B92: 0·100%에서 숫자 라벨이 카드 밖으로 튀어나가던 것 */ transform: translateX(-50%); margin-top: 0.3125rem; font-size: 0.75rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; animation: dotgo .8s cubic-bezier(.2,.8,.2,1) .2s both; }
 .gz .g .top .l em { margin-left: 0.3125rem; } .gz .g .top .r em { margin-right: 0.3125rem; }
 .gz .dot { position: absolute; left: var(--to); animation: dotgo .8s cubic-bezier(.2,.8,.2,1) .2s both; }
 .gz .dot { top: 50%; width: 1rem; height: 1rem; margin: -0.5rem 0 0 -0.5rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 0.25rem var(--paper); }
@@ -1128,7 +1128,8 @@ html.typed[data-grp] .flaps:not(.dr .flaps) .fl:not(.empty)::after, .pass .flaps
 /* ── 11/28 가상 베타 수정 (S) ── */
 .sub2 em.req { font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--blue); margin-left: 0.375rem; }   /* S5 필수 표시 = 약관 줄 '필수'와 같은 모양 */
 .agrees .pv a.pvl { color: inherit; text-decoration: underline; white-space: nowrap; }
-.need { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--sub); } .need:empty { display: none; }   /* S5 버튼이 회색인 동안 빠진 것 한 줄 */
+.need { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--sub); } .need:empty { display: none; }
+.foot:has(.need:not(:empty))::before { background: linear-gradient(transparent, var(--canvas) 1.25rem); }   /* 11/29 베타2(q01·q04·q07·q11): 안내 줄이 뒤 동의 목록 글자와 겹쳐 보이던 것 → 안내 줄 뒤는 바탕색으로 가림 */   /* S5 버튼이 회색인 동안 빠진 것 한 줄 */
 .cnt.max { color: var(--blue); font-weight: 700; }   /* S14 16자에서 카운터 강조 */
 .ck2[data-soon] b { color: var(--sub); }   /* S10 준비 중 도시 = 글자 회색(대비 유지: 투명도 대신 색) */
 .pass .ft .mid svg.np { transform: none; }   /* S17 기차·차 아이콘은 안 눕힘 */
@@ -1185,7 +1186,7 @@ html:not([lang="ko"]) .ck2 b { font-size: 0.875rem; letter-spacing: -.03em; }   
 <script src="chars.js?v=fit3"></script>
 <script src="gen-data.js?v=15"></script>
 <script src="sgg.js"></script>
-<script src="gen.js?v=20"></script>
+<script src="gen.js?v=21"></script>
 <script>
 /* ── 데이터: 확정본 v2 (문서/여행앱/2026-11-12_가보자_첫화면질문·16유형_제안_v2.md) ── */
 const AX = [ // 축: 코드 글자 · 이름
@@ -1577,6 +1578,10 @@ const THEMES = { sel: [['kpop', '🎤', 'K-팝'], ['kfood', '🍲', 'K-푸드'],
   ...Object.fromEntries(['bsn', 'jej', 'dgu', 'gyj', 'gng', 'swn', 'ysu', 'icn', 'sch', 'tyg', 'jnj'].map(k => [k, [['kfood', '🍲', 'K-푸드']]])) };   /* 11/26 작업 세션 D: 부산·새 한국 도시 = K-푸드(한식 식당·먹거리 시장 10~28곳씩, places.theme). K-팝·K-뷰티 장소는 없어 안 띄움 */   /* 11/24 동우님 #5: 일본 = 애니만 있어 빈약 → 엔저 쇼핑 테마 3개(빈티지·명품·일본 브랜드) */
 const VISITS = [[1, '처음이에요'], [2, '두 번째'], [3, '3~4번째'], [4, '5번 이상']];
 const visBars = n => '<svg class="vb" viewBox="0 0 16 14" aria-hidden="true">' + [0, 1, 2, 3].map(k => `<rect x="${k * 4.25}" y="${10 - k * 3}" width="2.75" height="${4 + k * 3}" rx="1.1"${k < n ? ' class="on"' : ''}/>`).join('') + '</svg>';   // 11/22 레퍼런스(Duolingo 'How much do you know?'): 다녀온 횟수 = 늘어나는 신호 막대
+/* 11/29 T '이것만은 꼭!' 테마 4개(가상 베타 2차 보드 7번): trad 전통(한국 = 사찰·한옥 · 일본 = 절·신사) · sea 바다·수족관 · park 테마파크(하루 종일) · show 공연. 장소 데이터(th)가 3곳 넘는 도시에만 띄움(테마파크·공연은 1곳이면 띄움). 엔진 = gen.js 11/29 T */
+const T4 = { tk: ['trad', '🏯', '전통·사찰·한옥'], tj: ['trad', '⛩️', '전통·절·신사'], sea: ['sea', '🌊', '바다·수족관'], park: ['park', '🎢', '테마파크 하루'], show: ['show', '🎭', '공연'] };
+const T4D = { sel: ['tk', 'park', 'show'], bsn: ['sea', 'park'], jej: ['sea'], gyj: ['tk'], gng: ['sea'], jnj: ['tk'], ysu: ['sea'], sch: ['sea'], swn: ['tk'], kix: ['tj', 'park', 'show'], tyo: ['tj', 'park'], fuk: ['tj'], nar: ['tj'] };
+Object.keys(T4D).forEach(k => { THEMES[k] = (THEMES[k] || []).concat(T4D[k].map(x => T4[x])); });
 const themeOf = tr => (THEMES[DEST[tr.city]] || []).filter(o => (tr.themes || []).includes(o[0]));
 function seenOf(tr, dest) {   // Lv2+: 이 기기에 있는 지난 여행(같은 도시 · 이번 출발보다 먼저 시작) 장소 id
   const st = tr.start ? String(tr.start).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') : '9999', out = new Set();
@@ -2004,7 +2009,7 @@ function gaugeHtml(c, v) { // 11/14 v2: 얇은 선 + 위치 점(양 끝이 있�
     // 11/15 #3: 가운데 = 0%, 양 끝 = 100% (점이 가운데서 멀수록 큼) · %는 단어 옆이 아니라 점 바로 아래
     const sv = Math.min(100, Math.abs(p - 50) * 2), lo = Math.min(50, pos), wd = Math.abs(pos - 50);
     return `<div class="g"><div class="top"><span class="l ${aw ? 'w' : ''}">${x.a[1]}</span><span class="r ${aw ? '' : 'w'}">${x.b[1]}</span></div>
-      <div class="ln" role="img" aria-label="${aw ? x.a[1] : x.b[1]} 쪽으로 ${sv}%" style="--to:${pos}%"><i class="fill" style="left:${lo}%;width:${wd}%"></i><i class="tk" style="left:0"></i><i class="tk c" style="left:50%"></i><i class="tk" style="left:100%"></i><span class="dot"></span><span class="pv">${sv}%</span></div><p class="lmd2"><b>${DL(c[k])} = ${W5 && !W5EN ? LMEAN[c[k]] : LEN[c[k]]}</b> · ${esc(LTX[c[k]] || '')}</p></div>`; }).join('');   // 11/28 D3: 글자 뜻을 각 막대 아래 한 줄로(따로 4줄 칸 없앰)
+      <div class="ln" role="img" aria-label="${aw ? x.a[1] : x.b[1]} 쪽 ${p}%" style="--to:${pos}%"><i class="fill" style="left:${lo}%;width:${wd}%"></i><i class="tk" style="left:0"></i><i class="tk c" style="left:50%"></i><i class="tk" style="left:100%"></i><span class="dot"></span><span class="pv">${FMT('{x} 쪽 {n}%', { x: TR(aw ? x.a[1] : x.b[1]), n: p })}</span></div><p class="lmd2"><b>${DL(c[k])} = ${W5 && !W5EN ? LMEAN[c[k]] : LEN[c[k]]}</b> · ${esc(LTX[c[k]] || '')}</p></div>`; }).join('');   // 11/28 D3: 글자 뜻을 각 막대 아래 한 줄로(따로 4줄 칸 없앰)
 }
 const HOW_IC = { day: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', pin: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>' };
 function howHtml(c) { // 엔진이 실제로 하는 것만 (gen.js: 알차게 하루 3묶음 / 여유롭게 2묶음+숙소 쉬기 · 즉흥형은 '또는' 후보 · 식사는 그 시각에 여는 곳)
@@ -2026,7 +2031,7 @@ function rResult(c, mine) {
     <article class="ticket rt" aria-label="${DC(c)} ${esc(t.name)}" style="--gbg:${(window.GABOJA_CHAR_BG && GABOJA_CHAR_BG(c)) || GRPC[c.slice(0, 2)].bg};--ga:${GRPC[c.slice(0, 2)].a};--gi:var(--g-${c.slice(0, 2).toLowerCase()}-ink);--gon:#FFFFFF;--gpa:linear-gradient(135deg, var(--g-${c.slice(0, 2).toLowerCase()}-pa), var(--g-${c.slice(0, 2).toLowerCase()}-pa2));--gdk:var(--g-${c.slice(0, 2).toLowerCase()}-dk)">
       <div class="rband">
         <div class="hd rhd"><b class="vz">vztr<i></i></b></div>
-        <div class="rtop">${lflapsHtml(c)}<div class="rchar">${AVnb(c, 'hero', true)}<span class="gchip">${esc(t.group)}</span></div></div>
+        <div class="rtop">${lflapsHtml(c)}<div class="rchar">${AVnb(c, 'hero', true)}<span class="gchip">${esc(FMT('{x} 묶음', { x: TR(t.group) }))}</span></div></div>
       </div>
       <div class="bd">
         <h1 class="nm">${esc(t.name)}</h1>
@@ -2232,7 +2237,7 @@ function kakaoImg(c) { return KKIMG[c] || (KKIMG[c] = (async () => { if (!KK_HOS
   const b = await cardBlob(c, 'q'); if (!b) return ''; const dt = new DataTransfer(); dt.items.add(new File([b], `vztr-${DC(c)}.png`, { type: 'image/png' }));
   const r = await Kakao.Share.uploadImage({ file: dt.files });   // 카카오 문서 예제: response.infos.original.url (레퍼런스는 감싸는 infos 없이 적혀 있어 둘 다 봄)
   return (r && ((r.infos && r.infos.original && r.infos.original.url) || (r.original && r.original.url))) || ''; })().catch(() => '')); }
-function shareTxt(c) { const t0 = T(c), n = TR(t0.name); return W5EN ? `I'm ${/^[AEIOU]/i.test(n) ? 'an' : 'a'} ${n}! What's your travel type?` : W5 ? FMT('내 여행 유형은 {x}, 너는?', { x: n }) : `내 여행 유형은 ${t0.name}, 너는?`; }   // 11/26 동우님: 공유 문구는 짧게 한 문장 · 11/26 밤 '나는 ‘…’ 여행자래' 어색 → 이 문장('호캉스 여행자 여행자' 겹침도 없앰)
+function shareTxt(c) { const t0 = T(c), n = TR(t0.name); return W5EN ? `I'm ${/^the\s/i.test(n) ? '' : /^[AEIOU]/i.test(n) ? 'an ' : 'a '}${n}! What's your travel type?` : W5 ? FMT('내 여행 유형은 {x}, 너는?', { x: n }) : `내 여행 유형은 ${t0.name}, 너는?`; }   // 11/26 동우님: 공유 문구는 짧게 한 문장 · 11/26 밤 '나는 ‘…’ 여행자래' 어색 → 이 문장('호캉스 여행자 여행자' 겹침도 없앰)
 /* 11/26 2주차: 공유 링크 = vztr.app/r/코드 — 서버가 그 유형의 미리보기(제목·카드 그림)를 넣어 줌(# 뒤는 서버로 안 가서 예전 주소는 16유형이 다 같은 미리보기). p = 궁합 초대. localhost 미리보기는 예전 주소 */
 function shareUrlOf(c, p) { return /^(www\.)?(vztr\.app|larchive\.page)$/.test(location.hostname) ? 'https://vztr.app/' + (W5 ? window.VZTR_LANG + '/' : '') + 'r/' + DC(c) + (p ? '?p=1' : '') : location.origin + location.pathname + '#r-' + DC(c); }
 async function saveCard(c, f) { const b = await cardBlob(c, f); if (!b) { toast(TX('카드를 만들지 못했어요', 'Couldn’t make the card')); return; }
@@ -2335,8 +2340,8 @@ function rInfo(s) {
       const kr = P.length ? CGRP.find(g => g[0] === '한국')[1].some(c => c[0] === P[0]) : W5;   // 고른 나라에 맞는 예시 (한국어판 한국 도시는 한 지역 하나뿐이라 예시 없음)
       $('#cgTip').textContent = kr ? (W5 ? '여러 도시를 함께 고를 수 있어요 · 예: 서울 + 부산 + 대구' : '') : '가까운 도시는 함께 고를 수 있어요 · 예: 오사카 + 교토 + 나라'; $('#cityNext').disabled = !P.length && !oth; };
     el.querySelectorAll('.cgrp .ck2').forEach(b => b.onclick = () => { const v = b.dataset.v, R = CPK[v][2]; if (b.dataset.soon) { tap(); toast(TX('곧 열려요', 'Opening soon')); return; }   // 11/28 S10: 준비 중 도시는 안 눌림
-      P = P.includes(v) ? P.filter(x => x !== v) : P.filter(x => CPK[x][2] === R).concat(v);   // 다른 지역을 누르면 새로 고름
-      applyPicks(tr, P); tap(); sync(); });
+      const n0 = P.length; P = P.includes(v) ? P.filter(x => x !== v) : P.filter(x => CPK[x][2] === R).concat(v);   // 다른 지역을 누르면 새로 고름
+      applyPicks(tr, P); tap(); sync(); if (n0 && P.length === 1 && P[0] === v) toast(TX('한 번에 한 지역만 짤 수 있어요 · 이 도시로 바꿨어요', 'One region per trip · switched to this city')); });   // 11/29 베타2 q03·q08: 말없이 풀리던 것
     $('#cityOther').onclick = () => { P = []; applyPicks(tr, P); tr.city = '다른 곳'; tap(); sync(); $('#cityIn').focus(); };
     $('#cityNext').onclick = () => { if (tr.city === '다른 곳') { tr.cityEtc = $('#cityIn').value.trim(); if (!tr.cityEtc) { $('#cityIn').focus(); return; } } next(s); };
     sync();
@@ -2357,9 +2362,9 @@ function rInfo(s) {
     tr.cond = (tr.cond || []).filter(k => COND.some(c => c[0] === k));
     el = screen(head('누구와', '누구와 가세요?', '') + `<div class="pick one">${WHO.map(w => `<button class="pk" data-v="${w[0]}" aria-pressed="${tr.who === w[0]}"><b>${w[0]}</b><span>${w[1]}</span></button>`).join('')}</div>
       <div class="blk"><div class="cgh" style="margin:0.5rem 0 0.5rem">함께하는 사람<small style="margin-left:0.375rem;font-weight:500">${TX('여러 개 가능 · 안 골라도 돼요', 'Pick any · optional')}</small></div><div class="chips" id="condC">${COND.map(c => `<button type="button" class="chip" data-k="${c[0]}" aria-pressed="${tr.cond.includes(c[0])}">${c[1]}</button>`).join('')}</div></div>
-      <div class="note">${ICON.info}<span>같이 가는 사람도 테스트하면 결과 화면 ‘친구랑 궁합 보기’로 궁합을 볼 수 있어요</span></div>
+      <div class="note" id="whPair" ${tr.who === '혼자' ? 'hidden' : ''}>${ICON.info}<span>같이 가는 사람도 테스트하면 결과 화면 ‘친구랑 궁합 보기’로 궁합을 볼 수 있어요</span></div>
       <div class="foot"><button class="cta" id="whNext" ${tr.who ? '' : 'disabled'}>다음</button></div>`);
-    el.querySelectorAll('.pk').forEach(b => b.onclick = () => { tr.who = b.dataset.v; el.querySelectorAll('.pk').forEach(x => x.setAttribute('aria-pressed', x === b)); tap(); $('#whNext').disabled = false; });   // 11/28 D1: 칩을 고를 시간을 주려고 자동으로 안 넘어감 → 다음 버튼
+    el.querySelectorAll('.pk').forEach(b => b.onclick = () => { tr.who = b.dataset.v; el.querySelectorAll('.pk').forEach(x => x.setAttribute('aria-pressed', x === b)); tap(); $('#whNext').disabled = false; $('#whPair').hidden = tr.who === '혼자'; });   // 11/29 베타2(q06·q19): 혼자면 궁합 안내 숨김 · 11/28 D1: 칩을 고를 시간을 주려고 자동으로 안 넘어감 → 다음 버튼
     $('#condC').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, i = tr.cond.indexOf(k); if (i >= 0) tr.cond.splice(i, 1); else tr.cond.push(k); b.setAttribute('aria-pressed', i < 0); tap(); };
     $('#whNext').onclick = () => next(s);
   }
@@ -2468,6 +2473,7 @@ function rInfo(s) {
     stayWire();
     $('#bNext').onclick = () => next(s);
   } else if (s === 'book') {
+    if (!W5 && !tr.depAp && tr.home) { const hm = String(tr.home); if (/김해|부산|경남|울산|창원/.test(hm) || regionOf(hm) === '부산·경남') tr.depAp = 'PUS'; else if (/김포/.test(hm)) tr.depAp = 'GMP'; }   // 11/29 베타2 q09: 출발지가 김해·부산인데 출발 공항이 늘 인천으로 골라져 있던 것 (손으로 고른 값은 그대로)
     el = screen(head('예약', '예약한 게 있나요?', '이미 예약한 것만 알려 주세요. 없으면 넘어가도 돼요.') + `
       <div class="blk"><div class="sub2">비행기</div><div class="seg" id="fSeg"><button data-f="no" aria-pressed="${tr.flight === 'no'}">아직 안 정했어요</button><button data-f="yes" aria-pressed="${tr.flight === 'yes'}">정했어요</button></div>
         <div class="flbox" id="fBox" ${tr.flight === 'yes' ? '' : 'hidden'}><div class="flr"><span class="fll">출발 공항</span><div class="seg" id="depSeg">${DEP_APS.map(a => `<button data-dep="${a[0]}" aria-pressed="${(tr.depAp || 'ICN') === a[0]}">${a[1]} ${a[0]}</button>`).join('')}</div></div>${(AIRPORTS[DEST[tr.city]] || []).length > 1 ? `<div class="flr"><span class="fll">도착 공항</span><div class="seg" id="apSeg">${AIRPORTS[DEST[tr.city]].map(a => `<button data-ap="${a[0]}" aria-pressed="${(tr.airport || AIRPORTS[DEST[tr.city]][0][0]) === a[0]}">${a[1]} ${a[0]}</button>`).join('')}</div></div>` : (AIRPORTS[DEST[tr.city]] || []).length ? `<div class="flr"><span class="fll">도착 공항</span><b class="apfix">${AIRPORTS[DEST[tr.city]][0][1]} ${AIRPORTS[DEST[tr.city]][0][0]}</b></div>` : ''}${['fo', 'fb'].map(k => { const f = tr[k] || {}, apn = apName(tr); return `<div class="flr"><span class="fll">${k === 'fo' ? '가는 편 · ' + depName(tr) + ' → ' + apn : '오는 편 · ' + apn + ' → ' + depName(tr)}</span>
@@ -2575,6 +2581,7 @@ function autoRide(root) {
   root.querySelectorAll('.fno').forEach(inp => {
     let t = 0, n = 0, hint = (inp.closest('.flr') || inp.parentElement).querySelector('.fnh');
     if (!hint) { hint = document.createElement('p'); hint.className = 'fnh'; hint.setAttribute('aria-live', 'polite'); const row = inp.closest('.flr'), tms = row && row.querySelector('.tms'); (tms || inp).after(hint); }
+    { const row = inp.closest('.flr'); if (row) { const clr = () => { if (hint.dataset.miss) { hint.textContent = ''; delete hint.dataset.miss; } }; row.querySelectorAll('input:not(.fno), select').forEach(x => { x.addEventListener('input', clr); x.addEventListener('change', clr); }); } }   // 11/29 베타2(q03·q05·q07): 시각을 직접 넣은 뒤에도 '못 찾았어요 · 직접 넣어 주세요'가 남던 것
     inp.addEventListener('input', () => {
       clearTimeout(t); const v = inp.value.toUpperCase().replace(/\s+/g, ''), k = inp.dataset.fk, T = tr0(), my = ++n;
       if (T[k]) delete T[k].ap;   // 리뷰 V-05: 번호를 바꾸면 예전 조회 공항은 버림
@@ -2587,10 +2594,10 @@ function autoRide(root) {
         fetch(u).then(r => r.json()).then(j => {
           if (my !== n) return;
           const x = train ? (j.list || [])[0] : (j && j.dep && j.dep.t ? j : null);
-          if (!x) { hint.textContent = j && j.e === 'nokey' ? '' : (train ? TX('그날 이 열차를 못 찾았어요', 'Couldn’t find this train on that day') : TX('그날 이 편을 못 찾았어요', 'Couldn’t find this flight on that day')) + ' · ' + TX('시각을 직접 넣어 주세요', 'Please enter the times yourself'); return; }
+          if (!x) { hint.dataset.miss = 1; hint.textContent = j && j.e === 'nokey' ? '' : (train ? TX('그날 이 열차를 못 찾았어요', 'Couldn’t find this train on that day') : TX('그날 이 편을 못 찾았어요', 'Couldn’t find this flight on that day')) + ' · ' + TX('시각을 직접 넣어 주세요', 'Please enter the times yourself'); return; }
           const dep = train ? x.dep : x.dep.t, arr = train ? x.arr : x.arr.t;
           if (!train && !W5) { const ap = k === 'fo' ? x.dep.iata : x.arr.iata, seg = root.querySelector('#depSeg'); T[k] = T[k] || {}; T[k].ap = ap; if (k === 'fo' && seg && ['ICN', 'GMP', 'PUS'].includes(ap) && ap !== (T.depAp || 'ICN')) { T.depAp = ap; seg.querySelectorAll('[data-dep]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dep === ap)); root.querySelectorAll('.flr .fll').forEach(l => { if (/가는 편/.test(l.textContent)) l.textContent = '가는 편 · ' + depName(T) + ' → ' + apName(T); else if (/오는 편/.test(l.textContent)) l.textContent = '오는 편 · ' + apName(T) + ' → ' + depName(T); }); } }   // V-05: 편명의 실제 출발 공항으로 토글 맞춤
-          setTm(root, k, 'dep', dep); setTm(root, k, 'arr', arr); T.flightTx = flightText(T); blankHint();
+          delete hint.dataset.miss; setTm(root, k, 'dep', dep); setTm(root, k, 'arr', arr); T.flightTx = flightText(T); blankHint();
           hint.textContent = train ? `${x.grade} ${x.no.replace(/^0+(?=\d)/, '')}번 · ${dep} 출발 → ${arr} 도착 · 국토교통부 열차정보` : `${x.dep.iata} ${dep} → ${x.arr.iata} ${arr}${x.arr.date && x.arr.date !== x.dep.date ? '(+1)' : ''} · 항공편 정보 AeroDataBox`;
         }).catch(() => { if (my === n) hint.textContent = ''; });
       }, 650);
@@ -2606,7 +2613,7 @@ const apName = tr => { const L = isKR(tr) ? KR_AP : AIRPORTS[DEST[tr.city]]; if 
 function flightText(tr, disp) {   // disp = 화면용(번역판: 도착·출국 비행기 + 모르는 시각 '–') · 신청서·엔진에는 안 줌
   if (isDom(tr)) { const ln = (domOpts(tr).lines(tr.mode)[tr.line || 0] || {}); const head = [tr.region, MODE_NM[tr.mode], tr.mode === 'train' ? ln.line : ''].filter(Boolean).join(' ');
     if (!rideOn(tr)) return head; const t = ['fo', 'fb'].map(k => { const f = tr[k] || {}; if (tr.mode === 'car') return f.dep ? (k === 'fo' ? '가는 날 ' : '오는 날 ') + f.dep + ' 출발' : ''; if (!f.no && !f.dep && !f.arr) return ''; return (k === 'fo' ? '가는 편 ' : '오는 편 ') + [f.no, (f.dep || '?') + '→' + (f.arr || '?')].filter(Boolean).join(' '); }).filter(Boolean).join(' / '); return head + (t ? ' · ' + t : ''); }
-  const dsp = disp && W5; return (DEST[tr.city] === 'tyo' ? (dsp ? TI(apName(tr)) : apName(tr)) + ' · ' : '') + ['fo', 'fb'].map(k => { const f = tr[k] || {}; if (!f.no && !f.dep && !f.arr) return ''; return (dsp ? (k === 'fo' ? TI('도착 비행기') : TI('출국 비행기')) + ' ' : k === 'fo' ? '가는 편 ' : '오는 편 ') + [f.no, (f.dep || (dsp ? '–' : '?')) + '→' + (f.arr || (dsp ? '–' : '?'))].filter(Boolean).join(' '); }).filter(Boolean).join(' / '); }
+  const dsp = disp && W5; return (DEST[tr.city] === 'tyo' ? (dsp ? TI(apName(tr)) : apName(tr)) + ' · ' : '') + ['fo', 'fb'].map(k => { const f = tr[k] || {}; if (!f.no && !f.dep && !f.arr) return ''; return (dsp ? (k === 'fo' ? TI('도착 비행기') : TI('출국 비행기')) + ' ' : k === 'fo' ? '가는 편 ' : '오는 편 ') + [f.no, dsp ? (f.dep && f.arr ? f.dep + '→' + f.arr : f.arr ? TI('도착') + ' ' + f.arr : f.dep ? TI('출발') + ' ' + f.dep : '') : (f.dep || '?') + '→' + (f.arr || '?')].filter(Boolean).join(' ');   /* 11/29 베타2(q11·q12·q13·q17·q18·q20): 번역판 '–→07:00' 기호가 헷갈림 → 한쪽만 알면 '도착 07:00'·'출발 13:00' */ }).filter(Boolean).join(' / '); }
 function next(s) {
   if (S.fromDone) { S.fromDone = false; store.set(TRIP_KEY, S.trip); buildPlan(); S.hist = ['intro', 'method']; go('done', { noHist: true, back: true }); return; }   // 11/18 c: 발급 완료에서 '넣기·정하기'로 온 경우 = 저장하고 바로 발급 완료로 (다시 신청 안 감 · 일정은 다시 만듦)
   if (S.editing) { // 수정 중: 저장은 '일정 다시 만들기' 때만. 도시가 바뀌면 출발 지역·가는 길을 다시 묻고 요약으로
@@ -2721,6 +2728,7 @@ function swHours(p) { const o = String(p.oTx || ''); if (!o || /^거리/.test(o)
 /* ---------- 장소 사진 (11/14) — ① 위키·Openverse 사진(ph) → ② 구글 장소 사진(키 있을 때) → ③ 스트리트뷰 → ④ 선 아이콘.
    사진은 원본 URL로 직접 표시(저장 안 함). 저작자·라이선스는 사진 아래 한 줄. 실패(onerror)하면 다음 단계. ---------- */
 const VZTR_API = 'https://vztr-api.d-chive33-a29.workers.dev';   // 11/19 E0: 구글 사진 = 우리 서버(Cloudflare Worker)가 대신 찾음 → 페이지에 사진 키 없음 (server/worker.js)
+(() => { const s = document.createElement('script'); s.src = 'ts.js?v=1'; s.async = true; document.head.appendChild(s); })();   // 11/29 봇 방지(Turnstile) — 저장·메일·신청 요청에만 토큰(ts.js)
 const GDEV = (() => { try { if (/[?&]dev=1/.test(location.search)) localStorage.setItem('vztr-dev', '1'); if (/[?&]dev=0/.test(location.search)) localStorage.removeItem('vztr-dev'); return localStorage.getItem('vztr-dev') === '1' ? '&dev=1' : ''; } catch (_) { return ''; } })();   // 11/26 작업용 기기(?dev=1 한 번)는 구글 유료 호출 안 함 → 서버가 대신 '없음' 응답
 const PH_KEY_G = () => /^(https:\/\/(www\.)?(larchive\.page|vztr\.app)|https:\/\/vztr-api\.d-chive33-a29\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin), PH_KEY_M = () => window.GABOJA_MAPS_KEY || '';
 // 11/24 오사카관광국 사진(license 'OCTB'): 일본어 외 표기 = '©Osaka Convention & Tourism Bureau' 그대로(관광국 회신 11/24, 한·영 같은 문구)
@@ -2961,6 +2969,7 @@ function drawCal() {
   $('#cNext').onclick = () => { S.calM = new Date(y, mo + 1, 1); drawCal(); $('#cal .gd').classList.add('swap'); };
   $('#cal .gd').onclick = e => { const b = e.target.closest('[data-d]'); if (!b || b.disabled) return; const n = +b.dataset.d; tap();
     const pend = !!tr.start && !tr.end && !tr.day;   // 11/28 P2: 출발일만 눌린 상태(도착일 기다림) — 첫 탭은 날짜 하나만, 박 수는 둘째 탭 뒤에 정해짐
+    if (pend && tr.start && n > ymdAdd(tr.start, 6)) toast(TX('최대 6박까지 짤 수 있어요 · 이 날을 출발일로 바꿨어요', 'Up to 6 nights · this is now your start date'));   // 11/29 베타2 q12·동우님 보드 2번
     if (!tr.start || !pend || n < tr.start || n > ymdAdd(tr.start, 6)) { tr.start = n; tr.nights = 0; tr.day = false; tr.end = null; }   // 첫 탭 · 범위가 잡힌 뒤 다시 누름 · 출발일보다 앞 날 · 최대 6박 밖 → 새 출발일
     else if (n === tr.start) { tr.day = true; tr.nights = 0; }   // 같은 날 두 번 = 당일치기
     else { tr.end = n; tr.day = false; const a = new Date(Math.floor(tr.start / 10000), Math.floor(tr.start / 100) % 100 - 1, tr.start % 100), b2 = new Date(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100); tr.nights = Math.round((b2 - a) / 864e5); }

@@ -217,6 +217,7 @@
     }
     if (r == null && quiet) return null;
     if (r == null) { var mk = /\d/.test(t) ? t.replace(/\d+/g, '#') : t; if (PN && t.replace(PN, '@') !== t) mk = t.replace(PN, '@').replace(/\d+/g, '#'); API.miss.set(mk, (API.miss.get(mk) || 0) + 1); return null; }   // 빠진 목록 = 사전 키 모양 그대로(숫자 #, 장소 @)
+    if (L === 'en') r = String(r).replace(/(^|[^\d.,])1 (night|day|place|stop|hour|minute)s/g, '$11 $2');   // 11/29 베타2 q12: '1 nights · 2 days' → 단수 (숫자를 '#'로 끼운 틀 공통)
     if (API.log && KK) API.log[KK] = D[KK];   /* 11/24 검수용: 화면에 실제로 쓰인 사전 키 모으기(qa_lines --harvest) */
     return s.replace(t, function () { return r; });   // r 안의 '$' 글자가 치환 기호로 읽히지 않게
   }
