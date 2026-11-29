@@ -4,7 +4,7 @@
    서버(worker.js tsOk)가 구글이 아니라 Cloudflare에 확인. 비밀키는 Worker 비밀값 TS_SECRET(tools/turnstile_secret.txt, git 제외).
    안 붙이는 곳: vztr.app·larchive.page 밖(localhost 검수 등 — 서버도 안 봄) · 사이트키 없음 · 토큰을 8초 안에 못 받으면 그냥 보냄(서버가 판단) */
 (function () {
-  var SITEKEY = '';   // ← Turnstile 위젯 'VZTR' 사이트키(공개용). 비어 있으면 이 파일은 아무것도 안 함
+  var SITEKEY = '0x4AAAAAAGYKkUm8Kv90wzj1';   // ← Turnstile 위젯 'VZTR' 사이트키(공개용). 비어 있으면 이 파일은 아무것도 안 함
   if (!SITEKEY || !window.fetch || !/^(www\.)?(vztr\.app|larchive\.page)$/.test(location.hostname)) return;
   var PATHS = /^\/(plan|send|alert|intake)$/, HOSTS = /^(www\.)?vztr\.app$|^vztr-api\.d-chive33-a29\.workers\.dev$/;
   var box = null, wid = null, ready = null, waiting = [];
