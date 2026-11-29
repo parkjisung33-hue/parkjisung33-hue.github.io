@@ -830,3 +830,4 @@ Object.assign(window.VZTR_EN, {"니혼바시에서 긴자까지 먼저 빼기": 
 (function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_EN[k]) window.VZTR_EN[k] = d[k]; }); })({"+#분": "+# min", "+#시간": "+# h", "+#시간 #분": "+# h # min", "예정 #:#": "Planned #:#", "내 일정으로 돌아가기": "Back to my trip"});   // 11/29 동우님 폰: 길안내 '예정 #:#'·시간 조정 '+#분'·내 성향 '내 일정으로 돌아가기' 한국어로 나오던 것
 if (!window.VZTR_EN["시각 접기"]) window.VZTR_EN["시각 접기"] = "Hide times";   // 11/29 시각 칸 접기 버튼
 if (!window.VZTR_EN["숙소 이름 ©"]) window.VZTR_EN["숙소 이름 ©"] = "Lodging names ©";   // 11/30 Overture 숙소 이름 출처 표기
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_EN[k]) window.VZTR_EN[k] = d[k]; }); })({"더보기": "More", "링크 복사": "Copy link", "이미지 저장": "Save image"});   // 11/30 공유 시트 아이콘 줄
