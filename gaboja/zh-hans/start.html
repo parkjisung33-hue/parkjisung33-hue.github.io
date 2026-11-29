@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
-<script src="i18n-zh-hans-auto.js?v=adb45214"></script><script src="i18n-zh-hans.js?v=adb45214"></script><script src="i18n.js?v=adb45214"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-zh-hans-auto.js?v=776f1a38"></script><script src="i18n-zh-hans.js?v=776f1a38"></script><script src="i18n.js?v=776f1a38"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1357,7 +1357,7 @@ const jpOnly = s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7a3]/
 const gSess = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
 async function placeFind(v, cc, sess) {   // → { list: [{ name, sub, ll? , gid? }], src: 'kakao'|'csis'|'google', off }
   const lang = GLANG, A = a => ({ name: a.name || a.road || a.jibun, sub: a.name ? (a.road || a.jibun) : '', ll: [a.lat, a.lng] });
-  if (cc === 'kr' || jpOnly(v)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(v) + '&cc=' + (cc === 'kr' ? 'kr' : 'jp')).then(r => r.json()); if (j && j.hint === 'ko') return { list: [], hint: 'ko' }; const L = ((j && j.list) || []).map(A); if (L.length) return { list: L, src: j.jp ? 'csis' : 'kakao' }; }
+  if (cc === 'kr' || jpOnly(v) || /\d{3}-\d{4}(?!\d)/.test(v)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(v) + '&cc=' + (cc === 'kr' ? 'kr' : 'jp')).then(r => r.json()); if (j && j.hint === 'ko') return { list: [], hint: 'ko' }; const L = ((j && j.list) || []).map(A); if (L.length) return { list: L, src: j.jp ? 'csis' : 'kakao' }; }
   const g = await fetch(VZTR_API + '/gac?q=' + encodeURIComponent(v) + GDEV + '&s=' + sess + '&cc=' + cc + '&lang=' + lang).then(r => r.json());
   if (g && g.off) return { list: [], off: 1 };
   return { list: ((g && g.list) || []).map(x => ({ name: x.name, sub: x.sub, gid: x.id })), src: 'google' };
@@ -2573,7 +2573,8 @@ function tmFold(root) {   // 11/28 D7: 편명·열차 번호 한 칸이 먼저 �
   const fb = root && root.querySelector('#fBox'); if (!fb || !fb.querySelector('.fno') || fb.querySelector('.tmTg')) return;
   if ([...fb.querySelectorAll('.tm')].some(i => i.value.trim())) return;
   fb.classList.add('tmc'); const b = document.createElement('button'); b.type = 'button'; b.className = 'chip soft tmTg'; b.textContent = TX('시각 직접 넣기', 'Enter times') + ' ⌄';
-  b.onclick = () => { fb.classList.remove('tmc'); b.remove(); }; fb.appendChild(b);
+  b.onclick = () => { const open = fb.classList.toggle('tmc') === false; b.textContent = open ? TX('시각 접기', 'Hide times') + ' ⌃' : TX('시각 직접 넣기', 'Enter times') + ' ⌄'; b.setAttribute('aria-expanded', open); };   // 11/29 동우님: 펼친 뒤 버튼이 사라져 다시 못 접던 것 → 접기·펼치기 둘 다
+  b.setAttribute('aria-expanded', 'false'); fb.appendChild(b);
 }
 function autoRide(root) {
   if (root) { const sy = () => root.querySelectorAll('.fnNote').forEach(n => { n.hidden = [...root.querySelectorAll('.fno')].some(i => i.value.trim()); }); sy(); root.querySelectorAll('.fno').forEach(i => i.addEventListener('input', sy)); }   // 11/28 S7: 편명·열차 번호를 넣으면 '넣으면 채워져요' 안내는 숨김

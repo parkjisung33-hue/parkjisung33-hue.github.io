@@ -1131,6 +1131,9 @@ html[data-grp="HS"] { --stamp-a: var(--g-hs-a); --stamp-lt: var(--g-hs-lt); } ht
 .stateline .tx, .nowbar .cur, .nowbar .nx { display: inline; }
 .nowbar { height: auto; min-height: 2.75rem; padding-block: 0.4375rem; flex-wrap: wrap; row-gap: 0.125rem; }
 .nowbar .cur { flex: 1 1 auto; } .nowbar .nx { margin-left: auto; }
+/* 11/29 동우님: 알림(지금 줄)이 두 줄이 되면 '다음 …'이 오른쪽으로 밀려 들쭉날쭉 → 늘 둘째 줄, '현재' 글자 시작에 맞춰 왼쪽 정렬 */
+.nowbar { display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0.5rem; align-items: center; justify-items: start; }
+.nowbar .nx { grid-column: 2 / -1; margin-left: 0; padding-left: 0; text-align: left; }
 .trip .ttl2 { line-height: 1.3; }
 .trip .codes { line-height: 1.3; padding-right: 4.5rem; }
 .code.k { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; word-break: keep-all; line-height: 1.15; }
@@ -2344,11 +2347,17 @@ const rideTi = c => '<i class="ti" data-th="ride">' + (c.ride === 'train' ? (c.b
 const themeIc = c => { if (isStay(c)) return '<i class="ti" data-th="stay"><svg viewBox="0 0 24 24">' + STAY_IC + '</svg></i>'; if (c.fly) return rideTi(c); { const nm = (c.sh || c.n || '').split(' — ').pop(); if (/공항|Airport/i.test(nm)) return '<i class="ti" data-th="port">' + PORT_SVG + '</i>'; if (/(역|Station)$/.test(nm.trim()) && c.k !== 'f') return '<i class="ti" data-th="port">' + TRAIN_SVG + '</i>'; } if (c.k === 'm' || !c.pid && c.k !== 'f') return ''; const k = themeKey(c); return '<i class="ti" data-tid="' + c.id + '"' + (k ? ' data-th="' + k + '"' : '') + '>' + (k ? '<svg viewBox="0 0 24 24">' + TH_IC[k] + '</svg>' : '') + '</i>'; };
 let thLoading = false;
 // 블록 이름이 두 줄이면 한 줄에 들어갈 때까지 글자를 조금씩 줄임(최소 12px) → 옆 블록과 높이·여백이 맞음
+/* 11/29 좁은 칸 긴 이름(THE GUNDAM BASE·Omotesando Hills): 번역판은 그린 뒤에 글자가 바뀌어 처음 맞춘 크기가 안 맞음 → 이름 칸 크기가 바뀌면(두 줄이 되면) 그 칸만 다시 줄임. 줄이기만 하고 되돌리지 않아 반복 없음 */
+function tileFit(n) { const lh = parseFloat(getComputedStyle(n).lineHeight) || 18; let fs = parseFloat(getComputedStyle(n).fontSize); while (n.scrollHeight > lh * 1.4 && fs > 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; } }
+const tileRO = null;   // 11/29: 크기 감시(ResizeObserver)는 'loop' 경고를 내서 뺌 — 글자 바뀜(MutationObserver)·글꼴 도착(loadingdone)으로 충분
+function tileAll() { document.querySelectorAll('#dayBody .tile .n').forEach(n => { tileFit(n); if (tileRO) tileRO.observe(n); }); }   // 번역이 칸을 새로 갈아 끼우면 새 칸도 지켜봄
+try { document.fonts && document.fonts.addEventListener('loadingdone', () => { if (st.mode === 'simple') tileAll(); }); } catch (_) {}   // 글꼴 조각이 늦게 와서 넓어질 때
+let tileMOk = 0; try { new MutationObserver(() => { if (tileMOk) return; tileMOk = requestAnimationFrame(() => { tileMOk = 0; if (st.mode === 'simple') tileAll(); }); }).observe(document.getElementById('dayBody'), { childList: true, subtree: true, characterData: true }); } catch (_) {}   // 글자만 바뀌어 높이가 그대로일 때(두 줄 → 두 줄)도 다시 맞춤 · 줄이기만 해서 반복 없음
 function fitTiles() {
   document.querySelectorAll('.pass.flycard.live').forEach(e => e.style.setProperty('--pd', -(Date.now() % 2800) / 1000 + 's'));   // 11/19 passSync
   document.querySelectorAll('#dayBody .tiles').forEach(g => { let col = 0; const k = [...g.children]; k.forEach(e => e.classList.remove('solo')); k.forEach((e, i) => { const full = e.classList.contains('flycard') || getComputedStyle(e).gridColumnEnd === '-1'; if (full) { col = 0; return; } if (col === 0) { const nx = k[i + 1]; if (!nx || nx.classList.contains('flycard')) e.classList.add('solo'); } col = col ? 0 : 1; }); });   // 11/19: 오른쪽이 비는 칸 = 한 줄 전체
-  document.querySelectorAll('#dayBody .tile .n').forEach(n => { n.style.fontSize = ''; const lh = parseFloat(getComputedStyle(n).lineHeight) || 18; let fs = parseFloat(getComputedStyle(n).fontSize);
-    while (n.scrollHeight > lh * 1.4 && fs > 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; } });
+  if (tileRO) tileRO.disconnect();   // 다시 그릴 때마다 옛 칸은 놓아줌
+  document.querySelectorAll('#dayBody .tile .n').forEach(n => { n.style.fontSize = ''; tileFit(n); if (tileRO) tileRO.observe(n); });
   if (!window.GABOJA_DATA && !thLoading && document.querySelector('#dayBody .ti:not([data-th])')) { thLoading = true; loadGD(D => { if (D) renderPlan(); }); }
 }
 let fitW = innerWidth; addEventListener('resize', () => { if (innerWidth === fitW) return; fitW = innerWidth; if (st.mode === 'simple' && !$('#v-plan').hidden) fitTiles(); });   // 폭이 바뀔 때만 (사파리 주소창 접힘은 높이만 바뀜)
@@ -3802,7 +3811,7 @@ function onAddInput() {
       if (srch && sq.length >= 2 && hits.length < 3) {   /* 11/25: 한국 = 카카오 먼저 · 일본어 주소 = CSIS 먼저 · 그 밖엔 구글(서버가 무료 한도 9,000건에서 멈추면 off → 주소·링크 안내) */
         const cc = ccNow(), lang = GLANG;
         let hintKo = false;   // 11/28 리뷰 ①: 서버가 hint 'ko'(한글·영문·숫자 없는 질의)를 주면 안내만 — 구글 /gac로 안 넘어감(0원 규칙)
-        if (cc === 'kr' || jpOnlyTx(sq)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(sq) + '&cc=' + cc).then(x => x.json()); if (my !== addN) return;   // 11/28 서버가 목적지 나라(cc)를 받음 · hint 'ko' = 한글·영문·숫자 없는 질의
+        if (cc === 'kr' || jpOnlyTx(sq) || /\d{3}-\d{4}(?!\d)/.test(sq)) { const j = await fetch(VZTR_API + '/addr?q=' + encodeURIComponent(sq) + '&cc=' + cc).then(x => x.json()); if (my !== addN) return;   // 11/28 서버가 목적지 나라(cc)를 받음 · hint 'ko' = 한글·영문·숫자 없는 질의
           if (j && j.hint === 'ko') { hintKo = true; $('#addErr').textContent = '장소 이름을 영어나 한글로 적어 주세요'; }
           addExt = ((j && j.list) || []).slice(0, 4).map(a => ({ name: a.name || a.road || a.jibun, ll: [a.lat, a.lng], addr: a.name ? a.road || a.jibun : '주소로 찾은 위치' })); addExt.jp = !!(j && j.jp); }
         if (!addExt.length && !hintKo) { const g = await fetch(VZTR_API + '/gac?q=' + encodeURIComponent(sq) + GDEV + '&s=' + addSess + '&cc=' + cc + '&lang=' + lang).then(x => x.json()); if (my !== addN) return;
