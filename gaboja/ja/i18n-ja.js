@@ -63,12 +63,16 @@ window.VZTR_JA = {};
   const SIDE = { '로컬': 'ローカル', '핫플': '話題', '구경': '見る', '즐기기': '楽しむ', '알차게': 'ぎっしり', '여유롭게': 'のんびり', '계획형': '計画', '즉흥형': '気まま' };
   /* 하루 제목: 엔진이 장소 이름을 줄여 씀(gen.js nmS·noC) → 같은 규칙으로 줄인 한국어 이름 ↔ 일본어 이름 표(VZTR_JA_PLACES) */
   let TTM = null, AREAS = null;
-  const ttMap = () => { if (TTM) return TTM; const G = window.GABOJA_DATA, P = G && G.places, E = window.VZTR_JA_PLACES || {}; if (!P) return {}; TTM = {}; AREAS = new Set(Object.values(G.clName || {}).flatMap(x => String(x).split(/[·\s]/)).concat(Object.values(P).map(p => String(p.area || '').split(/[·(\s]/)[0])).filter(Boolean));
+  const ttMap = () => { if (TTM) return TTM; const G = window.GABOJA_DATA, P = G && G.places, E = window.VZTR_JA_PLACES || {}; if (!P) return {}; TTM = {}; const CV = {}; AREAS = new Set(Object.values(G.clName || {}).flatMap(x => String(x).split(/[·\s]/)).concat(Object.values(P).map(p => String(p.area || '').split(/[·(\s]/)[0])).filter(Boolean));
     const nmS = x => String(x).replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+(본점|본관|[^\s]{1,5}점)$/, '').replace(/\s+/g, ' ').trim();
     const jaS = x => String(x).replace(/\s*[（(].*?[）)]\s*/g, '').replace(/\s*(本店|本館)$/, '').trim();
     Object.keys(P).forEach(id => { const p = P[id], x = E[id], ja = (x && (x.short || x.n)) || (I().placeName && I().placeName(p)); if (!ja || HAN.test(ja)) return;
-      const cn = String(p.city || ''), ce = I().tq ? I().tq(cn) : cn; [p.sh, p.n].forEach(k => { if (!k) return; const ko = nmS(k), e = jaS(ja);
+      const cn = String(p.city || ''), ce = I().tq ? I().tq(cn) : cn; [p.sh, p.n].forEach(k => { if (!k) return; const ko = nmS(k), e = jaS(ja); { const ks = [ko]; if (cn && ko.indexOf(cn + ' ') === 0) ks.push(ko.slice(cn.length + 1)); if (cn && ko.slice(-cn.length - 1) === ' ' + cn) ks.push(ko.slice(0, -cn.length - 1)); const lc = String(e).toLowerCase(), lce = String(ce || '').toLowerCase(), ix = lce ? lc.indexOf(lce) : -1, ev = ix > 0 ? String(e).slice(0, ix) : ix === 0 ? String(e).slice(lce.length) : e; ks.forEach(q => { (CV[q] = CV[q] || new Set()).add(String(ev).replace(/^[\s·・、,]+|[\s·・、,]+$/g, '')); }); }
         TTM[ko] = TTM[ko] || e; if (cn && ko.indexOf(cn + ' ') === 0) TTM[ko.slice(cn.length + 1)] = TTM[ko.slice(cn.length + 1)] || (e.indexOf(ce) === 0 ? e.slice(ce.length).trim() : e); if (cn && ko.slice(-cn.length - 1) === ' ' + cn) TTM[ko.slice(0, -cn.length - 1)] = TTM[ko.slice(0, -cn.length - 1)] || e; }); });
+    /* 11/30: 여러 도시에 같은 줄인 이름(예: '다이마루' = 신사이바시·교토·고베·후쿠오카 텐진점)이면 먼저 들어간 지점 이름이 붙던 것(오사카 일정에 'Daimaru Fukuoka Tenjin') → 그 이름이 두 도시 이상에 있으면 번역에서 도시 이름부터 뒤(지점)를 떼고 공통 앞부분만('Daimaru'·'大丸') */
+    { const CC = {}; Object.keys(P).forEach(id => { const p = P[id], cn = String(p.city || ''); [p.sh, p.n].forEach(k => { if (!k) return; const ko = nmS(k), ks = [ko]; if (cn && ko.indexOf(cn + ' ') === 0) ks.push(ko.slice(cn.length + 1)); if (cn && ko.slice(-cn.length - 1) === ' ' + cn) ks.push(ko.slice(0, -cn.length - 1)); ks.forEach(q => { (CC[q] = CC[q] || new Set()).add(cn); }); }); });
+      const pf = (a, w) => { if (w) { const x = a.map(s => s.split(' ')), o = []; for (let i = 0; i < x[0].length && x.every(y => y[i] === x[0][i]); i++) o.push(x[0][i]); return o.join(' '); } let s = a[0]; a.forEach(y => { while (s && y.indexOf(s) !== 0) s = s.slice(0, -1); }); return s; };
+      Object.keys(CC).forEach(q => { if (CC[q].size < 2 || !CV[q] || !TTM[q]) return; const s = pf([...CV[q]].filter(Boolean), false).replace(/[\s·・、,]+$/, ''); if (s.length >= 2 && (false || CV[q].has(s) || [...CV[q]].every(v => v === s || /^[\s·・(（]/.test(v.slice(s.length))))) TTM[q] = s; }); }
     return TTM; };
   const LW = { 신궁: '神宮', 신사: '神社', 공원: '公園', 타워: 'タワー', 성: '城', 미술관: '美術館', 박물관: '博物館', 해변: 'ビーチ', 해수욕장: '海水浴場', 폭포: '滝', 온천: '温泉', 정원: '庭園', 전망대: '展望台', 시계탑: '時計台', 동물원: '動物園', 수족관: '水族館', 운하: '運河', 호수: '湖' };
   const PNM = s => { s = String(s).trim(); if (LW[s]) return LW[s]; const f = FULL(s); if (f) return f; const m = ttMap()[s]; if (m) return m; return /^[가-힣]{2,6}$/.test(s) && AREAS && AREAS.has(s) ? KN(s) : null; };   // カタカナは 동네 이름일 때만
@@ -98,6 +102,7 @@ window.VZTR_JA = {};
     // 메일·발급
     '{x}(으)로 가이드북 링크를 보냈어요': x => x + 'にガイドブックのリンクを送りました',
     '신청 완료! {x}(으)로 보내 드릴게요': x => '申し込み完了！' + x + 'にお送りします',
+    '방금 만든 {x} 일정이 열려요.': () => 'いま作ったプランが開きます。',   // 11/30 보드 7: 이메일 안 적으면 뒷문장 없음
     '방금 만든 {x} 일정이 열려요. 메일 속 링크로 다른 폰에서도 열고 고칠 수 있어요.': () => 'いま作ったプランが開きます。メールのリンクから、ほかのスマホでも開いて編集できます。',
     '방금 만든 {x} 일정이 열려요. 시험판이라 아키가 한 번 더 확인한 가이드북을 따로 보내 드려요.': () => 'いま作ったプランが開きます。テスト版のため、アキがもう一度確認したガイドブックを別途お送りします。',
     // 장소 설명
@@ -478,6 +483,23 @@ Object.assign(window.VZTR_JA, {
 "강수확률 {n}%": "降水確率{n}%",
 "날씨 {n}도 {m}도": "天気 {n}度 {m}度",
 "{x}에서 {n}일": "{x}で{n}日",
+"저장한 골목 다 걷기, {x}": "保存した路地を全部歩く、{x}",
+"발길 닿는 대로, {x}": "足の向くままに、{x}",
+"동네 하나만 천천히, {x}": "ひとつの街をゆっくり、{x}",
+"내린 곳이 여행지, {x}": "降りた場所が旅先、{x}",
+"맛집 도장 깨기, {x}": "保存した名店めぐり、{x}",
+"올 땐 짐이 두 배, {x}": "帰りは荷物が二倍、{x}",
+"단골 가게 또 가기, {x}": "行きつけの店へもう一度、{x}",
+"현지인처럼 살아 보기, {x}": "地元の人のように暮らす、{x}",
+"명소 하나도 안 놓치기, {x}": "名所をひとつも逃さない、{x}",
+"줄 서는 것도 여행, {x}": "並ぶのも旅のうち、{x}",
+"노을 맞춰 인생샷, {x}": "夕焼けに合わせて最高の一枚、{x}",
+"전망 좋은 자리 지키기, {x}": "眺めのいい席でのんびり、{x}",
+"하루 다섯 끼, {x}": "一日五食、{x}",
+"캐리어는 비워서 출발, {x}": "スーツケースは空っぽで出発、{x}",
+"숙소가 곧 목적지, {x}": "ホテルこそ目的地、{x}",
+"아무것도 안 하기, {x}": "何もしない旅、{x}",
+"예: {x}": "例: {x}",
 "걸어서 · 약 {n}분": "徒歩 · 約{n}分",
 "{x} 근처라 이동 +{n}분": "{x}の近くで移動+{n}分",
 "뒤 일정이 밀림": "後の予定がずれ込む",
@@ -1307,3 +1329,10 @@ Object.assign(window.VZTR_JA, {"니혼바시에서 긴자까지 먼저 빼기": 
 if (!window.VZTR_JA["시각 접기"]) window.VZTR_JA["시각 접기"] = "時刻を閉じる";   // 11/29 시각 칸 접기 버튼
 if (!window.VZTR_JA["숙소 이름 ©"]) window.VZTR_JA["숙소 이름 ©"] = "宿泊施設名 ©";   // 11/30 Overture 숙소 이름 출처 표기
 (function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"더보기": "その他"});   // 11/30 공유 시트 아이콘 줄
+if (!window.VZTR_JA["지도 링크 읽는 중…"]) window.VZTR_JA["지도 링크 읽는 중…"] = "地図リンクを読み込み中…";   // 11/30 지도 링크 풀리는 동안 표시
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"좋은 점": "おすすめポイント", "대표 메뉴": "名物メニュー", "유명한 것": "有名なもの", "사진 없음": "写真なし"});   // 11/30 보드 3·4: 상세 좋은 점·대표 메뉴·유명한 것 · 사진 없음 판
+if (!window.VZTR_JA["이메일은 선택 · 적으면 링크를 메일로도 보내 드려요"]) window.VZTR_JA["이메일은 선택 · 적으면 링크를 메일로도 보내 드려요"] = "メールは任意 · 入力するとリンクもメールで送ります";   // 11/30 보드 7 이메일 선택
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"로그인": "ログイン", "내 계정": "マイアカウント"});   // 11/30 계정 메뉴 줄
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"여행을 곧 떠나시나요?": "近々旅行の予定はありますか？", "네, 일정 짜기": "はい、旅程をつくる", "아직이요, 친구에게 공유하기": "まだです、友だちにシェア", "내 여행 만들기": "自分の旅程をつくる", "일정은 계정에 저장돼요. 로그인하면 다른 기기에서도 열고 일행과 같이 고칠 수 있어요.": "旅程はアカウントに保存されます。ログインすると、ほかの端末でも開けて、同行者と一緒に編集できます。"});   // 11/30 보드 2 흐름(여행 곧 떠나세요? · 내 여행 만들기)
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"{n}명이 같이 보는 중": "{n}人が閲覧中", "같이 보는 사람이 방금 고쳤어요": "一緒に見ている人がたった今編集しました", "방금 바뀐 일정이에요": "旅程が更新されました"});   // 11/30 ③ 실시간 공동 편집
+(function (d) { Object.keys(d).forEach(function (k) { if (!window.VZTR_JA[k]) window.VZTR_JA[k] = d[k]; }); })({"카카오 계정": "カカオアカウント", "Google 계정": "Googleアカウント", "이메일 계정": "メールアカウント", "로그인됨": "ログイン中", "로그인됨 · 내 일정 {n}개": "ログイン中 · 旅程{n}件", "다른 기기·일행과 내 일정 같이 보기": "ほかの端末や同行者と旅程を一緒に見る", "로그아웃": "ログアウト"});   // 11/30 메뉴 계정 칸

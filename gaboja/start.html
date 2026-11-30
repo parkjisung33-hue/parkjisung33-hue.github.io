@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="내 여행 유형이랑 맞춤 일정을 받아보자!">
 <meta name="twitter:image" content="https://vztr.app/og/ko-main.png?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://vztr-api.d-chive33-a29.workers.dev" crossorigin><!-- 11/30 지도 링크 풀기·주소 찾기 첫 요청의 연결(TLS) 시간을 미리 -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#EFEFF1">
@@ -27,6 +28,7 @@
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
+<script src="auth.js?v=1" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
 <script src="i18n.js?v=2"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
@@ -1135,6 +1137,9 @@ html.typed[data-grp] .flaps:not(.dr .flaps) .fl:not(.empty)::after, .pass .flaps
 
 /* ── 11/28 가상 베타 수정 (S) ── */
 .sub2 em.req { font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--blue); margin-left: 0.375rem; }   /* S5 필수 표시 = 약관 줄 '필수'와 같은 모양 */
+.sub2 em.req.op { color: var(--sub); }
+.foot .goq { margin: 0 0 0.625rem; text-align: center; font-weight: 700; font-size: 1rem; }   /* 11/30 보드 2: '여행을 곧 떠나시나요?' */
+.foot:has(.goq)::before { background: linear-gradient(transparent, var(--canvas) 1.25rem); }   /* 질문 줄이 뒤 글자와 겹치지 않게 바탕을 일찍 채움 */   /* 11/30 보드 7: 이메일 '선택' = 약관 줄 선택과 같은 회색 */
 .agrees .pv a.pvl { color: inherit; text-decoration: underline; white-space: nowrap; }
 .need { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--sub); } .need:empty { display: none; }
 .foot:has(.need:not(:empty))::before { background: linear-gradient(transparent, var(--canvas) 1.25rem); }   /* 11/29 베타2(q01·q04·q07·q11): 안내 줄이 뒤 동의 목록 글자와 겹쳐 보이던 것 → 안내 줄 뒤는 바탕색으로 가림 */   /* S5 버튼이 회색인 동안 빠진 것 한 줄 */
@@ -1367,7 +1372,7 @@ const urlIn = s => { const m = String(s).match(/https?:\/\/\S+/); return m ? m[0
 const isMapLink = s => /^https?:\/\/\S*(google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)/i.test(String(s).trim());
 async function linkLL(s) {   // 구글 지도 링크 → { ll, name } (못 읽으면 null)
   s = String(s).trim(); let ll = llFromUrl(s), nm = nameFromUrl(s);
-  if (!ll && /maps\.app\.goo\.gl|goo\.gl|g\.co\//i.test(s)) { try { const j = await fetch(VZTR_API + '/unlink?u=' + encodeURIComponent(s)).then(r => r.json()); if (j && j.u) { ll = llFromUrl(j.u); nm = nm || nameFromUrl(j.u); } } catch (_) {} }
+  if (!ll && /maps\.app\.goo\.gl|goo\.gl|g\.co\//i.test(s)) { try { const j = await fetch(UNL_API + '/unlink?u=' + encodeURIComponent(s)).then(r => r.json()); if (j && j.u) { ll = llFromUrl(j.u); nm = nm || nameFromUrl(j.u); } } catch (_) {} }
   return ll ? { ll, name: nm } : nm ? { name: nm } : null;   // 11/25: 공유 링크는 풀어도 좌표가 없음(/maps/place/이름+주소/data=…) → 이름만 돌려줘 검색으로 찾음
 }
 /* 11/25 동우님: 구글 장소 검색(서버 /gac 자동완성 → /gdet 위치·주소만) = 매달 무료 한도 안에서만. 서버가 9,000건에서 멈추면(off) 주소·지도 링크 방식만.
@@ -1420,7 +1425,11 @@ function placeWire(inp, box, onType, onPick, onName, nm0) {
         const aq = looksAddr(v);   // 주소로 찾으면 카카오가 그 건물의 가게 이름(예: 노인정)을 붙여 줌 → 주소 그대로 두고 이름은 아래 칸에서
         if (ll) { if (a.stay) pick(a.stay, ll, false); else pick(aq ? (a.sub || a.name) : a.name, ll, aq || !a.sub || looksAddr(a.name)); } else { box.innerHTML = '<p class="cr">위치를 못 찾았어요 · 숙소 주소나 구글 지도 링크를 넣어 주세요</p>'; } };   // 11/30: 그 주소에 숙소가 있으면(서버 stay) 숙소 이름으로
     } catch (_) { if (my === N) box.hidden = true; } };
-  inp.oninput = e => { onType(e.target.value); if (onName) { onName(''); nb('', looksAddr(e.target.value)); } clearTimeout(T); T = setTimeout(() => find(e.target.value), 350); };
+  inp.oninput = e => { onType(e.target.value); if (onName) { onName(''); nb('', looksAddr(e.target.value)); } clearTimeout(T);
+    /* 11/30 학이형 '링크 넣고 2초 기다림': 지도 링크면 입력 대기(0.35초) 없이 바로 풀기 + '읽는 중' 표시(공유 글 앞줄 = 장소 이름이면 같이) */
+    const v0 = e.target.value, lk = isMapLink(urlIn(v0));
+    if (lk && PH_KEY_G()) { const pre = String(v0).split(/https?:\/\//)[0].replace(/\s+/g, ' ').trim(); box.hidden = false; box.innerHTML = `<p class="cr lkwait">${pre && pre.length <= 60 ? '<b>' + esc(pre) + '</b> · ' : ''}<span>지도 링크 읽는 중…</span></p>`; }
+    T = setTimeout(() => find(v0), lk ? 0 : 350); };
 }
 
 /* 11/28 D6 B: 여러 도시(밤마다 숙소 칸이 보일 때)면 도시별 숙소 칸 — tr.stays = [{ city, name, ll, nights, st: 'yes'|'no' }] (밤이 있는 도시만, 고른 순서) · 첫 '정했어요' 도시는 tr.stay·stayTx·stayLL에도 복사(옛 엔진 길) */
@@ -1596,6 +1605,7 @@ const partTx = tr => ({ main: '오사카만', side: '교토만' })[partOf(tr)] |
 const cityTx = (tr, dflt) => tr.city === '다른 곳' ? (tr.cityEtc || dflt) : tr.picks && tr.picks.length ? tr.picks.join('·') : tr.city ? tr.city + (partTx(tr) ? ' · ' + partTx(tr) : '') : dflt;   // 11/22 #3: 고른 도시 그대로   // 정보 수정·신청 시트용
 const placeTx = (tr, dflt) => tr.city !== '다른 곳' && tr.picks && tr.picks.length ? tr.picks.join('·') : partTx(tr) ? partTx(tr).replace(/만$/, '') : cityTx(tr, dflt);   // 문장 속 여행지 (교토만 → '교토')
 const myTitle = tr => String(tr.ttl || '').trim().slice(0, TITLE_MAX);
+const ttEx = tr => { const p = S.type && window.VZTR_TT ? VZTR_TT[S.type] : '', c = tr.city === '다른 곳' ? String(tr.cityEtc || '').trim() : tr.picks && tr.picks.length ? tr.picks.join('·') : tr.city || '', t = p && c ? p + ', ' + c : ''; return t && t.length <= TITLE_MAX ? '예: ' + t : '예: 엄마랑 첫 교토'; };   // 11/30 보드 6: 제목 예시 = 내 유형 앞말 + 도시(types.js VZTR_TT, index.html 자동 제목과 같은 말) · 16자 넘거나 유형·도시 없으면 옛 예시
 const INFO = W5 ? ['city', 'date', 'who', 'book', 'likes', 'theme', 'send'] : ['city', 'date', 'who', 'home', 'book', 'likes', 'theme', 'send'];
 /* 11/22 3축 엔진: 'theme' 단계 = 이번 여행 주제(도시마다, 여러 개) + 이 도시 몇 번째(레벨). 엔진 input.themes · level · seen */
 const JPT = [['anime', '🎬', '애니·만화'], ['vintage', '🧥', '빈티지·구제'], ['luxury', '👜', '명품·백화점'], ['jbrand', '🛍️', '일본 브랜드']];
@@ -2081,7 +2091,8 @@ function rResult(c, mine) {
     </div>
     <div class="foot">
       ${FROM_APP && hasPlan() ? `<a class="cta" href="trip" style="text-decoration:none">내 일정으로 돌아가기 ${ICON.arrow}</a><button class="ghost" id="nextBtn">${mine ? '이 유형으로 새 여행 만들기' : (S.type ? '내 유형으로 새 여행 만들기' : '나도 해 보기')}</button>`
-        : `<button class="cta" id="nextBtn">${mine ? '이 유형으로 내 여행 만들기' : (S.type ? '내 유형으로 여행 만들기' : '나도 해 보기')} ${ICON.arrow}</button>`}
+        : mine ? `<p class="goq">여행을 곧 떠나시나요?</p><button class="cta" id="nextBtn">네, 일정 짜기 ${ICON.arrow}</button><button class="ghost" id="notYet">아직이요, 친구에게 공유하기</button>`   /* 11/30 보드 2 C(동우님 메모): 테스트 다 본 뒤 갈래 — 일정 = (로그인 켜져 있으면) 로그인 후 · 공유 = 로그인 없이 */
+        : `<button class="cta" id="nextBtn">${S.type ? '내 유형으로 여행 만들기' : '나도 해 보기'} ${ICON.arrow}</button>${S.type ? '' : `<button class="ghost" id="planNow">내 여행 만들기</button>`}`}
     </div>`);
   el.querySelectorAll('.pair .mini').forEach((b, k) => b.onclick = () => pairSheet(b.dataset.code, k === 0 ? t.bestWhy : t.clashWhy, k === 0));   // 11/14 #13a: 페이지 이동 대신 아래 시트
   if ($('#pairBtn')) $('#pairBtn').onclick = () => pairInvite(c);   // 11/26 궁합 S안
@@ -2090,7 +2101,17 @@ function rResult(c, mine) {
   setTimeout(() => { cardBlob(c, 's'); cardBlob(c, 'q'); }, 600);   // 미리 그려 둠 — 아이폰은 누른 직후에만 공유창을 열어 줘서, 누른 뒤 그리면 막힘 (11/26 두 모양)
   $('#redoBtn').onclick = () => { S.ans = []; S.shuffle = Q.map(q => shuffled(q.o.map((_, i) => i))); S.hist = ['intro']; clearHash(); go('q0', { noHist: true }); };
   $('#allBtn2').onclick = () => go('types');
-  $('#nextBtn').onclick = () => { if (S.type) { clearHash(); go('method'); } else { S.ans = []; S.hist = ['intro']; clearHash(); go('q0', { noHist: true }); } };
+  $('#nextBtn').onclick = () => { if (S.type) planGo(); else { S.ans = []; S.hist = ['intro']; clearHash(); go('q0', { noHist: true }); } };
+  if ($('#notYet')) $('#notYet').onclick = () => shareCard(c);
+  if ($('#planNow')) $('#planNow').onclick = () => planGo();   // 11/30 공유 받은 결과 화면: 테스트 없이 바로 내 여행(로그인 켜져 있으면 로그인 후 일정 섹션부터)
+}
+/* 11/30 보드 D1 ①: 공유는 로그인 없이, 일정 만들기부터 로그인 — 서버 AUTH_ON이 꺼져 있으면(auth.js on=false) 지금처럼 바로 일정 방식으로.
+   로그인하러 갔다 오면 /test?go=method#login=… 로 돌아와 일정 방식 화면부터 */
+const PLAN_WHY = '일정은 계정에 저장돼요. 로그인하면 다른 기기에서도 열고 일행과 같이 고칠 수 있어요.';
+function planGo() {
+  const A = window.VZTR_AUTH, go2 = () => { clearHash(); go('method'); };
+  if (!A || FROM_APP) { go2(); return; }
+  A.ready.then(st => { if (st && st.on && !st.user) { if (!A.open({ next: location.pathname.replace(/[^/]*$/, 'test') + '?go=method', why: TI(PLAN_WHY) })) go2(); } else go2(); }).catch(go2);
 }
 function hasPlan() { try { return !!JSON.parse(localStorage.getItem('gaboja-plan')); } catch (_) { return false; } }
 function openType(c) { if (S.step === 'view') { S.viewStack.push(S.view); S.hist.push('view'); } S.view = c; go('view', { noHist: S.step === 'view' }); try { history.replaceState(null, '', '#r-' + DC(c)); } catch (_) {} }
@@ -2531,10 +2552,10 @@ function rInfo(s) {
   if (s === 'send') {
     const tr = S.trip; if (!tr.nick && !tr.to) { const o0 = store.get(TRIP_KEY); if (o0 && typeof o0 === 'object') { if (o0.nick) tr.nick = o0.nick; if (o0.to) tr.to = o0.to; } }   // 11/28 B97: 두 번째 여행 = 이 폰에 저장된 지난 신청의 닉네임·이메일로 미리 채움(고칠 수 있음)
     if (tr.toKind !== 'mail') { tr.toKind = 'mail'; if (!RE_MAIL.test((tr.to || '').trim())) tr.to = ''; }   /* 11/20 E6: 받을 곳 = 이메일만 (카카오톡 ID는 자동으로 못 보냄) */
-    el = screen(head('받을 곳', '가이드북, 어디로 보내 드릴까요?', '완성되면 이 메일로 링크를 보내 드려요') + `
-      <div class="blk"><div class="sub2">여행 제목 <small>비워 두면 자동으로 붙어요</small></div><input class="in" id="ttIn" maxlength="${TITLE_MAX}" autocomplete="off" placeholder="예: 엄마랑 첫 교토" value="${esc(tr.ttl || '')}"><span class="cnt" id="ttCnt" aria-live="polite">${myTitle(tr).length} / ${TITLE_MAX}</span></div>
+    el = screen(head('받을 곳', '가이드북, 어디로 보내 드릴까요?', '이메일은 선택 · 적으면 링크를 메일로도 보내 드려요') + `
+      <div class="blk"><div class="sub2">여행 제목 <small>비워 두면 자동으로 붙어요</small></div><input class="in" id="ttIn" maxlength="${TITLE_MAX}" autocomplete="off" placeholder="${esc(ttEx(tr))}" value="${esc(tr.ttl || '')}"><span class="cnt" id="ttCnt" aria-live="polite">${myTitle(tr).length} / ${TITLE_MAX}</span></div>
       <div class="blk"><div class="sub2">닉네임<em class="req">${TX('필수', 'Required')}</em></div><input class="in" id="nkIn" maxlength="20" autocomplete="nickname" placeholder="가이드북에 들어갈 이름" value="${esc(tr.nick || '')}"></div>
-      <div class="blk"><div class="sub2">이메일<em class="req">${TX('필수', 'Required')}</em></div>
+      <div class="blk"><div class="sub2">이메일<em class="req op">${TX('선택', 'Optional')}</em></div>
         <input class="in" id="toIn" autocomplete="off" value="${esc(tr.to || '')}"><span class="err" id="toErr"></span></div>
       <input id="hpIn" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="blk"><div class="sub2">약관 동의</div>
@@ -2549,9 +2570,9 @@ function rInfo(s) {
       <div class="foot"><p class="need" id="sNeed" aria-live="polite"></p><button class="cta" id="sNext" disabled>가이드북 신청하기 ${ICON.arrow}</button></div>`);
     function syncAll() { const al = $('#agAll'), bx = ['#tmIn', '#agIn', '#ageIn', '#mkIn'].map(x => $(x)).filter(Boolean); if (al) al.checked = bx.every(b => b.checked); }   // 11/24 전체 동의 표시 맞춤(upd보다 먼저 정의)
     const toIn = $('#toIn'), ph = () => { toIn.placeholder = tr.toKind === 'mail' ? '예: name@gmail.com' : '예: gaboja_trip'; toIn.type = tr.toKind === 'mail' ? 'email' : 'text'; toIn.inputMode = tr.toKind === 'mail' ? 'email' : 'text'; };
-    const ok = () => { const v = (tr.to || '').trim(); return tr.toKind === 'mail' ? RE_MAIL.test(v) : RE_KAKAO.test(v); };
+    const ok = () => { const v = (tr.to || '').trim(); return !v || (tr.toKind === 'mail' ? RE_MAIL.test(v) : RE_KAKAO.test(v)); };   // 11/30 보드 7: 이메일 = 선택(비우면 메일 없이 바로 가이드북 · 적었으면 형식만 확인)
     const upd = (showErr) => { const good = ok(); $('#toErr').textContent = showErr && tr.to && !good ? (tr.toKind === 'mail' ? '이메일 주소 형식을 확인해 주세요' : '영문·숫자·._- 4~20자로 적어 주세요') : ''; $('#sNext').disabled = !(good && (tr.nick || '').trim() && tr.agree && tr.age && tr.terms); syncAll();
-      $('#sNeed').textContent = !(tr.nick || '').trim() ? '닉네임을 적어 주세요' : !good ? '이메일 주소를 적어 주세요' : !(tr.agree && tr.age && tr.terms) ? '필수 항목에 동의해 주세요' : ''; };   // 11/28 S5: 버튼이 회색인 동안 빠진 것 하나씩   // 11/24: 만 14세 미만은 받지 않음(개인정보보호법 22조의2)
+      $('#sNeed').textContent = !(tr.nick || '').trim() ? '닉네임을 적어 주세요' : !good ? '이메일 주소 형식을 확인해 주세요' : !(tr.agree && tr.age && tr.terms) ? '필수 항목에 동의해 주세요' : ''; };   // 11/28 S5: 버튼이 회색인 동안 빠진 것 하나씩   // 11/24: 만 14세 미만은 받지 않음(개인정보보호법 22조의2)
     ph(); upd(false);
     $('#nkIn').oninput = e => { tr.nick = e.target.value; upd(false); };
     const ttMark = () => { const n = myTitle(tr).length; $('#ttCnt').textContent = n + ' / ' + TITLE_MAX; $('#ttCnt').classList.toggle('max', n >= TITLE_MAX); };   // 11/28 S14: 16자에서 입력이 멈추고 카운터가 강조색
@@ -2758,7 +2779,8 @@ function swFit(c) {   // 11/20 동우님: 이름 아래는 늘 2줄 — 설명�
 function swHours(p) { const o = String(p.oTx || ''); if (!o || /^거리/.test(o)) return ''; const f = o.split(' · ')[0]; return f === '00:00–24:00' ? '24시간' : f; }   // 11/20 동우님: 거리·야외('언제든')·모름은 안 보임 → 사진 위 종류 칩 옆에만
 /* ---------- 장소 사진 (11/14) — ① 위키·Openverse 사진(ph) → ② 구글 장소 사진(키 있을 때) → ③ 스트리트뷰 → ④ 선 아이콘.
    사진은 원본 URL로 직접 표시(저장 안 함). 저작자·라이선스는 사진 아래 한 줄. 실패(onerror)하면 다음 단계. ---------- */
-const VZTR_API = 'https://vztr-api.d-chive33-a29.workers.dev';   // 11/19 E0: 구글 사진 = 우리 서버(Cloudflare Worker)가 대신 찾음 → 페이지에 사진 키 없음 (server/worker.js)
+const VZTR_API = 'https://vztr-api.d-chive33-a29.workers.dev';
+const UNL_API = /(^|\.)vztr\.app$/.test(location.hostname) ? '' : VZTR_API;   // 11/30 지도 링크 풀기 = vztr.app에선 같은 주소(이미 열린 연결 · 서버 캐시) · 그 밖(옛 주소·PC 미리보기)은 API 주소   // 11/19 E0: 구글 사진 = 우리 서버(Cloudflare Worker)가 대신 찾음 → 페이지에 사진 키 없음 (server/worker.js)
 (() => { const s = document.createElement('script'); s.src = 'ts.js?v=1'; s.async = true; document.head.appendChild(s); })();   // 11/29 봇 방지(Turnstile) — 저장·메일·신청 요청에만 토큰(ts.js)
 const GDEV = (() => { try { if (/[?&]dev=1/.test(location.search)) localStorage.setItem('vztr-dev', '1'); if (/[?&]dev=0/.test(location.search)) localStorage.removeItem('vztr-dev'); return localStorage.getItem('vztr-dev') === '1' ? '&dev=1' : ''; } catch (_) { return ''; } })();   // 11/26 작업용 기기(?dev=1 한 번)는 구글 유료 호출 안 함 → 서버가 대신 '없음' 응답
 const PH_KEY_G = () => /^(https:\/\/(www\.)?(larchive\.page|vztr\.app)|https:\/\/vztr-api\.d-chive33-a29\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin), PH_KEY_M = () => window.GABOJA_MAPS_KEY || '';
@@ -3184,7 +3206,7 @@ function rEdit() {
 function titleRx() {
   const tr = S.trip, rx = $('#rx'), sc = $('#rxScrim'); rx.style.removeProperty('--auto');
   rx.innerHTML = `<h2 id="rxT">여행 제목</h2><p>가이드북 맨 위에 들어가요 · 비우면 자동으로 지어요</p>
-    <input class="in" id="rxTt" maxlength="${TITLE_MAX}" autocomplete="off" placeholder="예: 엄마랑 첫 교토" value="${esc(myTitle(tr))}"><span class="cnt" id="rxCnt">${myTitle(tr).length} / ${TITLE_MAX}</span>
+    <input class="in" id="rxTt" maxlength="${TITLE_MAX}" autocomplete="off" placeholder="${esc(ttEx(tr))}" value="${esc(myTitle(tr))}"><span class="cnt" id="rxCnt">${myTitle(tr).length} / ${TITLE_MAX}</span>
     <button class="cta" id="rxGo">저장</button><button class="ghost" id="rxNo">취소</button>`;
   sc.hidden = false; void rx.offsetWidth; void sc.offsetWidth; sc.classList.add('on'); rx.classList.add('on');
   const inp = $('#rxTt'); inp.oninput = () => { $('#rxCnt').textContent = inp.value.trim().slice(0, TITLE_MAX).length + ' / ' + TITLE_MAX; };
@@ -3252,9 +3274,9 @@ function rDone() {
     </article>
     ${SEND && SEND.st === 'off' ? `<div class="sent ok" style="background:var(--hair);color:var(--sub)">${ICON.lock}<span>시험판이라 신청은 보내지 않았어요</span></div>`
       : MAIL && MAIL.st === 'ok' ? `<div class="sent ok">${ICON.check}<span>${esc(tr.to || '')}(으)로 가이드북 링크를 보냈어요</span></div>`   /* 11/20 E6 */
-      : SEND && SEND.st === 'ok' ? `<div class="sent ok">${ICON.check}<span>신청 완료! ${esc(tr.to || '')}(으)로 보내 드릴게요</span></div>`
+      : SEND && SEND.st === 'ok' ? ((tr.to || '').trim() ? `<div class="sent ok">${ICON.check}<span>신청 완료! ${esc(tr.to || '')}(으)로 보내 드릴게요</span></div>` : '')   /* 11/30 보드 7: 이메일 안 적음 = 보낼 곳 문구 없음 */
       : `<div class="sent bad">${PLANNED ? '<span class="sm">일정은 이 폰에 그대로 있어요</span>' : ''}<span class="sm"><b style="font-weight:inherit">${PLANNED ? '신청 기록만 못 보냈어요' : '신청을 못 보냈어요'}</b> · <i class="serr" style="font-style:normal">${esc((SEND && SEND.err) || '연결 실패')}</i></span><button id="reSend">다시 보내기</button></div>`}
-    <div class="note">${ICON.info}<span>${PLANNED ? `방금 만든 ${esc(PLANNED.title)} 일정이 열려요. ${MAIL && MAIL.st === 'ok' ? '메일 속 링크로 다른 폰에서도 열고 고칠 수 있어요.' : '시험판이라 아키가 한 번 더 확인한 가이드북을 따로 보내 드려요.'}` : '이 도시는 일정 자동 만들기 준비 중이에요. 가이드북은 아키가 만들어 보내 드리고, 지금은 오사카·교토 샘플 일정이 열려요.'}</span></div>
+    <div class="note">${ICON.info}<span>${PLANNED ? `방금 만든 ${esc(PLANNED.title)} 일정이 열려요. ${MAIL && MAIL.st === 'ok' ? '메일 속 링크로 다른 폰에서도 열고 고칠 수 있어요.' : !(tr.to || '').trim() ? '' : '시험판이라 아키가 한 번 더 확인한 가이드북을 따로 보내 드려요.'}` : '이 도시는 일정 자동 만들기 준비 중이에요. 가이드북은 아키가 만들어 보내 드리고, 지금은 오사카·교토 샘플 일정이 열려요.'}</span></div>
     <div class="foot">
       <a class="cta" href="${PLANNED ? 'trip' : 'trip#sample'}" style="text-decoration:none">${PLANNED ? '내 일정 보기' : '샘플 일정 보기'} ${ICON.arrow}</a>
     </div>`, 'pass-scr');
@@ -3320,6 +3342,8 @@ else if (qsS && (/^q[0-9]$/.test(qsS) || ['intro', 'result', 'types', 'method', 
     const au = QS.get('auto'); if (au === 'heart') { const f = () => { if (S.sw.busy) return; swDecide(1); if (!$('#swOv').hidden) return; setTimeout(f, 380); }; setTimeout(f, 300); } else if (au === 'pass') setTimeout(() => swDecide(-1), 300);
   }
   if (qsS[0] === 'q' && QS.get('rx')) { const i = +qsS[1], oi = S.shuffle[i][0]; S.ans[i] = oi; const b = document.querySelector(`.opt[data-oi="${oi}"]`); b.classList.add('chosen'); document.querySelector('#opts').classList.add('done'); busy = true; openRx(i, oi); NAV++; } // 점검용: 반응 시트 열어 둔 채
+} else if (GO_TO === 'plan') {   // 11/30 첫 페이지 '여행 일정 바로 만들기' = test?go=plan → 첫 화면 위에서 로그인(켜져 있으면) → 일정 방식
+  S.hist = []; S.step = 'intro'; render(); planGo();
 } else if (/^(q0|types|method)$/.test(GO_TO)) {   // 11/26 밤 가이드북 '새 여행' = test?from=app&go=new → 유형 있으면 일정 방식부터, 없으면 질문부터 (뒤로 = 가이드북)   // 11/25 새 첫 페이지 버튼: 내 유형 알아보기 = ?go=q0 · 여행 성향들 둘러보기 = ?go=types · 11/26 밤~ 주소 /test · /types (앱에서 온 것·# 있는 주소는 아님)
   if (GO_TO === 'q0') { S.ans = []; S.shuffle = Q.map(q => shuffled(q.o.map((_, i) => i))); }
   S.hist = FROM_APP ? [] : ['intro']; S.step = GO_TO; render();

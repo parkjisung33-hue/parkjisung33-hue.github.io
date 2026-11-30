@@ -6,7 +6,7 @@
 (function () {
   var SITEKEY = '0x4AAAAAAGYKkUm8Kv90wzj1';   // ← Turnstile 위젯 'VZTR' 사이트키(공개용). 비어 있으면 이 파일은 아무것도 안 함
   if (!SITEKEY || !window.fetch || !/^(www\.)?(vztr\.app|larchive\.page)$/.test(location.hostname)) return;
-  var PATHS = /^\/(plan|send|alert|intake)$/, HOSTS = /^(www\.)?vztr\.app$|^vztr-api\.d-chive33-a29\.workers\.dev$/;
+  var PATHS = /^\/(plan|send|alert|intake|auth\/mail)$/, HOSTS = /^(www\.)?vztr\.app$|^vztr-api\.d-chive33-a29\.workers\.dev$/;
   var box = null, wid = null, ready = null, waiting = [];
   function load() {
     if (ready) return ready;

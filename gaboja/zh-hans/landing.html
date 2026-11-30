@@ -32,7 +32,7 @@
 <script src="alert.js?v=1"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="legal/flags.js?v=1"></script>
-<script src="i18n.js?v=20c1b781"></script>
+<script src="i18n.js?v=40b744f6"></script>
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2">
 <script>/* 11/26: 기기(브라우저) 시스템 모드를 따름 — 다크 = 밤 객실 · 라이트 = 밝은 객실. ?theme=dark|light = 미리보기 */
 (function () { try { var q = new URLSearchParams(location.search).get('theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
@@ -178,7 +178,7 @@ html.ph .win > .halo::after { display: none; }
 .al1 { appearance: none; border: 0; background: none; cursor: pointer; font: 600 14px/1 var(--krb); color: var(--ac); padding: 8px 2px 4px; letter-spacing: -.01em; }
 html.pc .al1 { padding-top: 10px; }
 html.ph .ctas .gh { padding-bottom: 6px; }
-.al1#myTrip { display: inline-block; text-align: center; text-decoration: none; } .al1#myTrip[hidden] { display: none; }
+.al1#myTrip, .al1#planGo { display: inline-block; text-align: center; text-decoration: none; } .al1#myTrip[hidden], .al1#planGo[hidden] { display: none; }   /* 11/30 보드 2 C: 성향 테스트와 따로 '일정 바로 만들기' 입구(내 일정이 있으면 '이어보기'가 대신) */
 .al1:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .chw, .win > .halo::after { animation: none !important; } .win > .halo::after { opacity: .6; } }
 </style>
@@ -190,7 +190,7 @@ html.ph .ctas .gh { padding-bottom: 6px; }
   <div class="tx">
     <h1 class="hl">이번 여행, 나답게.</h1>
     <p class="q">내 자리는 어디일까?</p>
-    <div class="ctas"><a class="cta" href="test">내 유형 알아보기</a><a class="gh" href="types">여행 성향들 둘러보기</a><button type="button" class="al1" id="alBtn" hidden data-noi18n></button><a class="al1" id="myTrip" href="trip" hidden>내 일정 이어보기 ›</a></div>
+    <div class="ctas"><a class="cta" href="test">내 유형 알아보기</a><a class="gh" href="types">여행 성향들 둘러보기</a><button type="button" class="al1" id="alBtn" hidden data-noi18n></button><a class="al1" id="myTrip" href="trip" hidden>내 일정 이어보기 ›</a><a class="al1" id="planGo" href="test?go=plan">여행 일정 바로 만들기 ›</a></div>
   </div>
   <div class="top">
     <div class="lg"><b class="vz" data-noi18n>vztr<i>.</i></b></div>
@@ -216,20 +216,20 @@ setTheme(DK ? 'dark' : 'light');
    영어 글꼴(i18n.js enFont)은 한가할 때 미리 불러 둠 → 바꿀 때 글꼴이 늦게 바뀌는 깜빡임 없음 */
 /* 언어별 표 — 키 = 한국어. B(중국어) 세션은 'zh-hans'·'zh-hant' 묶음을 en과 같은 키로 더함(빠진 키는 영어) · TITLE = 탭 제목 */
 const LD = { en: { '이번 여행, 나답게.': 'Pack your personality.', '내 자리는 어디일까?': 'Which seat is yours?', '내 유형 알아보기': 'Find your type', '여행 성향들 둘러보기': 'Browse travel types',
-  '내 일정 이어보기 ›': 'Back to my trip ›', '개인정보처리방침': 'Privacy Policy', '이용약관': 'Terms of Use', '언어': 'Language',
+  '내 일정 이어보기 ›': 'Back to my trip ›', '여행 일정 바로 만들기 ›': 'Plan a trip now ›', '개인정보처리방침': 'Privacy Policy', '이용약관': 'Terms of Use', '언어': 'Language',
   '로컬 탐험형': 'Explorers', '취향 수집형': 'Curators', '명소 정복형': 'Sightseers', '힐링 충전형': 'Rechargers', TITLE: 'VZTR — Pack your personality.' },
   ja: { '이번 여행, 나답게.': '旅は、自分らしく。', '내 자리는 어디일까?': 'あなたの席は、どこ？', '내 유형 알아보기': '自分のタイプを見る', '여행 성향들 둘러보기': '旅のタイプを見てみる',
-  '내 일정 이어보기 ›': '自分のプランに戻る ›', '개인정보처리방침': 'プライバシーポリシー', '이용약관': '利用規約', '언어': '言語',
+  '내 일정 이어보기 ›': '自分のプランに戻る ›', '여행 일정 바로 만들기 ›': 'すぐに旅程をつくる ›', '개인정보처리방침': 'プライバシーポリシー', '이용약관': '利用規約', '언어': '言語',
   '로컬 탐험형': 'ローカル探検派', '취향 수집형': 'こだわり収集派', '명소 정복형': '名所制覇派', '힐링 충전형': 'まったり充電派', TITLE: 'VZTR — 旅は、自分らしく。' },
   /* 11/26 B 중국어 — 문체 = 문서/여행앱/2026-11-26_VZTR_중국어문체가이드_v1.md */
   'zh-hans': { '이번 여행, 나답게.': '这次旅行，做自己。', '내 자리는 어디일까?': '我的座位在哪？', '내 유형 알아보기': '测测我的类型', '여행 성향들 둘러보기': '看看所有类型',
-  '내 일정 이어보기 ›': '回到我的行程 ›', '개인정보처리방침': '隐私政策', '이용약관': '使用条款', '언어': '语言',
+  '내 일정 이어보기 ›': '回到我的行程 ›', '여행 일정 바로 만들기 ›': '直接制定行程 ›', '개인정보처리방침': '隐私政策', '이용약관': '使用条款', '언어': '语言',
   '로컬 탐험형': '在地探索派', '취향 수집형': '品味收集派', '명소 정복형': '景点征服派', '힐링 충전형': '疗愈充电派', TITLE: 'VZTR — 这次旅行，做自己。' },
   'zh-hant': { '이번 여행, 나답게.': '這次旅行，做自己。', '내 자리는 어디일까?': '我的座位在哪？', '내 유형 알아보기': '測測我的類型', '여행 성향들 둘러보기': '看看所有類型',
-  '내 일정 이어보기 ›': '回到我的行程 ›', '개인정보처리방침': '隱私權政策', '이용약관': '使用條款', '언어': '語言',
+  '내 일정 이어보기 ›': '回到我的行程 ›', '여행 일정 바로 만들기 ›': '直接規劃行程 ›', '개인정보처리방침': '隱私權政策', '이용약관': '使用條款', '언어': '語言',
   '로컬 탐험형': '在地探索派', '취향 수집형': '品味收集派', '명소 정복형': '景點征服派', '힐링 충전형': '療癒充電派', TITLE: 'VZTR — 這次旅行，做自己。' } };
 const tr = k => (LG === 'ko' ? k : (LD[LG] || {})[k] || LD.en[k] || k);
-const TXT = [...document.querySelectorAll('.tx .hl, .tx .q, .ctas .cta, .ctas .gh, #myTrip, #legal a')].map(el => [el, el.textContent]);
+const TXT = [...document.querySelectorAll('.tx .hl, .tx .q, .ctas .cta, .ctas .gh, #myTrip, #planGo, #legal a')].map(el => [el, el.textContent]);
 const lang = document.getElementById('lang');
 const pathFor = l => I.url(l).replace(/[?#].*$/, '');   // 그 언어의 이 페이지 주소(언어 폴더만 바꿈)
 const MANY = I.live.length > 2, GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>';
@@ -353,7 +353,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fi
   if (window.vztrHit) vztrHit('land');
   /* 11/26 밤 이 기기에 만든 일정이 있으면(써 본 사람) 알림 줄 자리에 '내 일정 이어보기' → /trip */
   const ASK = /[?&]alert=1(&|$)/.test(location.search);   // 예전 가이드북 메뉴 링크(./?alert=1)로 와도 시트를 바로 엶
-  try { const pl = JSON.parse(localStorage.getItem('gaboja-plan') || 'null'); if (pl && Array.isArray(pl.days) && pl.days.length) { document.getElementById('myTrip').hidden = false; if (!ASK) return; } } catch (_) {}
+  try { const pl = JSON.parse(localStorage.getItem('gaboja-plan') || 'null'); if (pl && Array.isArray(pl.days) && pl.days.length) { document.getElementById('myTrip').hidden = false; document.getElementById('planGo').hidden = true; if (!ASK) return; } } catch (_) {}
   const A = window.VZTR_ALERT, btn = document.getElementById('alBtn'); if (!btn || !A || !A.on) return;
   btn.textContent = A.text().b; btn.hidden = false;
   btn.addEventListener('click', A.open);

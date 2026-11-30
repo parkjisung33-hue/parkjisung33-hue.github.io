@@ -58,6 +58,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <h2 id="items">1. 처리하는 개인정보의 항목 및 목적</h2>
 <div class="wrap"><table>
 <tr><th>수집 항목(필수)</th><td>닉네임, 이메일 주소, 여행 성향 테스트 응답 및 결과, 여행 정보(도시, 일정, 동행 유형, 출발 지역(시·군·구 단위), 항공편, 숙소, 선호 항목, 여행 제목), 만 14세 이상 확인 여부</td></tr>
+
 <tr><th>처리 목적</th><td>여행 가이드북 작성 및 발송, 다른 기기에서의 가이드북 열람·수정 지원, 테스트 서비스 품질 개선</td></tr>
 <tr><th>일시적으로 처리되는 정보</th><td>출발 시간 계산 기능 이용 시 입력한 주소 검색어 및 출발 좌표는 서비스 서버를 거쳐 주식회사 카카오 및 주식회사 카카오모빌리티에 전달되어 계산에만 이용되며, 저장되지 않습니다. 접속 IP 주소는 비정상적인 대량 접근을 막기 위하여 일시적으로 처리되며, 저장되지 않습니다. 가이드북 저장, 메일 보내기, 출시 알림 신청 및 가이드북 신청 시에는 자동화된 프로그램(봇)에 의한 악용을 막기 위하여 Cloudflare, Inc.의 Turnstile이 접속 IP 주소, 브라우저 정보(User-Agent) 및 통신 정보(TLS 지문)를 확인하며, 서비스는 이 정보를 저장하지 않습니다.</td></tr>
 <tr><th>출시 알림 신청</th><td>이메일 주소(필수). 정식 출시 알림 메일(광고성 정보) 1통과 신청 확인 메일을 보내는 데에만 이용합니다. 가이드북 신청과 별개이며, 신청 화면에서 따로 동의를 받습니다.</td></tr>
@@ -72,6 +73,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <li>가이드북 신청서: 수집일로부터 1년</li>
 <li>서버에 저장된 가이드북: 최종 수정일로부터 1년</li>
 <li>출시 알림 신청 이메일 주소: 출시 알림을 보낸 날부터 7일(늦어도 2027년 1월 31일). 신청을 취소하면 즉시 파기</li>
+
 <li>이용자가 삭제를 요청하는 경우, 보유 기간과 관계없이 지체 없이 파기합니다.</li>
 </ul>
 
@@ -101,11 +103,13 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <p>이용자가 작성한 일정 및 설정은 이용자 단말기의 브라우저 저장소(localStorage)에만 저장되며, 브라우저 설정에서 사이트 데이터를 삭제하면 함께 삭제됩니다. 서비스는 이용자가 어떤 경로(예: 인스타그램 프로필 링크, 친구가 공유한 결과 링크)로 들어왔는지를 단말기 브라우저 저장소에 30일간 저장하고, 첫 화면 열림·테스트 시작·결과 확인·공유·신청 등 단계별 횟수를 날짜·경로별 합계로만 서버에 기록합니다. 이 합계에는 IP 주소, 기기 식별값 등 개인을 알아볼 수 있는 정보가 포함되지 않으며, 쿠키를 사용하지 않습니다. 브라우저에서 사이트 데이터를 삭제하면 경로 표시도 함께 삭제됩니다. 서비스에 사용되는 글꼴은 서비스 서버에서 직접 제공되므로, 글꼴 이용 과정에서 외부로 접속 기록이 전송되지 않습니다.</p>
 
 
+
 <h2 id="child">7. 만 14세 미만 아동의 개인정보</h2>
 <p>서비스는 만 14세 미만 아동의 가이드북 신청을 받지 않으며, 신청 시 만 14세 이상인지 확인합니다. 만 14세 미만 아동의 개인정보가 수집된 사실을 확인한 경우에는 지체 없이 파기합니다.</p>
 
 <h2 id="rights">8. 정보주체의 권리·의무 및 행사 방법</h2>
 <p>이용자는 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. 수신한 안내 메일에 회신하거나 <a href="mailto:hello@vztr.app">hello@vztr.app</a>로 요청할 수 있으며, 대리인을 통하여도 요청할 수 있습니다. 서비스는 요청을 받은 날부터 10일 이내에 조치하고 그 결과를 알려 드립니다. 출시 알림은 신청 확인 메일이나 출시 알림 메일 하단의 링크로 언제든 취소할 수 있으며, 취소하면 이메일 주소를 즉시 파기합니다.</p>
+
 
 <h2 id="link">9. 가이드북 링크에 관한 안내</h2>
 <p>메일로 발송된 가이드북 편집 링크를 알고 있는 사람은 누구나 해당 일정을 열람하고 수정할 수 있습니다. 다른 사람과 공유할 때에는 서비스 화면의 ‘공유하기’에서 보기 전용 링크를 이용하시기 바랍니다.</p>
@@ -114,6 +118,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <ul>
 <li>모든 통신 구간을 암호화(HTTPS)합니다.</li>
 <li>가이드북 접근 키는 원문이 아닌 단방향 암호화(해시) 값으로 저장합니다.</li>
+
 <li>관리 계정은 운영자만 이용하며, 요청 횟수 제한을 통하여 비정상적인 대량 접근을 차단합니다.</li>
 </ul>
 
@@ -148,6 +153,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <li>Guidebook request form: 1 year from collection</li>
 <li>Guidebooks saved on our server: 1 year from the last edit</li>
 <li>Launch alert email addresses: 7 days after the launch email is sent (no later than January 31, 2027); deleted immediately if you cancel</li>
+
 <li>If you request deletion, we delete your data without delay regardless of these periods.</li>
 </ul>
 
@@ -177,11 +183,13 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <p>Your trips and settings are stored only in your browser’s storage (localStorage) on your device and are deleted when you clear site data in your browser settings. We store how you arrived (for example, an Instagram profile link or a result link a friend shared) in your browser’s storage for 30 days, and record on our server only daily totals per source for each step (opening the first page, starting the test, seeing a result, sharing, signing up). These totals contain no IP address, device identifier or anything else that identifies you, and we use no cookies. Clearing site data in your browser also removes the source note. Fonts are served from our own server, so no access logs are sent to third parties when fonts load.</p>
 
 
+
 <h2 id="en-child">7. Children under 14</h2>
 <p>We do not accept guidebook requests from children under 14 and ask you to confirm your age when you sign up. If we find that we have collected personal data from a child under 14, we delete it without delay.</p>
 
 <h2 id="en-rights">8. Your rights and how to exercise them</h2>
 <p>You may request access to, correction, deletion or suspension of processing of your personal data at any time. Reply to our email or write to <a href="mailto:hello@vztr.app">hello@vztr.app</a>; you may also act through a representative. We will act on your request within 10 days and inform you of the result. You can cancel the launch alert at any time from the link at the bottom of the confirmation or launch email; we then delete your email address immediately.</p>
+
 
 <h2 id="en-link">9. About guidebook links</h2>
 <p>Anyone who knows the guidebook edit link sent by email can view and edit that trip. When sharing with others, please use the view-only link from “Share” in the Service.</p>
@@ -190,6 +198,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <ul>
 <li>All connections are encrypted (HTTPS).</li>
 <li>Guidebook access keys are stored as one-way hashes, not in their original form.</li>
+
 <li>Only the operator can use administrative accounts, and rate limits block abnormal bulk access.</li>
 </ul>
 
@@ -224,6 +233,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <li>ガイドブックのお申し込み内容：収集日から1年</li>
 <li>サーバーに保存されたガイドブック：最終更新日から1年</li>
 <li>リリース通知のお申し込みメールアドレス：リリース通知を送った日から7日（遅くとも2027年1月31日まで）。お申し込みを取り消した場合は直ちに破棄します</li>
+
 <li>利用者が削除を求めた場合は、保有期間にかかわらず遅滞なく破棄します。</li>
 </ul>
 
@@ -253,11 +263,13 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <p>利用者が作成した日程および設定は、利用者の端末のブラウザストレージ（localStorage）にのみ保存され、ブラウザの設定でサイトデータを削除すると一緒に削除されます。本サービスは、利用者がどの経路（例：Instagramのプロフィールリンク、友人が共有した結果リンク）から訪れたかを端末のブラウザストレージに30日間保存し、トップ画面の表示・診断の開始・結果の確認・共有・お申し込みなど段階ごとの回数を、日付・経路別の合計としてのみサーバーに記録します。この合計には、IPアドレス、端末識別値など個人を識別できる情報は含まれず、クッキーも使用しません。ブラウザでサイトデータを削除すると、経路の表示も一緒に削除されます。本サービスで使用するフォントは本サービスのサーバーから直接提供されるため、フォントの利用の過程で外部にアクセス記録が送信されることはありません。</p>
 
 
+
 <h2 id="ja-child">7. 14歳未満の児童の個人情報</h2>
 <p>本サービスは、14歳未満の児童によるガイドブックのお申し込みを受け付けず、お申し込みの際に14歳以上であることを確認します。14歳未満の児童の個人情報が収集された事実を確認した場合は、遅滞なく破棄します。</p>
 
 <h2 id="ja-rights">8. 情報主体の権利・義務および行使方法</h2>
 <p>利用者は、いつでも個人情報の閲覧、訂正、削除、取り扱いの停止を求めることができます。受信したご案内メールへの返信または<a href="mailto:hello@vztr.app">hello@vztr.app</a>を通じてご請求いただけ、代理人を通じてご請求いただくこともできます。本サービスは、ご請求を受けた日から10日以内に対応し、その結果をお知らせします。リリース通知は、お申し込み確認メールまたはリリース通知メール末尾のリンクからいつでも取り消すことができ、取り消した場合はメールアドレスを直ちに破棄します。</p>
+
 
 <h2 id="ja-link">9. ガイドブックのリンクについてのご案内</h2>
 <p>メールで送信されたガイドブックの編集リンクを知っている人は、誰でも当該日程を閲覧および編集できます。他の人と共有する際は、本サービス画面の「共有する」から閲覧専用リンクをご利用ください。</p>
@@ -266,6 +278,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <ul>
 <li>すべての通信区間を暗号化（HTTPS）します。</li>
 <li>ガイドブックのアクセスキーは、原文ではなく一方向暗号化（ハッシュ）値として保存します。</li>
+
 <li>管理アカウントは運営者のみが利用し、リクエスト回数の制限により異常な大量アクセスを遮断します。</li>
 </ul>
 
@@ -302,6 +315,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <li>指南申请表：自收集之日起1年</li>
 <li>保存在服务器上的指南：自最后修改之日起1年</li>
 <li>上线通知申请的电子邮箱地址：自发送上线通知之日起7日（最迟至2027年1月31日）。取消申请的，立即销毁</li>
+
 <li>用户要求删除的，无论保存期限如何，均将及时销毁。</li>
 </ul>
 
@@ -331,11 +345,13 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <p>用户制作的行程及设置仅保存在用户终端设备的浏览器存储（localStorage）中，在浏览器设置中删除网站数据时将一并删除。本服务会将用户通过何种途径（例如：Instagram主页链接、朋友分享的结果链接）进入的信息在终端设备的浏览器存储中保存30日，并仅以按日期·途径统计的合计数形式，在服务器上记录首页打开、开始测试、查看结果、分享、申请等各阶段的次数。该合计数不包含IP地址、设备识别值等可识别个人的信息，且不使用Cookie。在浏览器中删除网站数据时，途径标记也将一并删除。本服务使用的字体由本服务的服务器直接提供，因此在使用字体的过程中，不会向外部发送访问记录。</p>
 
 
+
 <h2 id="zh-hans-child">7. 未满14周岁儿童的个人信息</h2>
 <p>本服务不接受未满14周岁儿童的指南申请，并在申请时确认是否年满14周岁。确认收集了未满14周岁儿童的个人信息的，将及时销毁。</p>
 
 <h2 id="zh-hans-rights">8. 信息主体的权利·义务及行使方式</h2>
 <p>用户可随时要求查阅、更正、删除个人信息或停止处理。您可以回复收到的通知邮件或通过<a href="mailto:hello@vztr.app">hello@vztr.app</a>提出请求，也可以通过代理人提出请求。本服务将自收到请求之日起10日内采取措施，并告知处理结果。上线通知可随时通过申请确认邮件或上线通知邮件底部的链接取消，取消后将立即销毁电子邮箱地址。</p>
+
 
 <h2 id="zh-hans-link">9. 关于指南链接的说明</h2>
 <p>任何知道通过邮件发送的指南编辑链接的人，都可以查看并修改该行程。与他人分享时，请使用本服务页面“分享”中的仅查看链接。</p>
@@ -344,6 +360,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <ul>
 <li>对所有通信环节进行加密（HTTPS）。</li>
 <li>指南访问密钥不保存原文，而是以单向加密（哈希）值保存。</li>
+
 <li>管理账号仅由运营者使用，并通过限制请求次数来阻断异常的大量访问。</li>
 </ul>
 
@@ -380,6 +397,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <li>指南申請書：自蒐集日起1年</li>
 <li>儲存於伺服器之指南：自最後修改日起1年</li>
 <li>上線通知申請之電子郵件信箱：自寄送上線通知之日起7日（最遲至2027年1月31日）。取消申請者，立即銷毀</li>
+
 <li>使用者請求刪除者，不論保存期間為何，均將立即銷毀。</li>
 </ul>
 
@@ -409,11 +427,13 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <p>使用者所製作之行程及設定僅儲存於使用者裝置之瀏覽器儲存空間（localStorage），於瀏覽器設定中刪除網站資料時將一併刪除。本服務會將使用者經由何種途徑（例如：Instagram個人檔案連結、朋友分享之結果連結）進入之資訊儲存於裝置之瀏覽器儲存空間30日，並僅以依日期・途徑統計之合計數形式，於伺服器記錄首頁開啟、開始測驗、查看結果、分享、申請等各階段之次數。該合計數不包含IP位址、裝置識別值等可識別個人之資料，且不使用Cookie。於瀏覽器中刪除網站資料時，途徑標記亦將一併刪除。本服務使用之字型由本服務之伺服器直接提供，因此於使用字型之過程中，不會向外部傳送連線紀錄。</p>
 
 
+
 <h2 id="zh-hant-child">7. 未滿14歲兒童之個人資料</h2>
 <p>本服務不受理未滿14歲兒童之指南申請，並於申請時確認是否年滿14歲。確認已蒐集未滿14歲兒童之個人資料者，將立即銷毀。</p>
 
 <h2 id="zh-hant-rights">8. 資料主體之權利・義務及行使方式</h2>
 <p>使用者得隨時請求查詢、更正、刪除個人資料或停止處理。您可回覆收到之通知郵件或透過<a href="mailto:hello@vztr.app">hello@vztr.app</a>提出請求，亦可透過代理人提出請求。本服務將自收到請求之日起10日內採取措施，並告知處理結果。上線通知可隨時透過申請確認郵件或上線通知郵件底部之連結取消，取消後將立即銷毀電子郵件信箱。</p>
+
 
 <h2 id="zh-hant-link">9. 關於指南連結之說明</h2>
 <p>任何知悉以郵件寄送之指南編輯連結者，均可瀏覽並修改該行程。與他人分享時，請使用本服務畫面「分享」中之僅供檢視連結。</p>
@@ -422,6 +442,7 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 2px; 
 <ul>
 <li>對所有通訊環節進行加密（HTTPS）。</li>
 <li>指南存取金鑰不保存原文，而是以單向加密（雜湊）值保存。</li>
+
 <li>管理帳號僅由營運者使用，並透過限制請求次數以阻擋異常之大量存取。</li>
 </ul>
 
