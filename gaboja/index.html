@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="alert.js?v=1" defer></script>
-<script src="auth.js?v=1" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
+<script src="auth.js?v=2" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
 <script src="i18n.js?v=2"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <style>
@@ -577,6 +577,13 @@ details.sec > summary::before { content: ''; position: absolute; inset: -0.75rem
 .drawer .acct .aav { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--canvas); }
 .drawer .acct[data-via="kakao"] .aav { background: #FEE500; } .drawer .acct[data-via="google"] .aav { background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .drawer .acct .aav svg { width: 1.25rem; height: 1.25rem; color: var(--ink); }
+/* 12/1 동우님: 카카오·구글 프로필 사진 + 오른쪽 아래 작은 로그인 수단 표시 */
+.drawer .acct .aav { position: relative; } .drawer .acct .aav img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.drawer .acct .aav .vb { position: absolute; right: -0.1875rem; bottom: -0.1875rem; width: 1rem; height: 1rem; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--hair); }
+.drawer .acct .aav .vb svg { width: 0.625rem; height: 0.625rem; }
+.drawer .acct[data-via="kakao"] .aav.pic, .drawer .acct[data-via="google"] .aav.pic { background: var(--canvas); box-shadow: none; }
+.drawer .acct .aav .vb.kakao { background: #FEE500; } .drawer .acct .aav .vb.google { background: #FFFFFF; }
+.drawer .acct .atx b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drawer .acct .atx { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 0.125rem; }
 .drawer .acct .atx b { font-size: 0.9375rem; } .drawer .acct .atx small { font-size: 0.75rem; font-weight: 500; color: var(--sub); line-height: 1.35; }
 .drawer .acct .chev { margin-left: auto; }
@@ -4395,8 +4402,11 @@ const ACCT_NM = { kakao: '카카오 계정', google: 'Google 계정', mail: '이
 document.addEventListener('vztr-auth', e => { const S = e.detail || {}, box = document.getElementById('acctBox'); if (!box) return;
   box.hidden = !S.on; document.getElementById('outRow').hidden = !(S.on && S.user); if (!S.on) return;
   const v = S.user && S.user.via; box.dataset.via = v || 'none';
-  document.getElementById('acctAv').innerHTML = ACCT_AV[v] || ACCT_AV.none;
-  document.getElementById('acctTx').textContent = v ? ACCT_NM[v] || '내 계정' : '로그인';
+  const av = document.getElementById('acctAv'), tx = document.getElementById('acctTx'), nm = S.user && S.user.nm, pic = S.user && S.user.pic;
+  av.classList.toggle('pic', !!pic); av.innerHTML = ACCT_AV[v] || ACCT_AV.none;
+  if (pic) { const im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; im.onload = () => { av.innerHTML = ''; av.append(im); const b = document.createElement('span'); b.className = 'vb ' + v; b.innerHTML = ACCT_AV[v] || ''; av.append(b); }; im.src = pic; }   // 12/1 사진 못 불러오면 원래 아이콘 그대로
+  if (nm) tx.setAttribute('data-noi18n', ''); else tx.removeAttribute('data-noi18n');   // 사람 이름은 번역하지 않음
+  tx.textContent = nm || (v ? ACCT_NM[v] || '내 계정' : '로그인');
   document.getElementById('acctSub').textContent = v ? (S.n != null ? FM('로그인됨 · 내 일정 {n}개', { n: S.n }) : '로그인됨') : '여행 파트너와 일정 공유하기'; });   // 11/19 W12
 /* 11/29 동우님 보드 8번(베타2 q09): 오프라인 지원은 출시 뒤 — 지금은 망이 끊기고 이어질 때 한 줄씩만 */
 window.addEventListener('offline', () => toast('연결이 끊겼어요 · 이 화면은 그대로 볼 수 있어요 · 새로고침은 연결된 뒤에', null, 6000));
