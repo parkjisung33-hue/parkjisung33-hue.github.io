@@ -9,6 +9,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#EFEFF1">
 <meta name="theme-color" content="#18191C" media="(prefers-color-scheme: dark)">
+<script>/* 12/1: 위 막대 흐림 켜기 = 어디든 스크롤이 4px 넘으면 html.barsc */
+document.addEventListener('scroll', function (e) { var t = e.target === document ? document.scrollingElement : e.target; if (t && t.nodeType === 1) document.documentElement.classList.toggle('barsc', t.scrollTop > 4); }, { capture: true, passive: true });</script>
+<script>/* 12/1 동우님: 가이드북에서 고른 화면 모드(라이트·다크)를 여기서도 그대로 — 기본 = 시스템. 저장 키 gaboja-theme = index.html setTheme과 같음 · ?theme= 미리보기 */
+(function () { try { var q = new URLSearchParams(location.search).get('theme'), t = q === 'dark' || q === 'light' ? q : localStorage.getItem('gaboja-theme'); if (t !== 'dark' && t !== 'light') return; document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelectorAll('meta[name="theme-color"]'); if (m[1]) m[1].remove(); if (m[0]) m[0].content = t === 'dark' ? '#18191C' : '#EFEFF1'; } catch (e) {} })();</script>
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
@@ -116,7 +121,10 @@ a { color: inherit; }
 .muted { color: var(--sub); }
 
 /* 위 막대: 뒤로 · 진행 · 오른쪽 칸 */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: grid; grid-template-columns: 2.75rem minmax(0,1fr) auto; align-items: center; gap: 0.5rem; padding: 0.375rem 0 0.25rem; background: linear-gradient(var(--canvas) 70%, transparent); }   /* 11/18 T2: 위 여백 줄임 */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: grid; grid-template-columns: 2.75rem minmax(0,1fr) auto; align-items: center; gap: 0.5rem; padding: 0.375rem 0 0.25rem; background: none; }
+/* 12/1 동우님: 위 막대 = 단색 띠(var(--canvas))가 깊이 그라디언트 배경과 색이 달라 뒤로 버튼 왼쪽에 세로 경계선이 보였음 → 색 없이 뒤만 흐리게(아래로 갈수록 사라짐) — 빈 화면에선 배경 그대로 */
+.bar::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * env(safe-area-inset-top, 0px)); bottom: -0.5rem; left: -1.5rem; right: -1.5rem; pointer-events: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); opacity: 0; transition: opacity .2s; }
+html.barsc .bar::before { opacity: 1; }   /* 흐림은 내용이 막대 밑으로 스크롤될 때만(가만히 있을 땐 흐림 경계도 안 보이게) */   /* 11/18 T2: 위 여백 줄임 */
 .ib { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; transition: background .15s; }
 .ib:hover { background: var(--hair); }
 .ib svg { width: 1.375rem; height: 1.375rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

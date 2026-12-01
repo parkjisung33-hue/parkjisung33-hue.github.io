@@ -35,7 +35,7 @@
 <script src="i18n.js?v=9eb7c1bd"></script>
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2">
 <script>/* 11/26: 기기(브라우저) 시스템 모드를 따름 — 다크 = 밤 객실 · 라이트 = 밝은 객실. ?theme=dark|light = 미리보기 */
-(function () { try { var q = new URLSearchParams(location.search).get('theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
+(function () { try { var q = new URLSearchParams(location.search).get('theme'), st = localStorage.getItem('gaboja-theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : st === 'dark' || st === 'light' ? st === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;   /* 12/1: 가이드북에서 고른 모드 우선 */ if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
 <script src="ts.js?v=1" async></script><!-- 11/29 봇 방지(Turnstile) — 출시 알림 신청 요청에만 토큰 -->
 <!-- 2026-11-25 새 첫 페이지(랜딩) — 시안 10차 확정본(디자인/2026-11-25_VZTR_첫페이지시안/board_v10_src.html)을 그대로 옮김.
      화면 = 설계 크기(PC 1440×900 / 폰 390×844)로 그리고 브라우저 크기에 맞춰 통째로 비율 유지(반응형 등비 스케일).
@@ -209,7 +209,8 @@ const setTheme = t => { if (t === 'dark') document.documentElement.setAttribute(
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#1B1622' : '#F8F8FA'; };
 const MQ = matchMedia('(prefers-color-scheme: dark)');
 let QT = ''; try { QT = new URLSearchParams(location.search).get('theme') || ''; } catch (_) {}
-let DK = QT === 'dark' || QT === 'light' ? QT === 'dark' : MQ.matches;
+let ST = ''; try { ST = localStorage.getItem('gaboja-theme') || ''; } catch (_) {}   /* 12/1 동우님: 앱에서 고른 라이트·다크를 어디서나 유지(기본 = 시스템) */
+let DK = QT === 'dark' || QT === 'light' ? QT === 'dark' : ST === 'dark' || ST === 'light' ? ST === 'dark' : MQ.matches;
 setTheme(DK ? 'dark' : 'light');
 /* 언어 — 11/26 밤 동우님 '누르자마자 바뀌게': 페이지를 다시 불러오지 않고 그 자리에서 글자만 바꿈 + 주소(/ ↔ /en/)는 history로.
    이 페이지 글은 여기 표(LD)로 직접 바꿈(.shell = data-noi18n, 영어판도 큰 번역 사전 i18n-en*.js를 안 불러옴 → 첫 로딩도 가벼움).
@@ -342,7 +343,7 @@ const alignText = () => { tx.style.bottom = ''; if (MODE !== 'pc') return; const
 const all = () => { if (pick() !== MODE) build(); fit(); fitHl(); alignLang(); alignText(); alignLegal(); layout(); tick(performance.now()); };
 paintLang(); build(); all(); if (!REDUCED) requestAnimationFrame(tick);
 let rq = 0; addEventListener('resize', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(all); });
-const onScheme = e => { if (QT === 'dark' || QT === 'light') return; DK = e.matches; setTheme(DK ? 'dark' : 'light'); build(); all(); };
+const onScheme = e => { if (QT === 'dark' || QT === 'light' || ST === 'dark' || ST === 'light') return; DK = e.matches; setTheme(DK ? 'dark' : 'light'); build(); all(); };
 if (MQ.addEventListener) MQ.addEventListener('change', onScheme); else if (MQ.addListener) MQ.addListener(onScheme);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHl(); alignLang(); alignText(); alignLegal(); layout(); });
 })();

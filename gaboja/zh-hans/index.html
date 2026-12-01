@@ -4312,10 +4312,10 @@ $('#addBtn').onclick = () => {
 };
 $('#menuBtn').onclick = () => { lastFocus = $('#menuBtn'); pushLayer(); const tok = ++openTok; $('#scrim').hidden = false; nextFrame(() => { if (tok !== openTok) return; $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); }); setTimeout(() => $('#drawer [data-m]').focus({ preventScroll: true }), 60); };
 $('#menuBtn').addEventListener('click', () => setTimeout(() => { try { fitLines(); } catch (_) {} }, 80));   // F-08: 메뉴를 열 때 유형 이름 한 줄 맞춤
-$('#drawer').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return;
-  if (b.dataset.m === 'acct') { $('#drawer').classList.remove('on'); if (window.VZTR_AUTH) setTimeout(() => { if (VZTR_AUTH.state.user) VZTR_AUTH.account(); else VZTR_AUTH.open(); }, 120); return; }   // 11/30 계정 칸: 로그인됨 = 계정 시트(내 일정·계정 지우기) · 아니면 로그인 시트(돌아올 곳 = 지금 화면)
-  if (b.dataset.m === 'out') { $('#drawer').classList.remove('on'); if (window.VZTR_AUTH) VZTR_AUTH.logout(); return; }   // 11/30 계정
-  if (b.dataset.m === 'alert') { $('#drawer').classList.remove('on'); if (window.VZTR_ALERT) setTimeout(VZTR_ALERT.open, 120); return; }   // 11/29 보드 3번
+$('#drawer').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return;   /* 12/1 동우님: 계정·로그아웃·출시 알림은 메뉴만 닫고 흐린 막(#scrim)을 남겨 가이드북이 계속 흐렸음 → closeAll로 막까지 걷음 */
+  if (b.dataset.m === 'acct') { closeAll(); if (window.VZTR_AUTH) setTimeout(() => { if (VZTR_AUTH.state.user) VZTR_AUTH.account(); else VZTR_AUTH.open(); }, 120); return; }   // 11/30 계정 칸: 로그인됨 = 계정 시트(내 일정·계정 지우기) · 아니면 로그인 시트(돌아올 곳 = 지금 화면)
+  if (b.dataset.m === 'out') { closeAll(); if (window.VZTR_AUTH) VZTR_AUTH.logout(); return; }   // 11/30 계정
+  if (b.dataset.m === 'alert') { closeAll(); if (window.VZTR_ALERT) setTimeout(VZTR_ALERT.open, 120); return; }   // 11/29 보드 3번
   if (b.tagName === 'A') { e.preventDefault(); const href = b.getAttribute('href'); layerOn = false; try { history.replaceState(null, ''); } catch (_) {} location.href = href; return; } $('#drawer').classList.remove('on'); menuSheet(b.dataset.m); };
 $('#scrim').onclick = closeAll;
 if (window.VZTR_FX) document.querySelectorAll('.dlegal a[href$=".html"]').forEach(a => { a.href = '../' + a.getAttribute('href') + '#' + window.VZTR_LANG; });   // 11/24 영어판 = 상위 폴더의 문서 영어 부분 · 11/26 다국어 #ja 등
