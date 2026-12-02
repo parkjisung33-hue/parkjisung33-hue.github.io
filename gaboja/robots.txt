@@ -4,3 +4,5 @@ Disallow: /legal/v/
 Disallow: /mail/
 
 Sitemap: https://vztr.app/sitemap.xml
+
+#DaumWebMasterTool:ab32d09c09b70ab7b208723f0f0c0f024cc4c212cb2a47c20386371956e9634f:oW+yrwCS+9DULdsqgYwCxw==
