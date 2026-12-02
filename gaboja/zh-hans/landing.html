@@ -243,7 +243,7 @@ const MANY = I.live.length > 2, GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="t
 const paintLang = () => {
   const H = (I.langs[LG] || {}).h || 'ko', FX = LG !== 'ko';
   document.documentElement.lang = H; window.VZTR_LANG = LG; window.VZTR_FX = FX;
-  document.title = FX ? tr('TITLE') : 'VZTR — 이번 여행, 나답게.';
+  document.title = FX ? tr('TITLE') : 'VZTR 비지터 — 이번 여행, 나답게.';   // 12/2 SEO: '비지터'로도 검색되게(동우님)
   TXT.forEach(([el, ko]) => { el.textContent = tr(ko); });
   document.querySelectorAll('#legal a').forEach(a => { const d = /terms/.test(a.getAttribute('href')) ? 'terms' : 'privacy'; a.href = FX ? '../' + d + '#' + LG : d; });   // 번역판 = 한 단계 위 문서 + #언어
   lang.setAttribute('aria-label', tr('언어'));
