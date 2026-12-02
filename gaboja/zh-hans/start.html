@@ -40,7 +40,7 @@ document.addEventListener('scroll', function (e) { var t = e.target === document
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="auth.js?v=3" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
-<script src="i18n-zh-hans-auto.js?v=f4024b4b"></script><script src="i18n-zh-hans.js?v=f4024b4b"></script><script src="i18n.js?v=f4024b4b"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-zh-hans-auto.js?v=44835438"></script><script src="i18n-zh-hans.js?v=44835438"></script><script src="i18n.js?v=44835438"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -614,7 +614,7 @@ html.ios26 .foot, html.ios26 .board { bottom: calc(max(0.75rem, env(safe-area-in
 .how .hw:first-child { border-top: 0; }
 .how .ic { width: 2.25rem; height: 2.25rem; border-radius: 0.3812rem; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex: none; }
 .how .ic svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.how b { display: block; font-size: 0.9375rem; font-weight: 700; text-wrap: balance; } .how .hw span:not(.ic) { display: block; font-size: 0.8125rem; color: var(--sub); text-wrap: pretty; }   /* 11/28 P2: 두 줄이 되면 한 글자만 다음 줄로 떨어지지 않게 */
+.how b { display: block; font-size: 0.9375rem; font-weight: 700; text-wrap: balance; } .how b .qm { font-style: normal; } .how .hw span:not(.ic) { display: block; font-size: 0.8125rem; color: var(--sub); text-wrap: pretty; }   /* 11/28 P2: 두 줄이 되면 한 글자만 다음 줄로 떨어지지 않게 */
 
 /* ── 11/14 시작 A안 (#4): 출발 안내판 ── */
 .intro-mid { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding-block: 1rem; }
@@ -1738,6 +1738,23 @@ const QSUB = {   // 11/18 B: '~쪽으로' 반복 → 질문마다 자연스러�
   '가고 싶던 식당에 줄이 1시간이라면?': '그 자리에서 바로 할 것 같은 행동은요?',
   '여행 마지막 날 오전은?': '어느새 마지막 날, 나의 선택은?',
 };
+/* 12/2 시즌 테마(동우님 보드 4 답): 기간 동안 비슷한 기존 질문을 '같은 자리'에서 바꿔 끼움 — 보기마다 축(LS·FJ…)이 원래 질문과 같아서 성향 계산·글자판·반응 시트(SHORT_RX)·STEP_TX가 그대로 맞음.
+   새 테마(새해 등)는 SEASONS에 한 줄 더: { id, md: [시작 'MM-DD', 끝 'MM-DD'](한국 시간, 끝 날 포함), slot: { 자리: { h, sub, o: [[보기, 축] ×4], e: [이모지 ×4], rx: [[멘트, 설명] ×4] } } }
+   주소 ?season=xmas(미리 보기·검수) · ?season=off(끔). 보기 글은 기존 질문처럼 '|' = 정해 둔 줄바꿈, 화면 두 줄 안(qa_lines x-season) */
+const SEASONS = [
+  { id: 'xmas', md: ['12-01', '12-31'], slot: {
+    0: { h: '크리스마스에 떠난다면, 어디로?', sub: '제일 가 보고 싶은 곳으로', o: [['불빛 반짝이는|작은 골목 동네', 'LS'], ['먹거리 가득한|크리스마스 마켓', 'LE'], ['대형 트리가 서는|광장·번화가', 'HS'], ['창밖에 눈 오는|호텔 방', 'HE']], e: ['🏘️', '🥨', '🎄', '🛏️'],
+      rx: [['반짝이는 골목을 찾는 분이시군요?', '큰 트리보다 동네 가게 창가 불빛에 더 설레요'], ['마켓부터 들르는 분이시군요?', '따뜻한 간식 하나 들고 구경하는 게 크리스마스예요'], ['크리스마스 명소는 꼭 가는 분이시군요?', '제일 큰 트리 앞에 서야 크리스마스가 실감 나요'], ['따뜻한 방이 최고인 분이시군요?', '창밖 눈을 보며 쉬는 게 가장 큰 선물이에요']] },
+    1: { h: '크리스마스 사진, 제일 많이 찍는 건?', sub: '떠올려 보면 제일 많을 것 같은 사진은요?', o: [['골목 가게|창문 장식', 'LS'], ['마켓에서 산|소품·먹거리', 'LE'], ['대형 트리 앞 인증샷', 'HS'], ['호텔 케이크와 디저트', 'HE']], e: ['🪟', '🧸', '📸', '🍰'],
+      rx: [['골목 풍경을 모으는 분이시군요?', '작은 가게 창문 장식이 오래 기억에 남아요'], ['손에 든 것들이 추억인 분이시군요?', '마켓에서 건진 소품 하나하나에 이야기가 있어요'], ['명장면은 꼭 남기는 분이시군요?', '그해 크리스마스는 트리 앞 사진으로 기억해요'], ['달콤한 순간을 남기는 분이시군요?', '케이크 한 조각에도 여행의 기분이 담겨 있어요']] },
+    5: { h: '산타가 여행 선물을 준다면?', sub: '제일 받고 싶은 선물 하나만', o: [['분 단위로 짜 둔|완벽한 일정표', 'FJ'], ['가고 싶은 곳 다 도는|자유이용권', 'FP'], ['예약 끝난|근사한 저녁 한 끼', 'RJ'], ['아무 계획 없는 하루', 'RP']], e: ['📋', '🎟️', '🍽️', '☕'],
+      rx: [['시간표까지 완벽한 준비파시군요?', '빈틈없는 일정표가 제일 든든한 선물이에요'], ['가고 싶은 곳이 넘치는 분이시군요?', '어디든 갈 수 있는 자유가 제일 신나요'], ['꼭 갈 곳만 확실히 챙기는 분이시군요?', '예약해 둔 저녁 하나면 그날이 완성돼요'], ['가서 정하는 자유파시군요?', '아무 계획 없는 하루가 제일 큰 선물이에요']] } } } ];
+const SEASON = (() => { try { const p = new URLSearchParams(location.search).get('season'); if (p === 'off') return ''; if (p && SEASONS.some(s => s.id === p)) return p;   // 모르는 값은 무시하고 날짜로
+  const k = new Date(Date.now() + 9 * 36e5), md = String(k.getUTCMonth() + 1).padStart(2, '0') + '-' + String(k.getUTCDate()).padStart(2, '0');
+  const s = SEASONS.find(s => s.md[0] <= s.md[1] ? md >= s.md[0] && md <= s.md[1] : md >= s.md[0] || md <= s.md[1]); return s ? s.id : ''; } catch (_) { return ''; } })();
+if (SEASON) { const sz = SEASONS.find(s => s.id === SEASON);
+  for (const [i, v] of Object.entries(sz.slot)) { const ax = Q[i].o.map(o => o[1]).join(); if (v.o.map(o => o[1]).join() !== ax) { console.warn('VZTR season: axis mismatch, slot skipped', SEASON, i); continue; }   // 축 순서가 다르면 안 바꿈(성향 계산 보호)
+    Q[i] = { h: v.h, o: v.o }; QE[i] = v.e; RX[i] = v.rx; QSUB[v.h] = v.sub; } }   // rx = 반응 시트 글(자리 0·1·5는 SHORT_RX라 평소엔 글자판만, ?rx=1이면 글도)
 function setBar(kind, n, total, right) {
   const bb = $('#backBtn'); bb.disabled = false; bb.style.visibility = S.step === 'intro' ? 'hidden' : '';   // 11/14 #2: 첫 화면엔 뒤로 버튼 없음 bb.setAttribute('aria-label', S.step === 'intro' || (FROM_APP && !S.hist.length) ? '내 일정으로' : '뒤로');
   const p = $('#prog'); if (p.dataset.k !== String(kind)) { p.innerHTML = ''; p.dataset.k = kind; } p.className = 'prog' + (kind === 'info' ? ' blue' : '');
@@ -2093,7 +2110,9 @@ function rResult(c, mine) {
       <div class="gz">${gaugeHtml(c, v)}</div>
       ${ansHtml(c)}` : ''}
     </article>
-    ${t.scenes ? `<div class="sec"><h3>이런 장면, 익숙하죠?</h3><div class="card">${t.scenes.map(s => `<div class="scene"><span class="ck">${ICON.check}</span><span class="desc">${esc(s)}</span></div>`).join('')}</div></div>` : ''}
+    ${t.fun ? `<div class="sec"><h3>찔리는 거 있죠?</h3><div class="card how">${t.fun.map(hwRow).join('')}</div></div>` : t.scenes ? `<div class="sec"><h3>이런 장면, 익숙하죠?</h3><div class="card">${t.scenes.map(s => `<div class="scene"><span class="ck">${ICON.check}</span><span class="desc">${esc(s)}</span></div>`).join('')}</div></div>` : ''}
+    ${t.tease ? `<div class="sec"><h3>친구들이 꼭 하는 말</h3><div class="card how"><div class="hw"><div><b><i class="qm">${QM[0]}</i>${esc(t.tease)}<i class="qm">${QM[1]}</i></b></div></div></div></div>` : ''}
+    ${t.good ? `<div class="sec"><h3>이 유형이 있으면 든든해요</h3><div class="card how">${hwRow(t.good)}</div></div>` : ''}
     ${day ? `<div class="sec"><h3>이 유형의 하루</h3><div class="card rhy">${day}</div></div>` : ''}
     <div class="sec"><h3>이 성향이면 이렇게 짜 드려요</h3><div class="card how">${howHtml(c)}</div></div>
     ${t.best ? `<div class="sec"><h3>나와 맞는 여행 메이트</h3><div class="pair">
@@ -2142,6 +2161,9 @@ function copyLink(c) {
    1080×1350(4:5, 인스타 피드·스토리·카톡 사진에 맞는 세로) PNG를 캔버스로 그려 폰 공유창(navigator.share files)으로.
    파일 공유가 안 되는 브라우저(PC 등) = PNG 저장 + 링크 복사. 움직이는 카드(영상)는 확인만 함 — 세션요약 참고 */
 const TR = s => (W5 && window.VZTR_I18N && VZTR_I18N.t ? VZTR_I18N.t(s) : s);
+/* 12/2 결과 문구 B 톤(동우님 보드 2): 줄 = [굵은 줄, 설명] (.how 줄 그대로) · 친구 한마디 따옴표는 언어별(일본어·번체 「」), 글자와 따로 둬서 사전 키는 문장만 */
+const QM = { ja: ['「', '」'], 'zh-hant': ['「', '」'] }[window.VZTR_LANG] || ['“', '”'];
+function hwRow(r) { return `<div class="hw"><div><b>${esc(r[0])}</b>${r[1] ? `<span>${esc(r[1])}</span>` : ''}</div></div>`; }
 const CVKR = () => (W5KR && getComputedStyle(document.documentElement).getPropertyValue('--kr').trim()) || '"VZTR KR", "Pretendard Variable", "Apple SD Gothic Neo", sans-serif';   // 11/26 다국어: 그림 카드 글꼴 — 일본어·중국어판은 i18n.js가 정한 그 언어 기기 글꼴
 const INK = { LS: '#2F6B73', LE: '#9A4A62', HS: '#2F557A', HE: '#8E3A63' };
 function charImg(c, px) {   // 화면과 같은 캐릭터(스타일 3)를 그림으로: 전역 그라디언트·필터(#gbjFx)를 SVG 안에 넣고, 몸통 기준 정사각형으로 맞춤
@@ -2194,7 +2216,7 @@ async function cardPng(c, f = 's') {
     x.drawImage(oc, x0, y0, bw, bh, cx - bw * k / 2, cy - bh * k / 2, bw * k, bh * k); };
   const txL = (q, X, Y) => { const m = x.measureText(q); x.fillText(q, X + (m.actualBoundingBoxLeft || 0), Y); };   // 왼쪽 정렬 = 글자 잉크 왼쪽 끝을 X에 (글꼴 여백·자간 때문에 줄마다 조금씩 어긋나던 것)
   const gd = x.createLinearGradient(0, 0, 0, H); gd.addColorStop(0, bg); gd.addColorStop(1, '#FFFFFF'); x.fillStyle = gd; x.fillRect(0, 0, W, H);
-  const name = TR(t.name), line = TR(t.line), grp = TR(t.group), inv = TR('너는 어떤 여행자야?');
+  const name = TR(t.name), line = t.tease ? QM[0] + TR(t.tease) + QM[1] : TR(t.line), grp = TR(t.group), inv = TR('너는 어떤 여행자야?');   // 12/2 보드 2 카드 A: 소개 자리에 친구 한마디
   if (f === 'q') {   // ===== 1:1 B 가운데 — 여백 80 · 머리 → 글자판 → 캐릭터 → 이름 → 설명 → 초대 알약
     const M = 80; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = ink; x.font = `700 36px ${KR}`; x.fillText(TR('내 여행 유형'), M, M + 40); logo(W - M, M + 40, 50);   // 11/26 밤: 로고 60 → 50
     const FW = 104, FH = 136, GAP = 20, lbq = flaps((W - (FW * 4 + GAP * 3)) / 2, 168, FW, FH, GAP, 30);
@@ -2217,7 +2239,7 @@ async function cardPng(c, f = 's') {
     await charDraw(W / 2, (lbs + CUT) / 2, 250, 560, 380);   // 11/27 동우님 보드 답: (뜻 글자 아래 ~ 점선) 세로 가운데 (전엔 860 고정, 1~5px 차이)   // 11/26 밤: 캐릭터 크기 통일
     x.textAlign = 'left'; x.fillStyle = ink; x.font = `700 40px ${KR}`; txL(grp, PX, CUT + 104);
     ls('-2px'); fit(name, 700, 104, 60, NMF, PW, 4); x.fillStyle = '#16181D'; txL(name, PX, CUT + 224); ls('0px');   // 11/26 밤: 120 → 104
-    const [ln, lz] = two(line, 500, 42, 32, KR, PW, true); x.fillStyle = '#6B6E75'; x.font = `500 ${lz}px ${KR}`; ln.forEach((q, i) => txL(q, PX, CUT + 318 + i * 60));   // 11/26 밤 v3 답: 이름 ↔ 소개 간격 넓힘(+18)
+    const [ln, lz] = two(line, 500, 42, 32, KR, PW, !t.tease); x.fillStyle = '#6B6E75'; x.font = `500 ${lz}px ${KR}`; ln.forEach((q, i) => txL(q, PX, CUT + 318 + i * 60));   // 11/26 밤 v3 답: 이름 ↔ 소개 간격 넓힘(+18)
     const BY = T0 + CH - 64; let iz = 36; do { x.font = `700 ${iz}px ${KR}`; if (x.measureText(inv).width <= RX - 180 - PX) break; iz -= 1; } while (iz > 26);   // 11/26 밤: 주소 빼고 초대 글만 · 로고 72 → 60
     x.fillStyle = '#16181D'; txL(inv, PX, BY); logo(RX, BY + 2, 60);
   }
@@ -2350,7 +2372,7 @@ function shareCard(c) {
   if ($('#shKk')) $('#shKk').onclick = () => { if (window.vztrHit) vztrHit('share');
     if (!KK_HOST()) { toast(TX('카카오톡 공유는 vztr.app에서만 돼요', 'KakaoTalk sharing only works on vztr.app')); return; }
     const send = im => { const url = shareUrlOf(c), lk = { mobileWebUrl: url, webUrl: url };
-      try { Kakao.Share.sendDefault({ objectType: 'feed', content: { title: `내 여행 유형은 ${T(c).name}`, description: '내 여행 유형도 찾아보기', imageUrl: im || 'https://vztr.app/icons/icon-512.png', imageWidth: im ? 1080 : 512, imageHeight: im ? 1080 : 512, link: lk },
+      try { Kakao.Share.sendDefault({ objectType: 'feed', content: { title: `나는 ‘${T(c).name}’! 너는 뭐야?`, description: '내 여행 유형 찾아보기', imageUrl: im || 'https://vztr.app/icons/icon-512.png', imageWidth: im ? 1080 : 512, imageHeight: im ? 1080 : 512, link: lk },
         buttons: [{ title: '내 유형 알아보기', link: lk }] }); } catch (_) { toast(TX('카카오톡을 열지 못했어요 · 링크 복사를 이용해 주세요', 'Couldn’t open KakaoTalk · please copy the link instead')); } };
     const p = kakaoImg(c);   // 보통 시트 열 때 이미 올라가 있음 → 누른 순간 바로 보냄. 아직이면 기다렸다 보냄(카드 없이 아이콘으로라도)
     Promise.race([p, new Promise(r => setTimeout(() => r(null), 50))]).then(u => { if (u !== null) send(u); else { toast(TX('카톡 준비 중…', 'Getting KakaoTalk ready…')); p.then(send); } });
