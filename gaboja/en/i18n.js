@@ -35,7 +35,7 @@
       + 'html[lang="' + h + '"] body,html[lang="' + h + '"] body *{word-break:normal!important;line-break:strict}html[lang="' + h + '"] .vzko,html[lang="' + h + '"] [lang="ko"],html[lang="' + h + '"] [lang="ko"] *{word-break:keep-all!important}'; (document.head || document.documentElement).appendChild(fs); }
   function langFont(l) { if (l === 'en') enFont(); else cjkFont(l); }
   if (FX) langFont(L);   // 11/26 밤 함수로 뺌: 첫 페이지 언어 바로 바꾸기(landing.html)가 미리 불러 둠
-  var bot = navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent);
+  var bot = navigator.webdriver || /HeadlessChrome|bot\b|crawl|spider|slurp|Yeti/i.test(navigator.userAgent);   // 12/2 SEO: 검색 로봇(Googlebot·네이버 Yeti 등)은 언어 자동 이동 X — 한국어판이 영어판으로 넘어가 색인 안 되는 일 막기(언어판은 hreflang으로 알림)
   function urlFor(l) {   // 같은 화면의 그 언어 주소 (언어 폴더만 바꿈: /ja/trip ↔ /trip ↔ /en/trip)
     var p = location.pathname.replace(PRE, '/');
     if (l && l !== 'ko') { var i = p.lastIndexOf('/'); p = p.slice(0, i + 1) + l + '/' + p.slice(i + 1); }

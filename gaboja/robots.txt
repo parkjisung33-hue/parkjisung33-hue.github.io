@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /legal/v/
+Disallow: /mail/
+
+Sitemap: https://vztr.app/sitemap.xml
