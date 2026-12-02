@@ -15,7 +15,7 @@
   const D = window.GABOJA_DATA;
   if (!D) return;
   const WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], WDK = ['일', '월', '화', '수', '목', '금', '토'];
-  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const TMC = new Map(); const toMin = t => { let v = TMC.get(t); if (v === undefined) { const [h, m] = t.split(':').map(Number); v = h * 60 + m; TMC.set(t, v); } return v; };
   // 분 → 'HH:MM'. 24:00 넘으면 '01:40(다음 날)' (index.html의 toMin이 '(다음 날)'을 다시 +1440으로 읽음)
   const toT = m => { m = Math.max(0, Math.round(m)); const nx = m >= 1440; m %= 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + (nx ? '(다음 날)' : ''); };
   // 출발 a → 도착 b (둘 다 'HH:MM'): 도착이 더 이르면 다음 날로 보고 +1440
@@ -121,9 +121,9 @@
     const s = sggOf(k); if (s) return D.sgg && D.sgg[s] ? [s, D.sgg[s].p[0], D.sgg[s].p[1]] : null;
     return (D.car && D.car.points && D.car.points[k]) || null;
   }
-  const PL = D.places, PC = D.pieces;
+  const PL = D.places, PC = D.pieces; const ENT = {}; Object.entries(PL).forEach(e => { (ENT[e[1].city] = ENT[e[1].city] || []).push(e); });
   const cl = id => (PL[id] && PL[id].cl) || '';
-  const isEst = (a, b) => !!a && !!b && a !== b && (D.est || []).includes(a < b ? a + '|' + b : b + '|' + a);
+  let EST = null; const isEst = (a, b) => !!a && !!b && a !== b && (EST || (EST = new Set(D.est || []))).has(a < b ? a + '|' + b : b + '|' + a);
   const estTx = (a, b) => isEst(a, b) ? ' (추정)' : '';
   function mins(a, b) {
     if (!a || !b || a === b) return a === b ? 8 : 30;
@@ -153,7 +153,7 @@
   // a·b = 장소 id 또는 동네 키 → { m 분, walk 걷기?, est 추정?, cross 동네가 바뀜?, km 걷는 거리 }
   function legOf(a, b, wkMax) {
     if (!a || !b || a === b) return { m: 0, walk: 1, est: false, cross: false, km: 0 };
-    const key = a + '>' + b + '>' + wkMax; let r = LEGC.get(key); if (r) return r;
+    let m1 = LEGC.get(wkMax); if (!m1) LEGC.set(wkMax, m1 = new Map()); let m2 = m1.get(a); if (!m2) m1.set(a, m2 = new Map()); let r = m2.get(b); if (r) return r;
     const ca = clOf(a), cb = clOf(b), pa = ptOf(a), pb = ptOf(b);
     if (!pa || !pb) r = ca === cb ? { m: 10, walk: 1, est: false, cross: false, km: 0.75 } : { m: mins(ca, cb), walk: 0, est: isEst(ca, cb), cross: true, km: 0.6 };
     else {
@@ -162,7 +162,7 @@
       const tr = tb || (ca !== cb && D.cityOf[ca] !== D.cityOf[cb] ? 55 : Math.round(f[0] + f[1] * d));
       r = d * 1.3 <= wkMax && wk <= tr ? { m: wk, walk: 1, est: false, cross: ca !== cb, km: d * 1.3 } : { m: tr, walk: 0, est: tb ? isEst(ca, cb) : true, cross: ca !== cb, km: 0.6 };
     }
-    LEGC.set(key, r); return r;
+    m2.set(b, r); return r;
   }
   // 날짜에 따라 다른 결과가 나오게 하는 고정 난수
   function rng(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; }; }
@@ -171,7 +171,9 @@
   //  night = 술집(bar) · 이름·한 줄·태그에 야경/일루미네이션/야시장/포장마차/야타이/이자카야 · 영업이 17:00 이후에만 시작 · 밤 전용 조각(slots=[night])의 구경거리(sight·street·event)
   //  morning = 영업이 14:00 안에 끝남 (예: 시장 09:00–14:00). 앱이 17:30 전 = night, 12:00 이후 = morning 이면 옮김·추가를 막음
   const TW_NIGHT = /야경|일루미네이션|야시장|포장마차|야타이|이자카야/;
-  function twOf(p, nightPiece) {
+  const TWC = [new WeakMap(), new WeakMap()];
+  function twOf(p, nightPiece) { const W = TWC[nightPiece ? 1 : 0]; let v = W.get(p); if (v === undefined) { v = twOf0(p, nightPiece); W.set(p, v); } return v; }
+  function twOf0(p, nightPiece) {
     if (p.kind === 'restaurant' || p.kind === 'hub') return '';
     const o = p.h && p.h.o && p.h.o.length && !/^거리/.test(p.oTx || '') ? p.h.o : null;
     if (p.kind === 'bar' || TW_NIGHT.test([p.n, p.say || '', (p.tg || []).join(' ')].join(' '))) return 'night';
@@ -222,7 +224,8 @@
     const mo = date.getMonth() + 1, byM = h.m && Object.keys(h.m).find(k => { const [a, b] = k.split('-').map(Number); return a <= b ? mo >= a && mo <= b : mo >= a || mo <= b; });
     const ranges = (h.w && h.w[wd]) || (byM && h.m[byM]) || (winter && h.wi) || h.o; if (!ranges || !ranges.length) return { ok: true, start: t, unknown: true };
     for (const [o, c] of ranges) {
-      const O = toMin(o), C = toMin(c), last = h.le ? toMin(h.le) : C;
+      const O = toMin(o); let C = toMin(c); if (C <= O) C += 1440;   // 12/2 리뷰: 자정 넘는 영업(19:00–02:00)·24시간(같은 시각)
+      let last = h.le ? toMin(h.le) : C; if (last < O) last += 1440;
       let s = t; if (s < O) { if (O - s > 45) continue; s = O; }
       if (s > last) continue;
       if (s + Math.min(stay, 30) > C) continue;
@@ -629,10 +632,11 @@
     const used = new Set(), usedPlaces = new Set(), usedAddRaw = usedPlaces.add.bind(usedPlaces);
     usedPlaces.add = id => { usedAddRaw(id); (BRAND[id] || []).forEach(usedAddRaw); return usedPlaces; };
     const usedDelRaw = usedPlaces.delete.bind(usedPlaces);
-    usedPlaces.delete = id => { usedDelRaw(id); (BRAND[id] || []).forEach(usedDelRaw); return true; };   // 11/28 R2: 체인 형제 잠금도 add와 대칭으로 풂   // 11/28 G6: 같은 체인(이치란·유니클로·애니메이트…)은 여행 전체에서 한 곳만 — 한 곳을 쓰면 같은 체인 다른 지점도 '씀'으로
-    banSet.forEach(id => usedAddRaw(id));                                       // ban = 어디서도 안 씀
-    if (CK) Object.keys(PL).forEach(id => { if (adultP(PL[id]) && !Object.keys(MUSTD).some(k => MUSTD[k].includes(id))) usedAddRaw(id); });   // 11/28 D1 아이 동반: 술집·성인 장소는 어디서도 안 씀(직접 고른 must 제외)
-    Object.keys(MUSTD).forEach(k => MUSTD[k].forEach(id => usedPlaces.add(id))); // must = 다른 날·자동 조각이 먼저 쓰지 않게 잡아 둠 (그날에만 풀림)
+    const KEEP = new Set();   // 12/2 리뷰: 체인 형제를 풀 때 ban·아이 동반 막음·다른 must는 그대로 잠가 둠(전엔 같이 풀려 ban한 지점이 들어옴)
+    usedPlaces.delete = id => { usedDelRaw(id); (BRAND[id] || []).forEach(x => { if (!KEEP.has(x)) usedDelRaw(x); }); return true; };   // 11/28 R2: 체인 형제 잠금도 add와 대칭으로 풂   // 11/28 G6: 같은 체인(이치란·유니클로·애니메이트…)은 여행 전체에서 한 곳만 — 한 곳을 쓰면 같은 체인 다른 지점도 '씀'으로
+    banSet.forEach(id => { usedAddRaw(id); KEEP.add(id); });                                       // ban = 어디서도 안 씀
+    if (CK) Object.keys(PL).forEach(id => { if (adultP(PL[id]) && !Object.keys(MUSTD).some(k => MUSTD[k].includes(id))) { usedAddRaw(id); KEEP.add(id); } });   // 11/28 D1 아이 동반: 술집·성인 장소는 어디서도 안 씀(직접 고른 must 제외)
+    Object.keys(MUSTD).forEach(k => MUSTD[k].forEach(id => { usedPlaces.add(id); KEEP.add(id); })); // must = 다른 날·자동 조각이 먼저 쓰지 않게 잡아 둠 (그날에만 풀림)
     let mustQ = [];                                                             // 오늘 아직 못 넣은 must
     const mustWhy = {};
     const ate = { l: false, d: false };
@@ -802,7 +806,7 @@
     }
     function fill(city, slot, date, t, at, until) {
       const lfN = leftNow(at), U = PREFS.length ? unmet() : null;   // 11/28 R2: 후보마다 다시 구하지 않고 한 번만
-      const pool = Object.entries(PL).filter(([id, p]) => p.city === city && !usedPlaces.has(id) && !SEEN.has(id)).map(([id, p]) => [pscore(id, p, slot, at, lfN, U), id, p]).filter(x => x[0] > -50).sort((a, b) => b[0] - a[0]);
+      const pool = (ENT[city] || []).filter(([id, p]) => !usedPlaces.has(id) && !SEEN.has(id)).map(([id, p]) => [pscore(id, p, slot, at, lfN, U), id, p]).filter(x => x[0] > -50).sort((a, b) => b[0] - a[0]);
       for (const [, a, A] of pool.slice(0, 12)) {
         const pair = pool.filter(([, b]) => b !== a && leg(a, b).m <= 15).sort((x, y) => (y[0] - leg(a, y[1]).m / 6) - (x[0] - leg(a, x[1]).m / 6)).slice(0, 4).map(x => x[1]);   // 11/24: 같은 동네 → 15분 안(가까울수록 먼저)
         for (const b of pair.concat([null])) {
@@ -819,7 +823,7 @@
       if (kind === '점심' && t < toMin('11:00')) kind = '브런치';
       if (kind === '점심' || kind === '브런치') ate.l = true; else if (kind === '저녁') ate.d = true;
       const lim = kind === '저녁' ? 1260 : 870;   // 점심 ~14:30 · 저녁 ~21:00 안에 시작
-      let pool = Object.entries(PL).filter(([id, p]) => p.city === city && p.kind === 'restaurant' && !usedPlaces.has(id) && !(AV.raw && isRaw(p.tg)));
+      let pool = (ENT[city] || []).filter(([id, p]) => p.kind === 'restaurant' && !usedPlaces.has(id) && !(AV.raw && isRaw(p.tg)));
       if (SEEN.size) { const fresh = pool.filter(([id]) => !SEEN.has(id)); if (fresh.length) pool = fresh; }   // 11/22 Lv2+: 지난번 간 식당 빼기
       if (AV.queue) { const calm = pool.filter(([id]) => !busyFood(id)); if (calm.length) pool = calm; }   // 줄 서는 맛집 빼기 = 유명한 식당(fame 2 이상) 먼저 거름
       // 11/26 R1: 그날 앞 식당(조각 속 일반 장소 포함) 끝 + 180분 전에는 시작 안 함. 미뤄도 끼니 시간대(lim)를 넘으면 이 끼니는 건너뜀(앞 식당이 그 끼니 구실 — 이름만 끼니로 고침)

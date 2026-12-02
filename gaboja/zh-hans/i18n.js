@@ -166,8 +166,9 @@
   var K = LANGS[L].k, AUTO = window['VZTR_' + K + '_AUTO'] || {}, PLC = window['VZTR_' + K + '_PLACES'] || {}, NMAX = EN ? 20 : 12;   // 화면 이름 = 이 글자 수 넘으면 짧은 이름
   var HAN = /[가-힣]/, D = Object.create(null), PAT = [], PATS = [], PATS2 = [], MAN = window['VZTR_' + K] || {};
   API.raw = function (k) { var v = MAN[k] != null ? MAN[k] : AUTO[k]; if (v == null) { if (HAN.test(k)) API.miss.set(k, (API.miss.get(k) || 0) + 1); return k; } return v; };   // 틀 그대로 찾기(fmt) — 없으면 빠진 목록에
+  var SRC;   // 12/2 리뷰: 합친 사전은 한 번만 만듦(틀마다 다시 만들던 것)
   function load() {
-    var src = Object.assign({}, AUTO, MAN);   // 자동 번역(i18n-<언어>-auto.js) 위에 손 사전(i18n-<언어>.js)이 이김
+    var src = SRC = Object.assign({}, AUTO, MAN);   // 자동 번역(i18n-<언어>-auto.js) 위에 손 사전(i18n-<언어>.js)이 이김
     Object.keys(src).forEach(function (k) {
       if (/\{\w+\}/.test(k) && typeof src[k] === 'function') {   // 틀: '{n}박 {m}일' → /^(\d+)박 (\d+)일$/
         var names = [], re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\w+)\\?\}/g, function (_, n) { names.push(n); return /^[nmd]$/.test(n) ?'(\\d+)' : '(.+?)'; }) + '$');
@@ -176,7 +177,7 @@
     });
   }
   load();
-  PATS.forEach(function (k) { var names = [], src = Object.assign({}, AUTO, MAN), re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\w+)\\?\}/g, function (_, n) { names.push(n); return /^[nmd]$/.test(n) ? '(\\d+)' : '(.+?)'; }) + '$'); PATS2.push([re, names, src[k]]); });   // 문자열 틀 = 마지막에
+  PATS.forEach(function (k) { var names = [], src = SRC, re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\w+)\\?\}/g, function (_, n) { names.push(n); return /^[nmd]$/.test(n) ? '(\\d+)' : '(.+?)'; }) + '$'); PATS2.push([re, names, src[k]]); });   // 문자열 틀 = 마지막에
   /* 장소 이름 → 번역 (gen-data가 있는 화면에서 처음 쓸 때 한 번) */
   var placesDone = false;
   function places() {

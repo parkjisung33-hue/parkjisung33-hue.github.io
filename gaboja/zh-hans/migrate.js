@@ -25,7 +25,7 @@
     var m = location.hash.match(/^#mig=([^&]*)(?:&h=(.*))?$/);
     if (m) {
       var o = JSON.parse(decodeURIComponent(m[1]));
-      for (var k2 in o) if (KEYS.test(k2) && localStorage.getItem(k2) == null) localStorage.setItem(k2, o[k2]);
+      for (var k2 in o) if (KEYS.test(k2) && typeof o[k2] === 'string' && o[k2].length < 700000 && localStorage.getItem(k2) == null) localStorage.setItem(k2, o[k2]);   // 12/2 리뷰: 글자값만
       history.replaceState(null, '', location.pathname + location.search + (m[2] ? '#' + decodeURIComponent(m[2]) : ''));
     }
   } catch (e) {}

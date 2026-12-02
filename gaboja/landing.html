@@ -326,7 +326,8 @@ const layout = () => { LAYERS.length = 0; const grp = wins.querySelector('[data-
   glasses.forEach(g => { const gx = (g.getBoundingClientRect().left - gr.left) / sc;
     g.querySelectorAll('.sky-cl').forEach(el => { const far = el.classList.contains('far'); if (el.dataset.h !== String(H)) { el.innerHTML = CLOUDS(far ? 11 : 29, L, H, far, DK); el.dataset.h = H; } LAYERS.push({ el, gx, L, v: +el.dataset.v }); }); }); };
 const T0 = performance.now();
-const tick = now => { const t = (now - T0) / 1000; LAYERS.forEach(o => { o.el.style.transform = `translateX(${(-((o.gx + t * o.v) % o.L)).toFixed(1)}px)`; }); if (!REDUCED) requestAnimationFrame(tick); };
+const draw = now => { const t = (now - T0) / 1000; LAYERS.forEach(o => { o.el.style.transform = `translateX(${(-((o.gx + t * o.v) % o.L)).toFixed(1)}px)`; }); };
+const tick = now => { draw(now); requestAnimationFrame(tick); };   // 12/2 리뷰: 반복 고리는 하나만(전엔 크기 바뀔 때마다 하나씩 늘어남)
 /* 폰: 열린 채 4초 → 닫힘 1.9초(빛 꺼짐, 이름은 거의 닫혔을 때 사라짐) → 닫힌 채 1.2초 → 다음 성향으로 바꿔 열림(빛은 늦게 차오름)
    11/26 밤: 창 하나. 다 닫혀 가리개가 창 전체를 덮은 동안(빛도 꺼진 뒤)에만 색 이름표·캐릭터 '보이기'를 바꿈 — 새로 그리는 것 없음 */
 function startCycle() { const box = wins.querySelector('.solo'), win = box.querySelector('.win'), gfx = [...win.querySelectorAll('.chw > div')], lbls = [...box.querySelectorAll('.lbl')]; let k = 0;
@@ -350,7 +351,7 @@ const alignLang = () => { const l = document.getElementById('lang'); l.style.rem
 const tx = document.querySelector('.tx');
 const alignText = () => { tx.style.bottom = ''; if (MODE !== 'pc') return; const sc = stage.getBoundingClientRect().width / (stage.offsetWidth || 1) || 1, st = stage.getBoundingClientRect();
   const top = (document.getElementById('lang').getBoundingClientRect().top - st.top) / sc; tx.style.bottom = (900 - top).toFixed(1) + 'px'; };
-const all = () => { if (pick() !== MODE) build(); fit(); fitHl(); alignLang(); alignText(); alignLegal(); layout(); tick(performance.now()); };
+const all = () => { if (pick() !== MODE) build(); fit(); fitHl(); alignLang(); alignText(); alignLegal(); layout(); draw(performance.now()); };
 paintLang(); build(); all(); if (!REDUCED) requestAnimationFrame(tick);
 let rq = 0; addEventListener('resize', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(all); });
 const onScheme = e => { if (QT === 'dark' || QT === 'light' || ST === 'dark' || ST === 'light') return; DK = e.matches; setTheme(DK ? 'dark' : 'light'); build(); all(); };
