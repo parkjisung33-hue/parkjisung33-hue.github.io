@@ -11,31 +11,31 @@
       note: '이름·프로필 사진·고유 ID만 받고, 이메일은 저장 안 해요.', pv: '처리방침', close: '닫기',
       me: '내 계정', via: { kakao: '카카오로 로그인됨', google: 'Google로 로그인됨', mail: '이메일로 로그인됨' }, plans: '내 일정', none: '아직 계정에 붙은 일정이 없어요.', open: '열기', out: '로그아웃', del: '계정 지우기',
       delQ: '계정을 지울까요? 내가 만든 가이드북도 서버에서 지워져요. 되돌릴 수 없어요.', delY: '지우기', delN: '그대로 두기', delOk: '계정을 지웠어요.', outOk: '로그아웃했어요.',
-      okIn: { kakao: '카카오로 로그인했어요', google: 'Google로 로그인했어요', mail: '이메일로 로그인했어요' }, fail: '로그인하지 못했어요. 다시 해 주세요.', claimed: '이 기기 일정 {n}개를 계정에 붙였어요', role: { own: '내가 만듦', edit: '같이 고침' } },
+      okIn: { kakao: '카카오로 로그인했어요', google: 'Google로 로그인했어요', mail: '이메일로 로그인했어요' }, hint: '링크는 15분 동안 한 번만 쓸 수 있어요.', failLink: '링크가 만료됐거나 이미 쓴 링크예요. 새 링크를 받아 주세요.', fail: '로그인하지 못했어요. 다시 해 주세요.', claimed: '이 기기 일정 {n}개를 계정에 붙였어요', role: { own: '내가 만듦', edit: '같이 고침' } },
     en: { ing: 'Sending…', age: 'I’m 14 or older', ageN: 'You must be 14 or older to sign in.', h: 'Sign in', s: 'Plan with your travel buddy, open it anywhere.', k: 'Login with Kakao', g: 'Sign in with Google', or: 'or with email', ph: 'Email address', mg: 'Email me a sign-in link',
       sent: 'Check your inbox and tap the button within 15 minutes.', bad: 'Check your email address.', day: 'Too many emails today. Please sign in with Kakao or Google.', lim: 'Too many links to this address today. Try again tomorrow.', err: 'Couldn’t send. Please try again shortly.',
       note: 'We get your name, photo and an ID only. Emails aren’t stored.', pv: 'Privacy', close: 'Close',
       me: 'My account', via: { kakao: 'Signed in with Kakao', google: 'Signed in with Google', mail: 'Signed in with email' }, plans: 'My trips', none: 'No trips on your account yet.', open: 'Open', out: 'Sign out', del: 'Delete account',
       delQ: 'Delete your account? Guidebooks you made are deleted from our server too. This can’t be undone.', delY: 'Delete', delN: 'Keep it', delOk: 'Account deleted.', outOk: 'Signed out.',
-      okIn: { kakao: 'Signed in with Kakao', google: 'Signed in with Google', mail: 'Signed in with email' }, fail: 'Couldn’t sign you in. Please try again.', claimed: 'Added {n} trips from this device to your account', role: { own: 'Mine', edit: 'Shared' } },
+      okIn: { kakao: 'Signed in with Kakao', google: 'Signed in with Google', mail: 'Signed in with email' }, hint: 'Links work once and expire in 15 minutes.', failLink: 'That link has expired or was already used. Please get a new one.', fail: 'Couldn’t sign you in. Please try again.', claimed: 'Added {n} trips from this device to your account', role: { own: 'Mine', edit: 'Shared' } },
     ja: { ing: '送信中…', age: '14歳以上です', ageN: 'ログインできるのは14歳以上の方のみです。', h: 'ログイン', s: '旅の仲間と旅程を作り、どこでも開けます。', k: 'カカオでログイン', g: 'Google でログイン', or: 'またはメールで', ph: 'メールアドレス', mg: 'ログインリンクを受け取る',
       sent: 'メールを送りました。15分以内にメールのボタンを押してください。', bad: 'メールアドレスをご確認ください。', day: '本日はメールが混み合っています。カカオかGoogleでログインしてください。', lim: 'このアドレスへの送信が本日上限に達しました。明日もう一度お試しください。', err: '送信できませんでした。しばらくしてからもう一度お試しください。',
       note: '名前・プロフィール写真・IDのみ受け取り、メールは保存しません。', pv: 'プライバシー', close: '閉じる',
       me: 'マイアカウント', via: { kakao: 'カカオでログイン中', google: 'Googleでログイン中', mail: 'メールでログイン中' }, plans: 'マイ旅程', none: 'アカウントに登録された旅程はまだありません。', open: '開く', out: 'ログアウト', del: 'アカウントを削除',
       delQ: 'アカウントを削除しますか？作成したガイドブックもサーバーから削除されます。元に戻せません。', delY: '削除する', delN: 'やめる', delOk: 'アカウントを削除しました。', outOk: 'ログアウトしました。',
-      okIn: { kakao: 'カカオでログインしました', google: 'Googleでログインしました', mail: 'メールでログインしました' }, fail: 'ログインできませんでした。もう一度お試しください。', claimed: 'この端末の旅程{n}件をアカウントに登録しました', role: { own: '自分で作成', edit: '共同編集' } },
+      okIn: { kakao: 'カカオでログインしました', google: 'Googleでログインしました', mail: 'メールでログインしました' }, hint: 'リンクは15分間、1回だけ使えます。', failLink: 'リンクの有効期限が切れたか、すでに使われています。新しいリンクを受け取ってください。', fail: 'ログインできませんでした。もう一度お試しください。', claimed: 'この端末の旅程{n}件をアカウントに登録しました', role: { own: '自分で作成', edit: '共同編集' } },
     'zh-hans': { ing: '发送中…', age: '我已年满14岁', ageN: '年满14岁才能登录。', h: '登录', s: '和旅伴一起排行程，随时随地打开。', k: 'Kakao 登录', g: '使用 Google 登录', or: '或用邮箱', ph: '邮箱地址', mg: '发送登录链接',
       sent: '邮件已发送，请在15分钟内点击邮件里的按钮。', bad: '请检查邮箱地址。', day: '今天邮件太多了，请用 Kakao 或 Google 登录。', lim: '今天给这个邮箱发得太多了，请明天再试。', err: '没能发送，请稍后再试。',
       note: '只接收名字、头像和 ID，不保存邮箱。', pv: '隐私政策', close: '关闭',
       me: '我的账号', via: { kakao: '已用 Kakao 登录', google: '已用 Google 登录', mail: '已用邮箱登录' }, plans: '我的行程', none: '账号里还没有行程。', open: '打开', out: '退出登录', del: '删除账号',
       delQ: '要删除账号吗？你创建的指南也会从服务器删除，无法恢复。', delY: '删除', delN: '保留', delOk: '账号已删除。', outOk: '已退出登录。',
-      okIn: { kakao: '已用 Kakao 登录', google: '已用 Google 登录', mail: '已用邮箱登录' }, fail: '没能登录，请再试一次。', claimed: '已把这台设备上的 {n} 个行程加入账号', role: { own: '我创建的', edit: '共同编辑' } },
+      okIn: { kakao: '已用 Kakao 登录', google: '已用 Google 登录', mail: '已用邮箱登录' }, hint: '链接15分钟内有效，只能使用一次。', failLink: '链接已过期或已被使用，请重新获取。', fail: '没能登录，请再试一次。', claimed: '已把这台设备上的 {n} 个行程加入账号', role: { own: '我创建的', edit: '共同编辑' } },
     'zh-hant': { ing: '寄送中…', age: '我已年滿14歲', ageN: '年滿14歲才能登入。', h: '登入', s: '和旅伴一起排行程，隨時隨地打開。', k: 'Kakao 登入', g: '使用 Google 登入', or: '或用電子郵件', ph: '電子郵件地址', mg: '寄送登入連結',
       sent: '信已寄出，請在15分鐘內按下信中的按鈕。', bad: '請確認電子郵件地址。', day: '今天寄信量太多了，請用 Kakao 或 Google 登入。', lim: '今天寄到這個信箱的次數太多了，請明天再試。', err: '沒能寄出，請稍後再試。',
       note: '只接收名字、大頭貼和 ID，不保存電子郵件。', pv: '隱私權政策', close: '關閉',
       me: '我的帳號', via: { kakao: '已用 Kakao 登入', google: '已用 Google 登入', mail: '已用電子郵件登入' }, plans: '我的行程', none: '帳號裡還沒有行程。', open: '開啟', out: '登出', del: '刪除帳號',
       delQ: '要刪除帳號嗎？你建立的指南也會從伺服器刪除，無法復原。', delY: '刪除', delN: '保留', delOk: '帳號已刪除。', outOk: '已登出。',
-      okIn: { kakao: '已用 Kakao 登入', google: '已用 Google 登入', mail: '已用電子郵件登入' }, fail: '沒能登入，請再試一次。', claimed: '已把這台裝置上的 {n} 個行程加入帳號', role: { own: '我建立的', edit: '共同編輯' } } };
+      okIn: { kakao: '已用 Kakao 登入', google: '已用 Google 登入', mail: '已用電子郵件登入' }, hint: '連結15分鐘內有效，只能使用一次。', failLink: '連結已過期或已被使用，請重新取得。', fail: '沒能登入，請再試一次。', claimed: '已把這台裝置上的 {n} 個行程加入帳號', role: { own: '我建立的', edit: '共同編輯' } } };
   const T = () => LS[lg()] || LS.en;
   const KAKAO_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.6c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 5.9l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.3 0 .6.1.9.1 5 0 9-3.2 9-7.2S17 3.6 12 3.6z"/></svg>';
   const G_IC = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -59,7 +59,7 @@ position:fixed;left:50%;bottom:0;z-index:2147482981;width:min(100%,460px);max-he
 .vzash input[type=email]:autofill{box-shadow:inset 0 0 0 60px var(--a-inS);-webkit-text-fill-color:var(--a-ink)}
 .vzash .go{display:block;width:100%;margin-top:8px;height:52px;border:0;border-radius:12px;background:var(--a-sec);color:var(--a-ink);font:700 15px/1 var(--kr,system-ui,sans-serif);cursor:pointer}
 .vzash .go.pri{background:var(--a-btn);color:var(--a-btx)}.vzash .go:disabled{opacity:.5;cursor:default}
-.vzash .msg{margin:10px 0 0;min-height:1.2em;font:500 13px/1.45 var(--kr,system-ui,sans-serif);color:var(--a-err)}.vzash .msg.ok{color:var(--a-sub)}
+.vzash .hint{margin:8px 0 0;font:500 12px/1.4 var(--kr,system-ui,sans-serif);color:var(--a-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vzash .msg{margin:6px 0 0;min-height:1.2em;font:500 13px/1.45 var(--kr,system-ui,sans-serif);color:var(--a-err)}.vzash .msg.ok{color:var(--a-sub)}
 .vzash .note{margin:14px 0 0;font:500 12px/1.5 var(--kr,system-ui,sans-serif);color:var(--a-sub)}.vzash .note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .vzash .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:none;color:var(--a-sub);cursor:pointer;border-radius:50%;font-size:22px;line-height:1}
 .vzash .pl{list-style:none;margin:8px 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -105,7 +105,7 @@ position:fixed;left:50%;bottom:0;z-index:2147482981;width:min(100%,460px);max-he
       <label class="age"><input type="checkbox" id="vzaAge">${L.age}</label>
       <a class="ob k" href="/auth/kakao?next=${nx}">${KAKAO_IC}<span>${L.k}</span></a>
       ${S.g ? `<a class="ob gg" href="/auth/google?next=${nx}">${G_IC}<span>${L.g}</span></a>` : ''}
-      ${S.m ? `<div class="or">${L.or}</div><form id="vzaF" novalidate><input type="email" id="vzaE" autocomplete="email" inputmode="email" placeholder="${L.ph}" aria-label="${L.ph}" maxlength="120"><button type="submit" class="go" id="vzaGo">${L.mg}</button><p class="msg" id="vzaM" aria-live="polite"></p></form>` : ''}
+      ${S.m ? `<div class="or">${L.or}</div><form id="vzaF" novalidate><input type="email" id="vzaE" autocomplete="email" inputmode="email" placeholder="${L.ph}" aria-label="${L.ph}" maxlength="120"><button type="submit" class="go" id="vzaGo">${L.mg}</button><p class="hint">${L.hint}</p><p class="msg" id="vzaM" aria-live="polite"></p></form>` : ''}
       <p class="note">${L.note} <a href="${lg() === 'ko' ? '/privacy' : '/privacy#' + lg()}" target="_blank" rel="noopener">${L.pv}</a></p>`);
     /* 만 14세 미만은 계정을 만들 수 없음(개인정보보호법 22조의2 — 법정대리인 동의 절차를 두지 않음) → 체크해야 로그인 버튼이 움직임 */
     const AG = sh.querySelector('#vzaAge'), obs = [...sh.querySelectorAll('.ob')], need = () => { const ok = AG.checked; obs.forEach(b => b.setAttribute('aria-disabled', String(!ok))); const g = sh.querySelector('#vzaGo'); if (g) g.classList.toggle('need', !ok); };
@@ -152,7 +152,7 @@ position:fixed;left:50%;bottom:0;z-index:2147482981;width:min(100%,460px);max-he
     try { const j = await fetch('/auth/me', { cache: 'no-store' }).then(r => r.json()); S = { on: !!j.on, user: j.user || null, g: j.g || 0, m: j.m || 0 }; } catch (_) {}
     const hm = location.hash.match(/(?:^#|&)login=([a-z-]+)/);
     if (hm) { try { history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/(^#|&)login=[a-z-]+/, '$1').replace(/^#&?$/, '')); } catch (_) {}
-      const L = T(); if (/^fail/.test(hm[1]) || !S.user) setTimeout(() => say(L.fail), 600); else setTimeout(() => say(L.okIn[hm[1]] || L.okIn.mail), 600); }
+      const L = T(); if (/^fail/.test(hm[1]) || !S.user) setTimeout(() => say(hm[1] === 'fail-link' ? L.failLink : L.fail) /* 12/2 링크 1회·15분 안내와 짝 */, 600); else setTimeout(() => say(L.okIn[hm[1]] || L.okIn.mail), 600); }
     if (S.on && S.user) { const n = await claimLocal(); if (n) setTimeout(() => say(T().claimed.replace('{n}', n)), hm ? 2400 : 600); }
     if (S.on && S.user) { try { S.n = (((await fetch('/auth/plans', { cache: 'no-store' }).then(r => r.json())).list) || []).length; } catch (_) {} }   // 메뉴 계정 칸 '내 일정 N개'
     fire(); return S;
