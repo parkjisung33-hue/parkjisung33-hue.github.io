@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2">
 <script>/* 11/26: 기기(브라우저) 시스템 모드를 따름 — 다크 = 밤 객실 · 라이트 = 밝은 객실. ?theme=dark|light = 미리보기 */
 (function () { try { var q = new URLSearchParams(location.search).get('theme'), st = localStorage.getItem('gaboja-theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : st === 'dark' || st === 'light' ? st === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;   /* 12/1: 가이드북에서 고른 모드 우선 */ if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
-<script src="ts.js?v=1" async></script><!-- 11/29 봇 방지(Turnstile) — 출시 알림 신청 요청에만 토큰 -->
+<script src="ts.js?v=2" async></script><!-- 11/29 봇 방지(Turnstile) — 출시 알림 신청 요청에만 토큰 -->
 <!-- 2026-11-25 새 첫 페이지(랜딩) — 시안 10차 확정본(디자인/2026-11-25_VZTR_첫페이지시안/board_v10_src.html)을 그대로 옮김.
      화면 = 설계 크기(PC 1440×900 / 폰 390×844)로 그리고 브라우저 크기에 맞춰 통째로 비율 유지(반응형 등비 스케일).
      버튼: 내 유형 알아보기 → test · 여행 성향들 둘러보기 → types (11/26 밤 깔끔한 주소) · 언어 = i18n.js(영어판 /en/landing.html) -->

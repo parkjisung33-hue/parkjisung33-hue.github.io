@@ -39,7 +39,7 @@ document.addEventListener('scroll', function (e) { var t = e.target === document
 <link rel="stylesheet" href="fonts/google/gf.css?v=1"><!-- 11/24 Inter Tight·Zen Kaku Gothic New 자체 호스팅(구글 서버로 IP 안 감, OFL) -->
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
-<script src="auth.js?v=2" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
+<script src="auth.js?v=3" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
 <script src="i18n-en-auto.js?v=4eff2bec"></script><script src="i18n-en.js?v=4eff2bec"></script><script src="i18n.js?v=4eff2bec"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
@@ -2796,7 +2796,7 @@ function swHours(p) { const o = String(p.oTx || ''); if (!o || /^거리/.test(o)
    사진은 원본 URL로 직접 표시(저장 안 함). 저작자·라이선스는 사진 아래 한 줄. 실패(onerror)하면 다음 단계. ---------- */
 const VZTR_API = 'https://vztr-api.d-chive33-a29.workers.dev';
 const UNL_API = /(^|\.)vztr\.app$/.test(location.hostname) ? '' : VZTR_API;   // 11/30 지도 링크 풀기 = vztr.app에선 같은 주소(이미 열린 연결 · 서버 캐시) · 그 밖(옛 주소·PC 미리보기)은 API 주소   // 11/19 E0: 구글 사진 = 우리 서버(Cloudflare Worker)가 대신 찾음 → 페이지에 사진 키 없음 (server/worker.js)
-(() => { const s = document.createElement('script'); s.src = 'ts.js?v=1'; s.async = true; document.head.appendChild(s); })();   // 11/29 봇 방지(Turnstile) — 저장·메일·신청 요청에만 토큰(ts.js)
+(() => { const s = document.createElement('script'); s.src = 'ts.js?v=2'; s.async = true; document.head.appendChild(s); })();   // 11/29 봇 방지(Turnstile) — 저장·메일·신청 요청에만 토큰(ts.js)
 const GDEV = (() => { try { if (/[?&]dev=1/.test(location.search)) localStorage.setItem('vztr-dev', '1'); if (/[?&]dev=0/.test(location.search)) localStorage.removeItem('vztr-dev'); return localStorage.getItem('vztr-dev') === '1' ? '&dev=1' : ''; } catch (_) { return ''; } })();   // 11/26 작업용 기기(?dev=1 한 번)는 구글 유료 호출 안 함 → 서버가 대신 '없음' 응답
 const PH_KEY_G = () => /^(https:\/\/(www\.)?(larchive\.page|vztr\.app)|https:\/\/vztr-api\.d-chive33-a29\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin), PH_KEY_M = () => window.GABOJA_MAPS_KEY || '';
 // 11/24 오사카관광국 사진(license 'OCTB'): 일본어 외 표기 = '©Osaka Convention & Tourism Bureau' 그대로(관광국 회신 11/24, 한·영 같은 문구)

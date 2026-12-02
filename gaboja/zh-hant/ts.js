@@ -39,7 +39,8 @@
     try {
       var m = ((init && init.method) || (input && input.method) || 'GET').toUpperCase(), u = new URL(typeof input === 'string' ? input : input.url, location.href);
       if (m === 'POST' && PATHS.test(u.pathname) && (HOSTS.test(u.hostname) || u.host === location.host)) {
-        return token().then(function (t) {
+        var pp = pre; pre = null;   // 미리 받아 둔 토큰(warm)이 있으면 그것부터 — 한 번만 쓰고, 4분 넘었으면 새로
+        return (pp ? pp.then(function (x) { return x.t && Date.now() - x.at < 240000 ? x.t : token(); }) : token()).then(function (t) {
           if (!t) return f0(input, init);
           var o = Object.assign({}, init || {}), h = new Headers((init && init.headers) || (input && input.headers) || {});
           h.set('X-TS', t); o.headers = h;
@@ -49,5 +50,8 @@
     } catch (e) {}
     return f0(input, init);
   };
+  /* 12/2 동우님 '메일 보냈어요가 늦게 뜸': 이메일 칸을 누르면(=보낼 뜻이 분명할 때) 확인을 미리 받아 둠 → 버튼 누른 뒤 기다림이 줄어듦 */
+  var pre = null;
+  window.VZTR_TS = { warm: function () { if (!pre) pre = token().then(function (t) { return { t: t, at: Date.now() }; }); } };
   // 미리 불러 두지 않음 — 저장·신청을 실제로 누른 사람만 Cloudflare 확인 스크립트를 받음(처리방침 '봇 방지' 문구 필요)
 })();
