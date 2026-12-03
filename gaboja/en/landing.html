@@ -39,7 +39,7 @@
 <script src="alert.js?v=1"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="legal/flags.js?v=1"></script>
-<script src="i18n.js?v=1215015b"></script>
+<script src="i18n.js?v=97e1d6b6"></script>
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2">
 <script>/* 11/26: 기기(브라우저) 시스템 모드를 따름 — 다크 = 밤 객실 · 라이트 = 밝은 객실. ?theme=dark|light = 미리보기 */
 (function () { try { var q = new URLSearchParams(location.search).get('theme'), st = localStorage.getItem('gaboja-theme'), d = q === 'dark' || q === 'light' ? q === 'dark' : st === 'dark' || st === 'light' ? st === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;   /* 12/1: 가이드북에서 고른 모드 우선 */ if (d) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
@@ -159,7 +159,10 @@ html.ph .win > .halo::after { display: none; }
 .fr .lip { fill: none; stroke: var(--lip); stroke-width: 1.4; }
 .fr .ol { fill: none; stroke: var(--edge); stroke-width: 3; }
 .fr .shg { transform: translateY(calc(var(--sh) * 430px)); transition: transform 1s cubic-bezier(.65,0,.35,1); }
-.solo .win .fr .shg { transition-duration: 1.9s; }
+.solo .win .fr .shg { transition-duration: 1.9s; will-change: transform; }
+/* 12/3 동우님 '다 닫혔을 때·다 열렸을 때 또 글리치' — 원인 = 가리개(SVG .shg) 움직임이 시작·끝나는 순간마다 크롬이 합성 층 3개(320×440 등)를
+   새로 만들고 지우며 창 층을 다시 그림(LayerTree 실측: 경계마다 층 +3/−3). will-change로 가리개 층을 처음부터 끝까지 유지 → 경계 층 변화 0.
+   다시 생기지 않게: tools/qa_landing_layers.py (경계 앞뒤 층 변화 0 · 프레임 튐 0 확인) */
 .fr .shd { fill: var(--shd); } .fr .shl { fill: var(--shd2); }
 .fr .hdl { fill: var(--hdl); } .fr .hdl2 { fill: var(--hdl2); }
 .fr .band { fill: var(--band); } .fr .cap { fill: var(--cap); }
@@ -329,11 +332,13 @@ const tick = now => { draw(now); requestAnimationFrame(tick); };   // 12/2 리�
    11/26 밤: 창 하나. 다 닫혀 가리개가 창 전체를 덮은 동안(빛도 꺼진 뒤)에만 색 이름표·캐릭터 '보이기'를 바꿈 — 새로 그리는 것 없음 */
 function startCycle() { const box = wins.querySelector('.solo'), win = box.querySelector('.win'), gfx = [...win.querySelectorAll('.chw > div')], lbls = [...box.querySelectorAll('.lbl')]; let k = 0;
   if (REDUCED) return;
-  const close = () => { win.classList.add('dim'); win.style.setProperty('--sh', 1.02); setTimeout(() => lbls[k].classList.remove('on'), 1300); cycleT = setTimeout(swap, 3100); };
+  /* 12/3: 바꾸기 = 다 닫히고 0.6초 뒤(닫힌 한가운데), 열기 = 그 0.6초 뒤. 전엔 바꾸고 곧바로(2프레임) 열어서 캐릭터 효과 층이 생기는 순간이 '다 닫힌 끝'과 겹쳤음 */
+  const close = () => { win.classList.add('dim'); win.style.setProperty('--sh', 1.02); setTimeout(() => lbls[k].classList.remove('on'), 1300); cycleT = setTimeout(swap, 2500); };
   const swap = () => { const p = k; k = (k + 1) % SEATS.length;
     win.classList.remove(SEATS[p][3]); win.classList.add(SEATS[k][3]); gfx[p].classList.remove('on'); gfx[k].classList.add('on');
-    if (window.GABOJA_CHAR_PLAY) GABOJA_CHAR_PLAY(gfx[k]);   // 열리기 전에 등장 동작을 미리 끝내 둠(열릴 때 캐릭터는 이미 보임)
-    requestAnimationFrame(() => requestAnimationFrame(() => { win.style.setProperty('--sh', .16); win.classList.remove('dim'); lbls[k].classList.add('on'); cycleT = setTimeout(close, 5900); })); };
+    if (window.GABOJA_CHAR_PLAY) GABOJA_CHAR_PLAY(gfx[k]);   // 열리기 전에 등장 동작을 미리 시작해 둠(열릴 때 캐릭터는 이미 보임)
+    cycleT = setTimeout(open, 600); };
+  const open = () => { win.style.setProperty('--sh', .16); win.classList.remove('dim'); lbls[k].classList.add('on'); cycleT = setTimeout(close, 5900); };
   cycleT = setTimeout(close, 4000); }
 /* 제목 한 줄: 넘치면 글자만 줄임(영어판 넓은 글꼴 대비, 최소 26px) */
 const hl = document.querySelector('.hl');
