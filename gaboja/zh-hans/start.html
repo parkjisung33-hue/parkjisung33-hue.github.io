@@ -40,7 +40,7 @@ document.addEventListener('scroll', function (e) { var t = e.target === document
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="auth.js?v=4" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
-<script src="i18n-zh-hans-auto.js?v=255c0785"></script><script src="i18n-zh-hans.js?v=255c0785"></script><script src="i18n.js?v=255c0785"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-zh-hans-auto.js?v=7006204b"></script><script src="i18n-zh-hans.js?v=7006204b"></script><script src="i18n.js?v=7006204b"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1190,7 +1190,7 @@ html:not([lang="ko"]) .ck2 b { font-size: 0.875rem; letter-spacing: -.03em; }   
 <script src="legal/flags.js?v=1"></script><!-- 11/24 약관 스위치·버전(tools/build_legal.py가 만듦) -->
 <script src="types.js"></script>
 <script src="chars.js?v=fit3"></script>
-<script src="gen-data.js?v=15"></script>
+<script src="gen-data.js?v=16"></script>
 <script src="sgg.js"></script>
 <script src="gen.js?v=24"></script>
 <script>
@@ -2481,7 +2481,7 @@ function rInfo(s) {
             <div class="tms one">${tmField(k, 'dep', f.dep, '출발 시각')}</div><div class="eta" data-eta="${k}"></div></div>`; }).join('')}
             </div></div>` : ride ? `<div class="blk"><div class="sub2">${tr.mode === 'air' ? '비행기' : '열차'} 시각</div><div class="seg" id="fSeg"><button data-f="no" aria-pressed="${tr.flight === 'no'}">아직 안 정했어요</button><button data-f="yes" aria-pressed="${tr.flight === 'yes'}">정했어요</button></div>
           <div class="flbox" id="fBox" ${tr.flight === 'yes' ? '' : 'hidden'}>${['fo', 'fb'].map(k => { const f = tr[k] || {}; return `<div class="flr"><span class="fll">${car ? (k === 'fo' ? '가는 날 · 집 → ' + (tr.day ? '도착지' : '숙소') : '오는 날 · ' + (tr.day ? '도착지' : '숙소') + ' → 집') : k === 'fo' ? '가는 ' + w + ' · ' + nm(ln.from) + ' → ' + nm(ln.to) : '오는 ' + w + ' · ' + nm(ln.to) + ' → ' + nm(ln.from)}</span>
-            ${car ? '' : `<input class="in fno" data-fk="${k}" data-ff="no" data-rt="${tr.mode === 'air' ? 'air' : 'train'}" data-a="${esc(k === 'fo' ? ln.from || '' : ln.to || '')}" data-b="${esc(k === 'fo' ? ln.to || '' : ln.from || '')}" placeholder="${tr.mode === 'air' ? '편명 (예: KE1101)' : '열차 번호 (예: 101)'}" value="${esc(f.no || '')}" autocomplete="off" autocapitalize="characters" maxlength="8">`}
+            ${car ? '' : `<input class="in fno" data-fk="${k}" data-ff="no" data-rt="${tr.mode === 'air' ? 'air' : 'train'}" data-a="${esc(k === 'fo' ? ln.from || '' : ln.to || '')}" data-b="${esc(k === 'fo' ? ln.to || '' : ln.from || '')}" placeholder="${tr.mode === 'air' ? '편명 (예: KE1811)' : '열차 번호 (예: 101)'}" value="${esc(f.no || '')}" autocomplete="off" autocapitalize="characters" maxlength="8">`}
             <div class="tms">${tmField(k, 'dep', f.dep, '출발 시각')}${tmField(k, 'arr', f.arr, '도착 시각')}</div></div>`; }).join('')}
             </div><div class="note fnNote">${ICON.info}<span>${tr.mode === 'air' ? '편명을' : '열차 번호를'} 넣으면 시각이 채워져요</span></div><div class="note" id="blHint" hidden>${ICON.info}<span>모르면 비워 두세요 · 나중에 앱에서 넣어도 돼요</span></div></div>` : ''}`;
       $('#rgBack').onclick = () => { if (S.editing) go('home'); else back(); };
