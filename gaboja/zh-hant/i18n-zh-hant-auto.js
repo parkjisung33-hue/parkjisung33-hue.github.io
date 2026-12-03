@@ -120,6 +120,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "#월 #일 금 – #일 일": "#月#日 週五 – #日 週日",
 "#월 #일 토요일 · #:#": "#月#日 週六 · #:#",
 "#월엔 #시 반부터 #시, #월부터 #시 반까지": "#月#點半到#點，#月起到#點半",
+"#인사시미": "生魚片#人份",
 "#일": "第#天",
 "#일 · #월 #일 금 – #일 월": "#天 · #月#日 週五 – #日 週一",
 "#일 · #월 #일 금 – #일 일": "#天 · #月#日 週五 – #日 週日",
@@ -147,9 +148,11 @@ window.VZTR_ZH_HANT_AUTO = {
 "(금) 출발로 가정": "假設週五出發",
 "(기본값)": "（預設）",
 "(다음 날)": "（隔天）",
+"(대략)": "（大約）",
 "(으)로": "前往",
 "(차 기준, 추정)": "（以開車估算）",
 "(추정)": "(估算)",
+") 뒤에 나와요": ") 之後才出來",
 ") 밖": ")外",
 ") 전": ") 前",
 "**골목 상점가** 한 바퀴": "逛一圈**巷弄商店街**",
@@ -621,6 +624,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "@의 잡화점": "@雜貨店",
 "@이 보이는 잔디 정원": "能看到@的草坪庭園",
 "@점": "@店",
+"@커피": "@咖啡",
 "AI 퍼스널컬러 체험관": "AI個人色彩體驗館",
 "ASICS, ASICS Tiger, 러닝 서비스": "ASICS、ASICS Tiger、跑步服務",
 "ASICS·ASICS Tiger·Haglöfs를 한곳에서 파는 일본 최대 규모 플래그십이다": "日本規模最大的旗艦店，ASICS·ASICS Tiger·Haglöfs 同店販售",
@@ -741,6 +745,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "VZTR 여행 유형": "VZTR 旅行類型",
 "VZTR로 만든 여행 일정": "用VZTR做的旅行行程",
 "VZTR로 만든 일정 · 만든 날": "用VZTR做的行程 · 製作日",
+"Wow치즈크레이프": "Wow起司可麗餅",
 "YG 공식 굿즈 공간": "YG 官方周邊空間",
 "[선택] 여행 소식·혜택 메일 받기": "[選填] 接收旅行資訊·優惠電子郵件",
 "[필수] 개인정보 수집·이용 동의": "[必填] 同意蒐集·使用個人資料",
@@ -908,6 +913,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "가레산스이 정원": "枯山水庭園",
 "가로수길 따라 브랜드 플래그십이 늘어서 있어요": "林蔭大道沿線排列著各品牌旗艦店",
 "가루 떨어지면 닫는 아카시야키": "麵粉賣完就打烊的明石燒",
+"가리비 관자새우": "扇貝干貝蝦",
 "가리비·키조개 구이": "烤扇貝·烤江珧貝",
 "가마구이 차슈": "窯烤叉燒",
 "가마메시": "釜飯",
@@ -983,6 +989,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "가정식 백반집": "家常菜飯館",
 "가족 (아이 포함)": "家人（含小孩）",
 "가족 (어른만)": "家人(僅成人)",
+"가치 먼저 빼기": "先跳過Gachi",
 "간 곳": "去過",
 "간고지와 아와": "元興寺和AWA",
 "간고지와 에도가와 저녁": "元興寺·Edogawa晚餐",
@@ -1346,6 +1353,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "계절 파르페·커피": "當季芭菲·咖啡",
 "계절마다 달라지는 산 풍경 속을 걸어요": "走進隨季節變化的山景",
 "계절온반 한 상 식당": "當季湯飯套餐店",
+"계절의 화과자": "當季和菓子",
 "계획": "計畫",
 "계획 vs 즉흥": "計畫 vs 隨性",
 "계획 vs 즉흥 · 큰 틀만 짜고 나머지는 그때그때": "計畫 vs 隨性 · 只定大方向，其餘隨機應變",
@@ -1418,6 +1426,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "고성": "固城",
 "고소동 천사벽화마을과 친구네 분식": "高所洞天使壁畫村與Chinguune Bunsik",
 "고소동 천사벽화마을과 카페여수에서": "高所洞天使壁畫村與Cafe Yeosu-eseo",
+"고소하고 짭조름한 베이컨": "香濃微鹹的培根",
 "고속버스": "客運",
 "고속버스 · {x} → {y}": "客運 · {x} → {y}",
 "고쇼초 골목 빈티지숍": "Goshocho巷弄古著",
@@ -1441,6 +1450,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "고정된 일정이에요 · 옮기거나 삭제할 수 없어요": "這是固定行程 · 不能移動或刪除",
 "고조 뒷골목 동네 센토": "五條後巷的社區錢湯",
 "고지라·애니 굿즈 복합점": "哥吉拉·動漫周邊綜合店",
+"고집!": "堅持!",
 "고착야 JAM 교토 산조점": "古著屋JAM 京都三條店",
 "고착야 지안": "GIAN古著",
 "고택 54채": "54棟古宅",
@@ -1704,6 +1714,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "구절초 고분 언덕": "野菊古墳丘",
 "구절판·떡갈비 코스": "九節板·碎肉排套餐",
 "구제 옷·중고 레코드": "古著·二手唱片",
+"구제·빈티지 옷 가게": "二手・復古服飾店",
 "구좌": "舊左",
 "구좌 제주 숲 산책": "舊左森林散步",
 "구좌·함덕": "舊左·咸德",
@@ -1833,6 +1844,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "기게이텐 불상": "伎藝天佛像",
 "기념관·시비 공원": "紀念館·詩碑公園",
 "기념품 찾고 간식 먹으며 걷기 좋은 거리예요": "適合邊逛伴手禮邊吃小吃的街",
+"기념품·소품 가게": "紀念品・小物店",
 "기념품은 역 안에서": "紀念品在車站裡買",
 "기다려서라도 최고의 풍경을 보여 줘요": "寧願等，也要帶你看最美的風景",
 "기다린다.": "等著。",
@@ -1970,6 +1982,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "김해공항 도착": "抵達金海機場",
 "김해국제공항": "金海國際機場",
 "깊게 볶은 모리노시즈쿠": "深焙「森之滴」",
+"까르니따스 타코": "卡尼塔斯塔可",
 "까지 도착 · 출발": "前抵達 · 出發",
 "까지 도착 · 출발 #시간 전": "前抵達 · 出發前#小時",
 "까지 시간 계산": "的時間計算",
@@ -1977,6 +1990,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "까치복 지리": "河豚清湯",
 "까치복 지리·복국 전문점": "河豚清湯·河豚湯專賣店",
 "까치복 코스": "河豚套餐",
+"깻잎 뇨끼": "紫蘇葉義式麻糬",
 "꼬리곰탕·도가니탕": "牛尾湯·牛膝筋湯",
 "꼬리곰탕·도가니탕 전문점": "牛尾湯·牛膝筋湯專賣店",
 "꼭 가 볼 곳은 하나도 안 놓침. 오픈 시간까지 계산": "絕不錯過任何必去的地方，連開門時間都算好",
@@ -1993,6 +2007,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "꽃게 요리집": "梭子蟹料理",
 "꽃게·모듬회": "蟹·綜合刺身",
 "꽃게·활어회 어시장": "梭子蟹·活魚市場",
+"꽃새우": "花蝦",
 "꽃집 겸 커피·티 셀렉트 카페": "花店兼咖啡·茶選物店",
 "꽃피는 4월 밀익는 5월": "Kkot Pineun 4-wol Mil Ikneun 5-wol",
 "꾹 눌러 끌면 순서 이동": "長按拖曳調整順序",
@@ -2011,6 +2026,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "끼니 시간대 밖 식당": "非用餐時段的餐廳",
 "끼니마다 1·2·3순위 맛집이 있어요": "每餐都有口袋名單1、2、3",
 "끼니별 예약 + 사이 동선 연결": "每餐預約 + 銜接中間動線",
+"나가사끼짬뽕탕": "長崎什錦麵湯",
 "나가타 혼쇼켄 산노미야": "Nagata Honshoken 三宮",
 "나가타식 보캇케 철판 요리": "長田風Bokkake鐵板料理",
 "나가하마 어시장 안 식당": "長濱魚市場裡的食堂",
@@ -2274,6 +2290,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "녹차 티라미수": "抹茶提拉米蘇",
 "녹차 티라미수·뎃치 양갱": "抹茶提拉米蘇·丁稚羊羹",
 "녹차밭과 곶자왈 숲을 보며 차를 즐겨요": "看著茶園和Gotjawal森林品茶",
+"논알콜칵테일": "無酒精雞尾酒",
 "놀랍게도 대부분 잘 도착해요": "神奇的是，大部分都走得到",
 "농후 츠케멘": "濃厚沾麵",
 "높은 데만 보이면 일단 올라가요": "看到高的地方就先爬上去",
@@ -2473,6 +2490,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "다른 데 가 보자는 말은 못 들은 척해요": "「換一家吧」直接裝沒聽到",
 "다른 식당으로 바로": "直接換一家餐廳",
 "다른 앱으로 공유": "分享到其他 App",
+"다른 열차 막차 확인": "確認其他列車末班車",
 "다른 일정은 늦어도 조식은 안 늦어요": "其他行程會遲到，早餐不會",
 "다른 폰에서도 열기": "在其他手機上開啟",
 "다리 달린 그릇에 담긴 수제 푸딩이 명물이에요": "招牌是盛在高腳杯裡的手工布丁",
@@ -2525,6 +2543,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "다자이후": "太宰府",
 "다자이후 덴만구와 참배길": "太宰府天滿宮和參拜道",
 "다자이후 아침 스타벅스와 덴만구": "太宰府早晨星巴克和天滿宮",
+"다찌 #인": "Dajji #人份",
 "다카나와 게이트웨이와 MoN": "高輪Gateway和MoN",
 "다카나와 게이트웨이와 MoN 먼저 빼기": "先跳過高輪Gateway和MoN",
 "다카나와 쇼핑·식당가": "高輪購物·餐飲街",
@@ -2585,6 +2604,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "닭한마리칼국수, 10시부터 22시": "一隻雞刀削麵，10:00–22:00",
 "닭한마리칼국수집": "一隻雞刀削麵店",
 "답하다 보면 내 여행이 보여요.": "答幾道題，就能看見你的旅行。",
+"당고커피": "丸子咖啡",
 "당일치기": "一日遊",
 "당일치기 —": "一日遊 —",
 "당일치기 — 동네 산책": "一日遊 — 逛逛街區",
@@ -2615,6 +2635,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "대구국제공항": "大邱國際機場",
 "대구근대역사관과 상주식당": "大邱近代歷史館和尚州食堂",
 "대기 #시간 넘으면 패스": "排隊超過#小時就放棄",
+"대기중": "等候中",
 "대나무 껍질에 넣은 뎃치 양갱, 말차 티라미수": "竹皮包的丁稚羊羹、抹茶提拉米蘇",
 "대나무 숙성 삼겹살집": "竹子熟成五花肉店",
 "대나무 오솔길": "竹林小徑",
@@ -2648,6 +2669,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "대체공휴일(제헌절)": "補假（制憲節）",
 "대체공휴일(한글날)": "補假（韓文日）",
 "대체휴일": "補休",
+"대추 크림 커피": "紅棗奶油咖啡",
 "대통령 특제 조림": "大統領特製燉煮",
 "대포항": "大浦港",
 "대포항 대신 조용한 항구": "不去大浦，去安靜港口",
@@ -2780,6 +2802,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "도톤보리 야경 거리": "道頓堀夜景街",
 "도톤보리 크루즈와 밤 골목": "道頓堀遊船和夜間巷弄",
 "도후쿠지 다리와 정원": "東福寺橋和庭園",
+"독립 서점": "獨立書店",
 "독립운동 기념비 공원": "獨立運動紀念碑公園",
 "독일 요리와 글뤼바인을 맛볼 수 있어요": "能嚐到德國料理和熱紅酒",
 "독일식 빵 베이커리 카페": "德式麵包烘焙咖啡廳",
@@ -2988,12 +3011,15 @@ window.VZTR_ZH_HANT_AUTO = {
 "디자이너 셀렉트": "設計師精選",
 "디자이너·서브컬처 집합 쇼핑몰": "設計師·次文化聚集的商場",
 "디자이너즈 중고": "設計師二手",
+"디자인 문구점": "設計文具店",
 "디저트": "甜點",
 "디저트 가게나 스파": "甜點店或SPA",
 "디저트 배는 늘 따로 있어요": "甜點永遠有另一個胃",
+"디저트 케이크류": "甜點蛋糕類",
 "디저트카페": "甜點咖啡廳",
 "디젤 플래그십, 카르티에·불가리·펜디 부티크 입점(2026 여름~가을 순차)": "Diesel旗艦店，卡地亞·寶格麗·芬迪精品店進駐（2026年夏秋陸續開幕）",
 "디젤 플래그십·카르티에·불가리·펜디·라리크": "Diesel·卡地亞·寶格麗·芬迪·Lalique",
+"디지 먼저 빼기": "先跳過Dizzy",
 "디퓨저·향수 4층 플래그십": "4樓擴香·香水旗艦店",
 "딤섬·쌀국수": "點心·河粉",
 "딥커피": "Deep Coffee",
@@ -3002,6 +3028,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "따뜻한 방이 최고인 분이시군요?": "你是溫暖房間至上的人吧？",
 "딱 하나만 고른다면요?": "只能選一個的話？",
 "딸기 케이크": "草莓蛋糕",
+"딸기모찌 #조각": "草莓麻糬 #塊",
 "떠나는 날": "離開當天",
 "떠올려 보면 제일 많을 것 같은 사진은요?": "回想一下，最多的會是哪種照片？",
 "떡 만들기 체험이 있는 박물관": "可體驗製作年糕的博物館",
@@ -3517,6 +3544,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "라인의 집과 카페 프로인드리브": "萊茵之館和咖啡廳 Freundlieb",
 "라일락과 느릅나무": "丁香與榆樹",
 "라임파이·휘낭시에 카페": "萊姆派·費南雪咖啡廳",
+"라자냐": "千層麵",
 "라자장면": "辣炸醬麵",
 "랍스터롤": "龍蝦卷",
 "랍스터롤·브런치 카페": "龍蝦卷·早午餐咖啡廳",
@@ -3526,6 +3554,8 @@ window.VZTR_ZH_HANT_AUTO = {
 "램 징기스칸·램 촙 전문점": "羔羊烤肉·羊排專賣店",
 "램 징기스칸·생맥주 홀": "羔羊烤肉·生啤酒廳",
 "럭셔리 브랜드·모리 미술관": "精品名牌·森美術館",
+"럭희 먼저 빼기": "先跳過Reokhui",
+"런던포그": "倫敦霧",
 "런치하나정식·초밥": "Hana定食·壽司",
 "레귤러 구제": "一般古著",
 "레귤러 구제·기모노": "一般古著·和服",
@@ -3563,6 +3593,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "로컬과 핫플, 어느 쪽에 가까운지": "在地還是熱門，你更偏向哪邊",
 "로쿠린샤 츠케멘 등": "六厘舍沾麵等",
 "로프웨이로 오르는 허브 정원": "搭纜車上山的香草園",
+"론트커피": "Ront Coffee",
 "롯데월드타워 79층 라운지": "樂天世界塔79樓酒廊",
 "롯데월드타워 서울스카이": "樂天世界塔 Seoul Sky",
 "롯데월드타워 전망대": "樂天世界塔觀景台",
@@ -3591,6 +3622,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "리스트 체크 표시가 쌓임": "清單上的勾越來越多",
 "리움미술관": "三星美術館",
 "리움미술관과 이태원 커피": "三星美術館和梨泰院咖啡",
+"리코타치즈샐러드": "瑞可達起司沙拉",
 "립 300색 벽, 롬앤 첫 매장": "rom&nd首店·300色唇膏牆",
 "링크 복사": "複製連結",
 "링크를 복사했어요 · 위챗에 붙여 넣어 보내 주세요": "連結已複製 · 到微信貼上傳送",
@@ -3641,7 +3673,9 @@ window.VZTR_ZH_HANT_AUTO = {
 "막걸리·해산물 술집": "馬格利酒·海鮮酒館",
 "막국수·가오리회무침": "蕎麥涼麵·辣拌魟魚",
 "막다른 골목도 일단 끝까지 가 봐요": "死巷也要先走到底再說",
+"막차(": "末班車(",
 "막창": "大腸",
+"막창튀김": "炸牛腸",
 "막히면 지도부터 켜서 근처에서 길을 열어요": "遇到阻礙先打開地圖，在附近找條路",
 "만 14세 이상이에요": "我已滿14歲",
 "만 14세 이상입니다": "本人已滿14歲",
@@ -4001,7 +4035,9 @@ window.VZTR_ZH_HANT_AUTO = {
 "모드·디자이너": "時裝·設計師",
 "모든 메뉴가 #,#원 이하라 부담 없어요": "所有餐點#,#韓元以內，沒壓力",
 "모든 메뉴가 9,000원 이하라 부담 없어요": "所有餐點9,000韓元以內，沒壓力",
+"모듬 과일 플레이트": "什錦水果盤",
 "모듬 초밥 전문점": "綜合壽司專門店",
+"모듬사시미": "什錦生魚片",
 "모듬생선구이": "綜合烤魚",
 "모래사장 조형물과 포토존을 즐겨요": "逛沙灘雕塑和拍照點",
 "모래사장에서 레인보 브리지가 바라보여요": "在沙灘上能看到彩虹大橋",
@@ -4090,6 +4126,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "무지 최대급 플래그십": "MUJI最大旗艦店",
 "무지 텐진 다이묘와 파르코": "MUJI 天神大名和 PARCO",
 "무지 텐진 다이묘와 파르코 먼저 빼기": "先跳過MUJI 天神大名和 PARCO",
+"무지개 극락": "彩虹極樂",
 "무지개 수문 7개": "7座彩虹水門",
 "무지개빛 음악분수": "彩虹音樂噴泉",
 "무첨가 바훈우니동": "無添加馬糞海膽丼",
@@ -4099,6 +4136,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "문 여는 시간부터 일정이 시작돼요": "行程從開門那一刻開始",
 "문 여는 시간에 맞춰 **쇼핑** 시작": "一開門就開始**購物**",
 "문 열 때 맞춰 도착": "開門時抵達",
+"문구·디자인 소품점": "文具・設計小物店",
 "문어 숙회 삼합": "熟章魚三合",
 "문어 요리·타코야키 전문점": "章魚料理·章魚燒專賣店",
 "문어가 튀어나온 타코야키가 이 집 명물이에요": "章魚腳探出頭的章魚燒是招牌",
@@ -4202,6 +4240,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "바다 가까운 역": "離海最近的車站",
 "바다 루프탑 카페": "海邊屋頂咖啡廳",
 "바다 보며 라면 먹고 골목을 걸을 수 있어요": "可以看著海吃拉麵，再逛逛巷弄",
+"바다 보이는 동네 서점": "看得見海的社區書店",
 "바다 보이는 로스터리": "海景咖啡烘焙坊",
 "바다 보이는 문화마을": "海景文化村",
 "바다 보이는 예술공원": "海景藝術公園",
@@ -4313,6 +4352,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "밴드 T·영화·애니 티셔츠, 캐주얼 스트리트": "樂團T·電影·動漫T恤，休閒街頭風",
 "뱌쿠고지와 시가 나오야 구거": "白毫寺和志賀直哉舊居",
 "버드나무 샘플러": "Willow Sampler",
+"버번위스키 하이볼": "波本威士忌高球",
 "버섯 샤브샤브": "蘑菇涮涮鍋",
 "버스": "公車",
 "버스 #·#·#·#·#·# 타는 곳으로": "前往#·#·#·#·#·#路公車乘車處",
@@ -4326,6 +4366,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "버스킹 거리": "街頭表演街",
 "번 고르면 끝": "次選完",
 "번만 고르면 나와": "次選擇就出結果",
+"범굴 먼저 빼기": "先跳過Beomgul",
 "범선형 관광선 오사카만 크루즈": "大阪灣帆船遊輪",
 "범선형 관광선으로 오사카 베이 유람": "搭帆船遊輪遊覽大阪灣",
 "벚꽃 명소": "賞櫻名所",
@@ -4399,6 +4440,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "보캇케 마제소바 집": "Bokkake拌麵店",
 "보캇케 야키소바, 보캇케": "Bokkake炒麵，牛筋",
 "보캇케 야키소바·소바메시": "Bokkake炒麵·炒麵飯",
+"보트 카페라떼": "船形拿鐵",
 "보트하우스 오호리 파크 #층 식당": "大濠公園 Boathouse #樓餐廳",
 "보트하우스 호트케이크": "船屋鬆餅",
 "복고 이자카야 거리": "復古居酒屋街",
@@ -4520,6 +4562,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "부산항대교가 탁 트여 보이는 옥상이에요": "可以一覽釜山港大橋的屋頂",
 "부산현대미술관": "釜山現代美術館",
 "부속 많은 순대국": "料多血腸湯飯",
+"부엔 먼저 빼기": "先跳過Buen",
 "부전": "釜田",
 "부전역": "釜田站",
 "부지깽이 저녁과 용두암": "Bujikkaengi 晚餐與龍頭岩",
@@ -4583,6 +4626,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "붐비는 관광지": "擁擠的景點",
 "붐비면 더 걸려요": "人多會更久",
 "붓가케 우동": "淋醬烏龍麵",
+"붓다 먼저 빼기": "先跳過Butda",
 "뷰 맛집 감상가": "賞景鑑賞家",
 "뷰 좋은 방·푹신한 침대": "景觀房·柔軟的床",
 "뷰 좋은 방과 푹신한 침대가 여행의 컨디션을 만들어요": "景觀好的房間和柔軟的床，決定了旅行的狀態",
@@ -4604,6 +4648,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "브레이크 타임도 일정에 들어가 있어요": "連餐廳休息時段都排進行程",
 "브루어리 1876": "Brewery 1876",
 "브루어리 1876 (팩토리 렌가관 펍)": "Brewery 1876（工廠紅磚館酒吧）",
+"브루잉 커피": "手沖咖啡",
 "블랙핑크 뮤비 한복 만든 곳": "BLACKPINK MV 韓服的製作店",
 "블랙핑크 제니 추천 감자빵": "BLACKPINK Jennie 推薦的馬鈴薯麵包",
 "블랙핑크 지수·로제 도자기": "BLACKPINK Jisoo·Rosé 的陶瓷",
@@ -4716,6 +4761,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "사료 츠지리 주문 마감 #:#": "茶寮都路里 最後點餐#:#",
 "사슴우리가 있는 생태숲과 습지생태원이 한곳에 있어요": "一處有鹿圈的生態森林和濕地生態園",
 "사슴이 노니는 큰 공원": "小鹿漫步的大公園",
+"사시미 모리아와세": "生魚片拼盤",
 "사워도우 베이커리": "酸種麵包烘焙坊",
 "사워도우 베이커리 카페": "酸種麵包烘焙咖啡廳",
 "사이": "之間",
@@ -4881,6 +4927,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "새벽 출발 · 대중교통은 첫차 전일 수 있어요 · 차·택시 기준": "清晨出發 · 大眾運輸可能還沒到首班車 · 以自駕·計程車為準",
 "새벽까지 하는 다이묘 우동 선술집": "開到凌晨的大名烏龍麵立飲酒館",
 "새별오름과 홀츠 애월": "Saebyeol 岳與 Holtz 涯月",
+"새우 바질 크림파스타": "蝦仁羅勒奶油義大利麵",
 "새우 스프 수프카레": "蝦湯風味湯咖哩",
 "새우 육수 수프카레 전문점": "蝦湯底湯咖哩專賣店",
 "새우 튀김 텐동 맛집": "炸蝦天丼名店",
@@ -4916,6 +4963,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "생선튀김·칼만두": "炸魚·刀切水餃",
 "생크림 딸기케이크": "鮮奶油草莓蛋糕",
 "생태숲 사슴우리": "生態森林鹿圈",
+"생태탕": "鮮明太魚湯",
 "생활 정보": "生活資訊",
 "생활 정보 #": "生活資訊#",
 "생활밀착형 시장": "社區市場",
@@ -4925,6 +4973,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "생후 35일 영계": "生後35天小雞",
 "샤오롱바오·딤섬": "小籠包·點心",
 "샷 말차 라떼·바나나 브륄레 콜드미수": "抹茶拿鐵加濃縮·香蕉布蕾冰提拉米蘇",
+"샷타 먼저 빼기": "先跳過Shatta",
 "서구": "西區",
 "서귀포": "西歸浦",
 "서귀포 대표 상설시장": "西歸浦代表性常設市場",
@@ -5155,6 +5204,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "센소지와 스미다 강변": "淺草寺與隅田川畔",
 "센텔라 앰플 그 브랜드 본점": "積雪草安瓶品牌總店",
 "센토 한 번, 대중주점 한 잔": "泡一次錢湯，喝一杯大眾酒場",
+"셜터화이트/셜터블랙": "Shelter White/Shelter Black",
 "소 힘줄 도테야키": "牛筋土手燒",
 "소 힘줄 도테야키 대중주점": "牛筋土手燒大眾酒館",
 "소갈비 맑은 해장국": "牛排骨清湯醒酒湯",
@@ -5197,6 +5247,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "소품 가게는 그냥 못 지나쳐요": "經過雜貨店就走不動",
 "소품 쇼핑": "小物購物",
 "소품 천천히 구경": "慢慢逛小物",
+"소품·잡화 가게": "小物雜貨店",
 "소품샵 헌터": "小物店獵人",
 "소프트아이스크림 가게": "霜淇淋店",
 "소프트아이스크림 카페": "霜淇淋咖啡廳",
@@ -5438,6 +5489,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "스즈란도리의 석구 제분 수타 소바집": "鈴蘭通上石臼磨粉的手打蕎麥麵店",
 "스지 네기야키": "牛筋蔥燒",
 "스카이 엣지 유리 코너": "SKY EDGE玻璃角",
+"스카이라이너": "Skyliner",
 "스쿠버 다이빙 명소": "潛水勝地",
 "스쿠버 다이빙 명소로 알려진 해변이에요": "以潛水勝地聞名的海灘",
 "스크램블 교차로 사진": "澀谷十字路口打卡",
@@ -5554,6 +5606,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "시스템": "系統",
 "시외버스": "客運",
 "시외버스 · {x} → {y}": "客運 · {x} → {y}",
+"시요 먼저 빼기": "先跳過Siyo",
 "시인 이상화 고택": "詩人李相和故居",
 "시인이 살던 당시 모습으로 꾸민 한옥이에요": "依詩人在世時模樣佈置的韓屋",
 "시작": "開始",
@@ -5663,9 +5716,11 @@ window.VZTR_ZH_HANT_AUTO = {
 "실내 정원 사운즈 포레스트": "室內花園 Sounds Forest",
 "실내 코스로 그대로": "照原樣走室內路線",
 "실내 코스로 바꿔도 하루가 그대로 굴러가요": "換成室內路線，一天也能照常過",
+"실내포장마차": "室內布帳馬車",
 "실물 크기 건담 서 있는 쇼핑몰": "立著實物大鋼彈的購物中心",
 "실패 없는 가게를 꼭 알고 있어요": "口袋裡一定有不踩雷的店",
 "실향민 가옥 전시": "失鄉民故居展",
+"심야버스(N#·N# 등)·택시": "深夜巴士(N#·N#等)·計程車",
 "십자가 숲길 성지": "十字架林道聖地",
 "싯포쿠 우동·노펜": "卓袱麵·のっぺ",
 "싯포쿠 우동·소바 노포": "卓袱麵·蕎麥麵老店",
@@ -5746,6 +5801,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "아이스·파르페 카페": "冰淇淋·芭菲咖啡廳",
 "아이스샌드·파르페 찻집": "冰淇淋夾心·芭菲茶屋",
 "아이스샌드·한정 쇼트케이크": "冰淇淋夾心·限定奶油蛋糕",
+"아이스티": "冰茶",
 "아이폰·아이패드": "iPhone·iPad",
 "아이하시": "Aihashi",
 "아이하시 (수제젓가락공예)": "Aihashi（手工筷子工藝）",
@@ -5852,6 +5908,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "애월": "涯月",
 "애월·한림": "涯月·翰林",
 "애틋 #:# 문 열 때 맞춰 도착": "Aeteut #:# 開門時抵達",
+"애플망고빙수": "蘋果芒果冰",
 "애플파이·카르보나라": "蘋果派·培根蛋麵",
 "앤티크 가구와 피아노 음악 속에서 마셔요": "在古董家具與鋼琴樂聲中喝杯咖啡",
 "앤티크 인테리어로 꾸민 레트로한 분위기예요": "古董內裝打造的復古氛圍",
@@ -5999,16 +6056,19 @@ window.VZTR_ZH_HANT_AUTO = {
 "언제": "何時",
 "언제 가세요?": "何時去？",
 "얼굴 모양 빵·타코센 버거": "臉型麵包·章魚仙貝漢堡",
+"얼그레이": "伯爵茶",
 "얼마나": "多久",
 "얼마나 · 어떻게": "多久 · 怎麼去",
 "얼큰이냉면, 화요일 휴무": "辣冷麵，週二公休",
 "엄용백 돼지국밥": "Eom Yong-baek豬肉湯飯",
 "없으면 대략": "沒有就大概",
+"없으면 택시": "沒有的話搭計程車",
 "없음": "無",
 "에 넣어 주세요": "請放入",
 "에 맞는 곳 고르기": "選擇適合的地方",
 "에 맞는 곳부터 골라요": "先挑適合的地方",
 "에 옮겨 주세요": "請移到",
+"에그타르트": "蛋塔",
 "에도 말기 마치야의 안쪽까지 들어가 봐요": "可走進江戶末期町家的深處",
 "에도 말기 상가의 젓가락 프렌": "江戶末期商家裡的筷子法餐",
 "에도 시대부터 벚꽃 명소, 스카이트리가 보여요": "江戶時代起的賞櫻名所，還能看到晴空塔",
@@ -6080,6 +6140,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "여수 아쿠아리움": "麗水水族館",
 "여수 전망 공원": "麗水觀景公園",
 "여수 해상 케이블카": "麗水海上纜車",
+"여수밤바다": "麗水夜海",
 "여수시 시티투어 낮코스": "麗水市城市觀光日間線",
 "여수시 시티투어 낮코스 타는 곳으로": "前往麗水市城市觀光日間線上車處",
 "여수엑스포": "麗水世博",
@@ -6307,6 +6368,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "오가와 지헤 설계 임천회유식 정원": "小川治兵衛設計的池泉回遊式庭園",
 "오골계 삼계탕·옻계탕": "烏骨雞蔘雞湯·漆雞湯",
 "오골삼계탕·옻닭": "烏骨蔘雞湯·漆雞",
+"오꼬노미야끼": "大阪燒",
 "오는": "回程",
 "오는 날": "回程日",
 "오는 비행기 시각 미입력": "未填寫回程航班時間",
@@ -6434,6 +6496,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "오징어 먹통찜": "蒸魷魚墨囊",
 "오징어 먹통찜·오징어회": "蒸魷魚墨囊·生魷魚片",
 "오징어 소멘·니기리 極": "魷魚素麵·握壽司極",
+"오징어골뱅이쫄면": "魷魚海螺拌麵",
 "오징어잡이 항구 옆 시장에서 수산물을 사요": "在魷魚漁港旁的市場買海鮮",
 "오징어회·먹통찜 전문점": "生魷魚片·蒸墨囊專賣店",
 "오층탑": "五重塔",
@@ -6529,6 +6592,8 @@ window.VZTR_ZH_HANT_AUTO = {
 "와나카 영업시간은 전날 전화로 확인": "Wanaka營業時間前一天電話確認",
 "와나카 영업시간이 자료마다 달라요 · 전날 전화로 확인": "Wanaka 各來源的營業時間不一致 · 前一天電話確認",
 "와이어 공장 개조": "鐵絲工廠改造",
+"와인": "葡萄酒",
+"와인바": "葡萄酒吧",
 "와카도리 반마리 튀김": "若雞半隻炸雞",
 "와카쿠사산과 @ 지붕이 정원 배경이 돼요": "若草山與@屋頂成了庭園的背景",
 "와카쿠사산과 도다이지 지붕이 정원 배경이 돼요": "若草山與東大寺屋頂成為庭園的背景",
@@ -6549,6 +6614,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "왕돈까스·매운왕돈까스": "特大炸豬排·辣炸豬排",
 "왕돈까스·생선까스": "特大炸豬排·炸魚排",
 "왕돈까스·치즈왕돈까스": "特大炸豬排·起司炸豬排",
+"왕릉 특상 갈비 야끼니꾸": "王陵特上排骨燒肉",
 "외고집설렁탕": "Oegojip雪濃湯",
 "외곽 소갈비집": "郊區牛小排店",
 "외국인 많이 찾는 올영 대형 매장": "外國遊客常去的Olive Young大型門市",
@@ -6625,6 +6691,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "우설": "牛舌",
 "우설 전문점": "牛舌專賣店",
 "우설·카루비": "牛舌·牛小排",
+"우에 먼저 빼기": "先跳過Ue",
 "우에노": "上野",
 "우에노 공원과 도쿄국립박물관": "上野公園與東京國立博物館",
 "우에노 대중주점과 인형극": "上野大眾酒館與木偶劇",
@@ -6659,6 +6726,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "원조 오므라이스·커틀릿": "元祖蛋包飯·炸豬排",
 "원조남산왕돈까스": "元祖南山炸豬排",
 "원피스 공식 굿즈 본점": "航海王官方周邊總店",
+"원피스 루피가 사랑한 훈제": "海賊王魯夫愛吃的煙燻菜",
 "원하는 하늘이 나올 때까지요": "直到等到想要的天空",
 "원형 투명 바닥": "圓形透明地板",
 "원형극장과 전망대": "圓形劇場與觀景台",
@@ -6686,6 +6754,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "위 승차권": "上方車票",
 "위 탑승권": "上方登機證",
 "위스키 세 종류를 비교해 마실 수 있어요": "能比較品飲三種威士忌",
+"위스키&칵테일": "威士忌&雞尾酒",
 "위스키·카츠산도 바": "威士忌·豬排三明治",
 "위스키바 겸 단골집": "威士忌吧·熟客店",
 "위챗": "微信",
@@ -6732,6 +6801,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "유바동·오반자이": "湯葉丼·家常小菜",
 "유바동·오반자이 식당": "湯葉丼·家常小菜食堂",
 "유야케단단 위 노포 소바": "夕陽階梯上的老蕎麥麵",
+"유어재즈": "Your Jazz",
 "유정쌈밥·흑돼지 비빔밥": "Yujeong包飯·黑豬肉拌飯",
 "유형에 맞춰 골라 뒀어요": "已按你的類型挑選",
 "육개장": "辣牛肉湯",
@@ -6831,6 +6901,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "이마이즈미·약인 구제 산책 먼저 빼기": "先跳過今泉·藥院古著散步",
 "이메일": "信箱",
 "이메일 주소 형식을 확인해 주세요": "請確認電子郵件地址格式",
+"이모모찌": "地瓜麻糬",
 "이문설농탕": "Imun Seolnongtang",
 "이미 예약한 것만 알려 주세요. 없으면 넘어가도 돼요.": "只需告訴我們已經預約的。沒有的話可以跳過。",
 "이미 홈 화면 앱으로 보고 있어요": "你已經在用主畫面App了",
@@ -6985,6 +7056,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "일본·북유럽 커피와 차를 즐길 수 있어요": "能享用日式·北歐風咖啡與茶",
 "일본·중국 회화·조각·공예 소장 8500점 이상": "收藏日本·中國繪畫、雕刻、工藝品8500件以上",
 "일본식 카레 전문점": "日式咖哩專門店",
+"일본식주점": "日式居酒屋",
 "일본에 현존하는 가장 오래된 백화점, 도쿄도 선정 역사적 건조물(Time Out)": "日本現存最古老的百貨公司，東京都選定的歷史建築(Time Out)",
 "일본에서 가장 오래된 동물원이 공원 안에 있어요": "公園裡有日本最古老的動物園",
 "일본에서 가장 큰 유리 온실이 있어요": "擁有日本最大的玻璃溫室",
@@ -7008,6 +7080,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "일요일": "週日",
 "일요일 휴무": "週日公休",
 "일요일 휴무 · 여는 시각은 전화로 확인 · 1인 1수육 필수": "週日公休·開門時間請電話確認·每人必點1份白切肉",
+"일월 먼저 빼기": "先跳過Ilwol",
 "일정": "行程",
 "일정 다시 만들기": "重新產生行程",
 "일정 방식": "行程方式",
@@ -7106,6 +7179,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "잘 맞아요": "很合適",
 "잘못 탄 버스에서 내려 산책": "下了搭錯的公車，就地散步",
 "잠봉뵈르 샌드위치": "火腿奶油三明治",
+"잠봉샌드위치": "火腿三明治",
 "잠시 뒤 다시 해 주세요": "請稍後再試",
 "잠실": "蠶室",
 "잠실역": "蠶室站",
@@ -7192,6 +7266,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "저장해 둔 현지 맛집으로 끼니마다 계획을 세워요": "用收藏的在地美食安排每一餐",
 "저지예술마을 미술관": "楮旨藝術村美術館",
 "저지예술마을과 일억조": "楮旨藝術村與一億兆",
+"전 남친 감자무스": "前男友馬鈴薯慕斯",
 "전 도착": "提前到",
 "전 좌석에 무연 로스터가 있어요": "每個座位都有無煙烤爐",
 "전 층 통창으로 바다가 보이는 카페": "全層落地窗看得到海的咖啡廳",
@@ -7354,11 +7429,13 @@ window.VZTR_ZH_HANT_AUTO = {
 "제니 모델 그 향수·핸드크림": "Jennie代言香水·護手霜",
 "제니 모델 향수, 삼청동 쇼룸": "Jennie代言香水，三清洞展示間",
 "제대로 쉬고 오는 분이시군요?": "你是想好好休息的人吧？",
+"제르 먼저 빼기": "先跳過Jer",
 "제목 ‘": "標題「",
 "제목을 바꿨어요": "已修改標題",
 "제물포구 먹거리 시장": "濟物浦區美食市場",
 "제발 5분만 앉았다 가자": "拜託，讓我坐五分鐘就好",
 "제비다방": "燕子茶房",
+"제이타쿠동": "J-Taku Don",
 "제일 가 보고 싶은 곳으로": "選你最想去的地方",
 "제일 먼저 자랑하고 싶은 한마디는요?": "第一個想炫耀的一句話是？",
 "제일 받고 싶은 선물 하나만": "只選最想要的一個",
@@ -7716,6 +7793,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "차 출발 시각 미입력 · #:# 출발로 계산 · 차 카드에서 바꿔요": "開車出發時間未輸入·按#:#出發計算·可在車輛卡片裡修改",
 "차 출발 시각 미입력 → #:# 출발로 계산": "開車出發時間未輸入→按#:#出發計算",
 "차·디저트 카페": "茶·甜點咖啡廳",
+"차돌박이육사시미": "牛胸腹肉生拌刺身",
 "차로": "開車",
 "차분한 무지톤 구제 1위": "素雅純色古著第一名",
 "차야마치 대형 유니클로": "茶屋町大型優衣庫",
@@ -7953,6 +8031,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "취향": "喜好",
 "취향 수집형": "品味收集派",
 "취향이라 골랐어요": "依你的口味選的",
+"츠쿠네": "雞肉串",
 "츠텐카쿠 옆 1967년 창업 레트로 킷사텐": "通天閣旁1967年創立的復古喫茶店",
 "츠텐카쿠 옛 번화가": "通天閣老街區",
 "츠텐카쿠 전망대": "通天閣展望台",
@@ -7963,6 +8042,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "층마다 테마별로 문구가 나뉘어 있어요": "每層文具按主題分區",
 "치명자산 성지와 은행나무가든": "致命者山聖地與銀杏樹花園",
 "치이카와 베이비 카스텔라": "吉伊卡哇雞蛋糕",
+"치즈 오코노미야끼": "起司大阪燒",
 "치즈 타르트": "起司塔",
 "치즈케이크 세트": "起司蛋糕套餐",
 "치즈타르트·피낭시에 가게": "起司塔·費南雪店",
@@ -8004,6 +8084,8 @@ window.VZTR_ZH_HANT_AUTO = {
 "카운터 가게는 예약 없이 들어가요": "吧檯座位的店不用預約，直接進去",
 "카운터석이 있어 혼자서도 들르기 좋아요": "有吧檯座位，一個人也能輕鬆入店",
 "카운터에서 칵테일 만드는 걸 볼 수 있어요": "可以在吧台看調酒師現場調酒",
+"카이막": "凱馬克",
+"카이센 모리아와세": "海鮮拼盤",
 "카이센동": "海鮮丼",
 "카이센동 일식집": "海鮮丼日料店",
 "카이센동·히츠마부시 일식집": "海鮮丼·鰻魚三吃日料店",
@@ -8046,6 +8128,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "칵테일·양주를 파는 야타이 바": "賣雞尾酒·洋酒的屋台酒吧",
 "칵테일·와인": "調酒·紅酒",
 "칵테일·와인 바": "調酒·紅酒吧",
+"칵테일바": "雞尾酒吧",
 "칼국수": "刀切麵",
 "칼국수 3,500원 골목시장": "刀切麵3,500韓元小市場",
 "칼국수 전문, 주문 마감 20시 30분": "刀切麵專賣店，最後點餐20:30",
@@ -8083,6 +8166,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "커피는 진작 다 마셨어요": "咖啡早就喝完了",
 "커피와 술, 디저트를 파는 2층 카페바": "賣咖啡、酒和甜點的2樓咖啡酒吧",
 "커피와 잡화 고민가 카페": "咖啡雜貨古民家小店",
+"커피전문점": "咖啡專門店",
 "커피한약방": "咖啡韓藥房",
 "컬러홀릭퍼스널컬러진단 강남본점": "Colorholic 個人色彩 江南本店",
 "케이블카로 올라 대구 경치를 내려다봐요": "搭纜車上山俯瞰大邱",
@@ -8124,7 +8208,9 @@ window.VZTR_ZH_HANT_AUTO = {
 "크림소다 깃사텐": "奶油蘇打喫茶店",
 "크림소다·프렌치토스트": "奶油蘇打·法式吐司",
 "크림수프와 샐러드가 먼저 나오는 경양식 돈까스예요": "先上奶油濃湯和沙拉的日式西餐風炸豬排",
+"크림짬뽕": "奶油什錦麵",
 "크림치즈 베이글·바게트 샌드": "奶油起司貝果·法棍三明治",
+"크림치즈김부각": "奶油起司海苔脆片",
 "큰 수조의 활게를 그 자리에서 조리해 줘요": "大水槽裡的活蟹，現點現做",
 "큰 연못을 도는 산책길이 고즈넉해요": "環繞大池塘的步道清幽安靜",
 "큰 트리보다 동네 가게 창가 불빛에 더 설레요": "比起大聖誕樹，小店櫥窗的燈光更讓我心動",
@@ -8229,6 +8315,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "통영 #박 #일": "統營#晚#天",
 "통영 사진 명소 마을": "統營好拍的小村",
 "통영 전망 사진 명소": "統營觀景拍照景點",
+"통영 전통공예품 판매": "統營傳統工藝品銷售",
 "통영 항구 산책": "統營港口散步",
 "통영 해저터널과 만성복집": "統營海底隧道和Manseong河豚店",
 "통영RCE세자트라숲과 쌈마루": "統營Sejatra森林和Ssammaru",
@@ -8245,6 +8332,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "투구 착용 체험": "戴頭盔體驗",
 "투명 바닥 캐빈": "透明地板車廂",
 "튀김 우동 전문점": "天婦羅烏龍麵店",
+"튀김세트": "炸物套餐",
 "튀김칼국수": "炸刀削麵",
 "트러플 크림 뇨끼집": "松露奶油麵疙瘩店",
 "트러플 파스타 이탈리안": "松露義大利麵餐廳",
@@ -8306,6 +8394,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "펑크·라이브하우스": "朋克·Live House",
 "페퍼로니 피자": "臘腸披薩",
 "페퍼로니·하와이안 피자": "臘腸·夏威夷披薩",
+"페퍼민트 허브": "薄荷草本茶",
 "편강율 플래그십 티하우스": "片薑律旗艦茶屋",
 "편명": "航班",
 "편명 (예: KE#)": "航班(例:KE#)",
@@ -8363,12 +8452,14 @@ window.VZTR_ZH_HANT_AUTO = {
 "풍차·염전": "風車·鹽田",
 "풍차와 갈대밭, 염전 풍경을 볼 수 있어요": "看風車、蘆葦叢和鹽田風光",
 "풍향계의 집과 고베규 덮밥 히로시게": "風見雞之館和神戶牛丼Hirosige",
+"퓨전요리": "融合料理",
 "프랑수아": "Francois",
 "프랑스·영국·이탈리아 등에서 매입한 에르메스·샤넬·마르지엘라 (エコスタイル)": "從法國·英國·義大利等地收購的愛馬仕·香奈兒·馬吉拉(Eco Style)",
 "프랑스식 애프터눈 티": "法式下午茶",
 "프레피 콘셉트 2026년 신규 구제점": "學院風概念2026年新開古著店",
 "프렌치 애프터눈 티": "法式下午茶",
 "프렌치풍 소면 전문점": "法式風素麵專賣店",
+"프렙 먼저 빼기": "先跳過Prep",
 "프로 뚜벅이": "暴走達人",
 "프로 뚜벅이 맞춤": "暴走達人專屬",
 "프로필 사진은 다 이 친구 작품이에요": "大家的大頭貼都是這位拍的",
@@ -8385,6 +8476,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "피순대 국밥": "血腸湯飯",
 "피자 펍, 월요일 휴무": "披薩酒吧，週一公休",
 "피케리 블랙트러플 페스토": "Picheri黑松露青醬",
+"피크니크세트": "野餐套餐",
 "필동 한정식·명동": "筆洞韓定食·明洞",
 "필수": "必填",
 "필수 항목과 선택 항목에 모두 동의해요": "同意所有必填和選填項目",
@@ -8442,6 +8534,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "하모 언주로 #": "Hamo彦州路 #",
 "하모 요리·교토 가이세키": "鱧魚料理·京都懷石",
 "하모·교토 요리 강변 평상": "鱧魚·京料理納涼床",
+"하몽메론": "火腿哈密瓜",
 "하버랜드": "Harborland",
 "하버랜드|메리켄|고베역": "Harborland|美利堅|神戶站",
 "하얀 모래 위 돌 #개 중 하나는 늘 안 보여요": "白沙上#顆石頭，總有一顆看不見",
@@ -8540,12 +8633,14 @@ window.VZTR_ZH_HANT_AUTO = {
 "한우 갈빗살구이": "韓牛烤肋肉",
 "한우 곰탕·속대국": "韓牛牛骨湯·Sokdaeguk",
 "한우 꽃갈비·갈비탕 전문점": "韓牛花排骨·排骨湯專門店",
+"한우 등심스테이크": "韓牛西冷牛排",
 "한우 소국밥·깍둑등심": "韓牛湯飯·骰子沙朗",
 "한우 점심특선": "韓牛午間特餐",
 "한우곱창구이 맛집": "烤韓牛小腸名店",
 "한우곱창구이, 22시 50분까지": "烤韓牛小腸，營業到22:50",
 "한우뚝배기된장찌개": "韓牛砂鍋大醬湯",
 "한우모듬소국밥·깍둑등심": "韓牛什錦湯飯·骰子沙朗",
+"한우육회": "韓牛生拌牛肉",
 "한적한 해변": "安靜的海灘",
 "한큐 백화점 우메다 본점": "阪急百貨梅田本店",
 "한큐 우메다 백화점": "阪急梅田百貨",
@@ -8649,6 +8744,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "해양박물관과 복국 먼저 빼기": "先跳過海洋博物館和河豚湯",
 "해양박물관과 포트타워": "海洋博物館和港口塔",
 "해양박물관과 포트타워 먼저 빼기": "先跳過海洋博物館和港口塔",
+"해옥 먼저 빼기": "先跳過Haeok",
 "해외 럭셔리·신진 브랜드 + 스니커 플로어, 외국인 여권 제시 시 5% 게스트 쿠폰(GLT)": "海外精品·新銳品牌+球鞋樓層，出示外國人護照可領5%貴賓優惠券（GLT）",
 "해외(미국) 서버에 맡겨 보관해요": "存放在美國的伺服器上",
 "해운대": "海雲台",
@@ -8791,6 +8887,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "핸드드립": "手沖咖啡",
 "핸드드립 커피 탱고 킷사텐": "手沖咖啡探戈喫茶店",
 "핸드드립 커피와 증류주를 파는 야타이": "賣手沖咖啡和蒸餾酒的屋台",
+"핸드드립커피": "手沖咖啡",
 "핸드백·워치": "手提包·手錶",
 "햄버그 스테이크": "漢堡排",
 "햄버그·스테이크 양식당": "漢堡排·牛排洋食餐廳",
@@ -8866,6 +8963,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "호텔 스파": "酒店水療",
 "호텔 케이크와 디저트": "飯店蛋糕和甜點",
 "호트케이크·파스타 런치 카페": "鬆餅·義大利麵午餐咖啡廳",
+"호프,요리주점": "啤酒屋・料理酒館",
 "호피·소힘줄 니코미 술집가": "Hoppy·燉牛筋酒館街",
 "호피·야키토리": "Hoppy·烤雞串",
 "호헤이칸 프리미엄 카레·팬케이크": "豐平館特製咖哩·鬆餅",
@@ -9096,6 +9194,7 @@ window.VZTR_ZH_HANT_AUTO = {
 "흰여울문화마을의 4층 루프탑 카페": "白淺灘文化村的4樓屋頂咖啡廳",
 "히가시야마": "東山",
 "히가시혼간지 · 철도박물관": "東本願寺 · 鐵道博物館",
+"히라메 고노와다": "比目魚配海參腸",
 "히레카츠 샌드위치": "里脊豬排三明治",
 "히레카츠·돈카츠 맛집": "里脊豬排專賣店",
 "히츠마부시": "鰻魚三吃",
@@ -9539,6 +9638,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "Halmae Patbingsu",
 "src": "en"
 },
+"dgu-13sangjeom": {
+"n": "13 Shop",
+"short": "",
+"src": "en"
+},
 "dgu-83tower": {
 "n": "E-WORLD 83塔",
 "short": "",
@@ -9579,6 +9683,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 1362907"
 },
+"dgu-bukselleo": {
+"n": "Bookseller",
+"short": "",
+"src": "en"
+},
 "dgu-cheongna": {
 "n": "東山青蘿坡",
 "short": "",
@@ -9589,6 +9698,21 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"dgu-chogorok": {
+"n": "Chogorok",
+"short": "",
+"src": "en"
+},
+"dgu-daebongsanchaek": {
+"n": "Daebong Sanchaek",
+"short": "",
+"src": "en"
+},
+"dgu-daehwajang": {
+"n": "Daehwajang",
+"short": "",
+"src": "en"
+},
 "dgu-dalseonggongwon": {
 "n": "大邱達城公園",
 "short": "",
@@ -9596,6 +9720,11 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "dgu-dapumeunyukgaejang-beo": {
 "n": "Dapumeun Yukgaejang",
+"short": "",
+"src": "en"
+},
+"dgu-deopollak": {
+"n": "The Pollak",
 "short": "",
 "src": "en"
 },
@@ -9654,6 +9783,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "https://big5chinese.visitkorea.or.kr/cht/ATT/3_2_view.jsp?category=&cid=1954455"
 },
+"dgu-maritaun": {
+"n": "Mari Town",
+"short": "",
+"src": "en"
+},
 "dgu-modern-alley": {
 "n": "大邱近代巷弄",
 "short": "",
@@ -9689,6 +9823,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"dgu-ruchete": {
+"n": "Luchete",
+"short": "",
+"src": "en"
+},
 "dgu-samdeokhoegwan": {
 "n": "Samdeok Hoegwan",
 "short": "",
@@ -9709,10 +9848,30 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E9%97%A8%E5%B8%82%E5%9C%BA%20%28%E5%A4%A7%E9%82%B1%E5%B9%BF%E5%9F%9F%E5%B8%82%29"
 },
+"dgu-seomunbingsu": {
+"n": "Seomun Bingsu",
+"short": "",
+"src": "en"
+},
+"dgu-seullouden": {
+"n": "Slow Den",
+"short": "",
+"src": "en"
+},
+"dgu-seutedeu": {
+"n": "Stead",
+"short": "",
+"src": "en"
+},
 "dgu-siinisanghwagotaek": {
 "n": "李相和古宅",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 2003321"
+},
+"dgu-singirujaphwajeom": {
+"n": "Singiru Variety Shop",
+"short": "",
+"src": "en"
 },
 "dgu-somyeongkeopiba": {
 "n": "Somyeong Coffee Bar",
@@ -9734,13 +9893,33 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"dgu-tikeullaeseu": {
+"n": "T Class",
+"short": "",
+"src": "en"
+},
+"dgu-ue": {
+"n": "Ue",
+"short": "",
+"src": "en"
+},
 "dgu-yangnyeongsi": {
 "n": "大邱藥令市韓醫藥博物館",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 2491333"
 },
+"dgu-yayoi": {
+"n": "Yayoi",
+"short": "",
+"src": "en"
+},
 "dgu-yetjipsikdang": {
 "n": "Yetjip Restaurant",
+"short": "",
+"src": "en"
+},
+"dgu-yobanasi": {
+"n": "Yobanasi",
 "short": "",
 "src": "en"
 },
@@ -10254,10 +10433,25 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gng-anpponyo-sopumsyap": {
+"n": "AnppoNyo Gift Shop",
+"short": "",
+"src": "en"
+},
 "gng-arte": {
 "n": "江陵ARTE MUSEUM",
 "short": "江陵ARTE MUSEU",
 "src": "TourAPI ChtService2 contentid 2822706"
+},
+"gng-bakangseudeppaheong": {
+"n": "Vacances de Pahang",
+"short": "",
+"src": "en"
+},
+"gng-ballidapocha-gyeongpod": {
+"n": "Balida Pocha Gyeongpodae",
+"short": "Balida Pocha",
+"src": "en"
 },
 "gng-beodeunamubeurueori": {
 "n": "Willow Brewery",
@@ -10279,8 +10473,18 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gng-choechouigieok": {
+"n": "First Memory",
+"short": "",
+"src": "en"
+},
 "gng-daedongmyeonok-bonjeom": {
 "n": "Daedong Myeonok",
+"short": "",
+"src": "en"
+},
+"gng-deobeullisangjeom": {
+"n": "Doubly Shop",
 "short": "",
 "src": "en"
 },
@@ -10292,6 +10496,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "gng-gamjajeok1beonji": {
 "n": "Gamjajeok No. 1",
 "short": "",
+"src": "en"
+},
+"gng-gangdabang-iyagigongja": {
+"n": "Gang Dabang Story Factory",
+"short": "Gang Dabang Stories",
 "src": "en"
 },
 "gng-gangmun": {
@@ -10324,6 +10533,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gng-geuraindeopeulleim": {
+"n": "Grinder Flame",
+"short": "",
+"src": "en"
+},
+"gng-giringak": {
+"n": "Giringak",
+"short": "",
+"src": "en"
+},
 "gng-gyeongpo-beach": {
 "n": "江陵鏡浦海水浴場",
 "short": "",
@@ -10333,6 +10552,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "江陵鏡浦臺",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332495"
+},
+"gng-haeanroraunji": {
+"n": "Haeanro Lounge",
+"short": "",
+"src": "en"
+},
+"gng-hannatuibada": {
+"n": "Midday Sea",
+"short": "",
+"src": "en"
 },
 "gng-hapyeonghaebyeon": {
 "n": "Hapyeong海灘",
@@ -10352,6 +10581,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "gng-hyeongjekalguksu": {
 "n": "Hyeongje Kalguksu",
 "short": "",
+"src": "en"
+},
+"gng-ibalsopyeonjipsyap": {
+"n": "Barbershop Select Shop",
+"short": "Barbershop Select",
 "src": "en"
 },
 "gng-imonesaengseonjjim": {
@@ -10389,6 +10623,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332987"
 },
+"gng-padoijakaya": {
+"n": "Pado Izakaya",
+"short": "",
+"src": "en"
+},
+"gng-peurojekteu-simdo": {
+"n": "Project Simdo",
+"short": "",
+"src": "en"
+},
 "gng-sacheonjinhang": {
 "n": "沙川津港水拌生魚片巷",
 "short": "",
@@ -10404,6 +10648,21 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gng-teruareu": {
+"n": "Terroir",
+"short": "",
+"src": "en"
+},
+"gng-yunseulseorim": {
+"n": "Yunseul Seorim",
+"short": "",
+"src": "en"
+},
+"gyj-beomgul": {
+"n": "Beomgul",
+"short": "",
+"src": "en"
+},
 "gyj-bitkkuri": {
 "n": "Bitkkuri",
 "short": "",
@@ -10416,6 +10675,11 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "gyj-bonjeonmakpo-bonjeom": {
 "n": "Bonjeon Makpo",
+"short": "",
+"src": "en"
+},
+"gyj-bukeunhorangi": {
+"n": "Red Tiger",
 "short": "",
 "src": "en"
 },
@@ -10489,10 +10753,20 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gyj-gujeiyagi-nodongjeom": {
+"n": "Vintage Story Nodong Store",
+"short": "Vintage Story Nodong",
+"src": "en"
+},
 "gyj-gyeongju-geumcheokri-g": {
 "n": "金尺里古墳群",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"gyj-gyeongjuai": {
+"n": "Gyeongju Eye",
+"short": "",
+"src": "en"
 },
 "gyj-gyeongjuseoakdonggobun": {
 "n": "西嶽洞古墳群",
@@ -10529,6 +10803,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"gyj-jeroseupeiseu-gyeongju": {
+"n": "Zero Space Gyeongju",
+"short": "",
+"src": "en"
+},
 "gyj-jungangbunsik": {
 "n": "Jungang Bunsik",
 "short": "",
@@ -10538,6 +10817,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "慶州陽南柱狀節理觀景臺",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 2952054"
+},
+"gyj-momochijun": {
+"n": "Momochijun",
+"short": "",
+"src": "en"
+},
+"gyj-munhwamungu": {
+"n": "Munhwa Stationery",
+"short": "",
+"src": "en"
 },
 "gyj-munmu": {
 "n": "文武大王陵",
@@ -10549,8 +10838,18 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 333023"
 },
+"gyj-nanarisopumsyap": {
+"n": "Nanari Gift Shop",
+"short": "",
+"src": "en"
+},
 "gyj-neodeu": {
 "n": "Nerd",
+"short": "",
+"src": "en"
+},
+"gyj-neoreunbyeok": {
+"n": "Neoreunbyeok",
 "short": "",
 "src": "en"
 },
@@ -10561,6 +10860,21 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "gyj-notjeonguksu": {
 "n": "Notjeon Guksu",
+"short": "",
+"src": "en"
+},
+"gyj-nugungauichaekbang": {
+"n": "Someone's Bookshop",
+"short": "",
+"src": "en"
+},
+"gyj-ohollidei": {
+"n": "Oh Holiday",
+"short": "",
+"src": "en"
+},
+"gyj-peurep": {
+"n": "Prep",
 "short": "",
 "src": "en"
 },
@@ -10581,6 +10895,16 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "gyj-sohyangmong-gyeongjubo": {
 "n": "Sohyangmong Gyeongju",
+"short": "",
+"src": "en"
+},
+"gyj-syatta": {
+"n": "Shatta",
+"short": "",
+"src": "en"
+},
+"gyj-uyeonhichaekbang": {
+"n": "Uyeonhi Bookshop",
 "short": "",
 "src": "en"
 },
@@ -10614,9 +10938,29 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 3514224"
 },
+"icn-beobeulpai-japhwajeom": {
+"n": "Bubble Pie General Store",
+"short": "Bubble Pie Store",
+"src": "en"
+},
 "icn-beuraunhaenjeu-gaehang": {
 "n": "Brown Hands Gaehangro",
 "short": "Brown Hands",
+"src": "en"
+},
+"icn-bintiji1tieo": {
+"n": "Vintage Tier 1",
+"short": "",
+"src": "en"
+},
+"icn-bintiji1tieo-jakjeonje": {
+"n": "Vintage Tier 1 Jakjeon Store",
+"short": "Vintage Tier 1",
+"src": "en"
+},
+"icn-bukgeukseojeom": {
+"n": "Arctic Bookstore",
+"short": "",
 "src": "en"
 },
 "icn-cheongna-spalex": {
@@ -10633,6 +10977,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "仁川中華街",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332877"
+},
+"icn-dibellopingrum": {
+"n": "Developing Room",
+"short": "",
+"src": "en"
+},
+"icn-diji": {
+"n": "Dizzy",
+"short": "",
+"src": "en"
 },
 "icn-dongmakhaebyeon": {
 "n": "江華東幕海邊",
@@ -10669,6 +11023,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "G-Tower觀景臺",
 "src": "ko"
 },
+"icn-gyattodeurebeu": {
+"n": "Gateau de Reve",
+"short": "",
+"src": "en"
+},
 "icn-gyeonginmyeonok": {
 "n": "Gyeongin Myeonok",
 "short": "",
@@ -10679,20 +11038,50 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"icn-ijakayasayo": {
+"n": "Izakaya Sayo",
+"short": "",
+"src": "en"
+},
+"icn-ilgusyap": {
+"n": "Ilgu Shop",
+"short": "",
+"src": "en"
+},
+"icn-ilwol": {
+"n": "Ilwol",
+"short": "",
+"src": "en"
+},
 "icn-incheonbaedariheonchae": {
 "n": "船橋舊書店街",
 "short": "",
 "src": "TourAPI ChtService2 contentid 3046990"
+},
+"icn-isamokkape": {
+"n": "Isamok Cafe",
+"short": "",
+"src": "en"
 },
 "icn-jayu-park": {
 "n": "自由公園",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332876"
 },
+"icn-jjaejeu257": {
+"n": "Jazz 257",
+"short": "",
+"src": "en"
+},
 "icn-kiwi-spa": {
 "n": "Kiwi Spa Land",
 "short": "Kiwi Spa Lan",
 "src": "ko"
+},
+"icn-kolleombeoseu-raunjika": {
+"n": "Columbus Lounge Cocktail Bar",
+"short": "Columbus Lounge",
+"src": "en"
 },
 "icn-maetdolsonkalguksu": {
 "n": "Maetdol Kalguksu",
@@ -10708,6 +11097,21 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "百樂達斯城 The Spa",
 "short": "百樂達斯城 The Sp",
 "src": "ko"
+},
+"icn-pareukeudeuwain": {
+"n": "Parc de Vin",
+"short": "",
+"src": "en"
+},
+"icn-ronteukeopiroseuteoseu": {
+"n": "Ront Coffee Roasters",
+"short": "Ront Coffee Roasters",
+"src": "en"
+},
+"icn-sellebeureu": {
+"n": "Celebre",
+"short": "",
+"src": "en"
 },
 "icn-sinpo": {
 "n": "新浦國際市場",
@@ -10779,6 +11183,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "月尾山玻璃觀景臺",
 "src": "ko"
 },
+"icn-yeoldachaekbang": {
+"n": "Yeolda Bookshop",
+"short": "",
+"src": "en"
+},
 "icn-yeonsudongmokrojujeom": {
 "n": "Mokro Jujeom",
 "short": "",
@@ -10844,6 +11253,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"jej-ebeuribadibintiji-bonj": {
+"n": "Everybody Vintage Main Store",
+"short": "Everybody Vintage",
+"src": "en"
+},
+"jej-gachi": {
+"n": "Gachi",
+"short": "",
+"src": "en"
+},
 "jej-gangjeongcheon": {
 "n": "江汀川",
 "short": "",
@@ -10879,6 +11298,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"jej-heonjipjejuhonsulba": {
+"n": "Heonjip Jeju Solo Drinking Bar",
+"short": "Heonjip Jeju",
+"src": "en"
+},
 "jej-holcheu-aewol": {
 "n": "Holtz Aewol",
 "short": "",
@@ -10898,6 +11322,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "梨湖木筏海邊",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 1895697"
+},
+"jej-ihubukseu-jeju": {
+"n": "Ihu Books Jeju",
+"short": "",
+"src": "en"
 },
 "jej-ileokjo": {
 "n": "Ileokjo",
@@ -10939,9 +11368,34 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"jej-mereusijejusopumsyap": {
+"n": "Merci Jeju Gift Shop",
+"short": "Merci Jeju Gifts",
+"src": "en"
+},
+"jej-michinbueok": {
+"n": "Michin Kitchen",
+"short": "",
+"src": "en"
+},
+"jej-naedoeumaksangga": {
+"n": "Naedo Music Store",
+"short": "",
+"src": "en"
+},
+"jej-nairongchaekbang": {
+"n": "Nylon Bookshop",
+"short": "",
+"src": "en"
+},
 "jej-negeorisikdang": {
 "n": "Negeori Restaurant",
 "short": "",
+"src": "en"
+},
+"jej-nowiseuki-jazz-lp-bar": {
+"n": "No Whiskey Jazz&Lp Bar",
+"short": "No Whiskey Jazz Bar",
 "src": "en"
 },
 "jej-olle-market": {
@@ -11019,6 +11473,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"jej-subakbintiji": {
+"n": "Subak Vintage",
+"short": "",
+"src": "en"
+},
 "jej-suyeongil-night": {
 "n": "樹木園路夜市",
 "short": "樹木園路夜市",
@@ -11049,6 +11508,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332630"
 },
+"jnj-beullendingba-bonjeom": {
+"n": "Blending Bar Jeonju Solo Drinking Bar",
+"short": "Blending Bar Jeonju",
+"src": "en"
+},
 "jnj-cheongyeonru": {
 "n": "南川橋晴烟樓",
 "short": "",
@@ -11059,6 +11523,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"jnj-chorochoro": {
+"n": "Chorochoro",
+"short": "",
+"src": "en"
+},
 "jnj-cinema-street": {
 "n": "全州電影街",
 "short": "全州電影街",
@@ -11066,6 +11535,11 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "jnj-dasandwaejiwanakji-bon": {
 "n": "Dasan Pork & Octopus",
+"short": "",
+"src": "en"
+},
+"jnj-deohwaiteupiseu": {
+"n": "The White Peace",
 "short": "",
 "src": "en"
 },
@@ -11078,6 +11552,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "全州東門藝術街",
 "short": "全州東門藝術街",
 "src": "ko"
+},
+"jnj-eikeobukseutoeo": {
+"n": "Acre Bookstore",
+"short": "",
+"src": "en"
 },
 "jnj-eummi": {
 "n": "Eummi",
@@ -11101,6 +11580,11 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "jnj-geomeungit-saundeu": {
 "n": "Black Feather Sound",
+"short": "",
+"src": "en"
+},
+"jnj-geunyanggage": {
+"n": "Just a Shop",
 "short": "",
 "src": "en"
 },
@@ -11134,8 +11618,18 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "Hyeondaeok Jeonju",
 "src": "en"
 },
+"jnj-hyeonhaetan": {
+"n": "Hyeonhaetan",
+"short": "",
+"src": "en"
+},
 "jnj-iraemyeonok": {
 "n": "Irae Myeonok",
+"short": "",
+"src": "en"
+},
+"jnj-ireuri": {
+"n": "Ireuri",
 "short": "",
 "src": "en"
 },
@@ -11154,9 +11648,29 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332660"
 },
+"jnj-jereu": {
+"n": "Jer",
+"short": "",
+"src": "en"
+},
 "jnj-jojeomryenammunpisunda": {
 "n": "Jo Jeom-rye Nammun Pisundae",
 "short": "Nammun Pisundae",
+"src": "en"
+},
+"jnj-jorimji": {
+"n": "Jorimji",
+"short": "",
+"src": "en"
+},
+"jnj-kapeuka": {
+"n": "Kafka",
+"short": "",
+"src": "en"
+},
+"jnj-maraedang": {
+"n": "Maraedang",
+"short": "",
 "src": "en"
 },
 "jnj-museum": {
@@ -11174,9 +11688,29 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"jnj-puluiyuyeong": {
+"n": "Swimming in Grass",
+"short": "",
+"src": "en"
+},
+"jnj-pyeonghwawapyeonghwa": {
+"n": "Peace and Peace",
+"short": "",
+"src": "en"
+},
 "jnj-reupeuraengkeu": {
 "n": "Le Frank",
 "short": "",
+"src": "en"
+},
+"jnj-rodeumubi": {
+"n": "Road Movie",
+"short": "",
+"src": "en"
+},
+"jnj-sagye-jeonjubonjeom": {
+"n": "Sagye Jeonju Main Store",
+"short": "Sagye Jeonju",
 "src": "en"
 },
 "jnj-samcheon1dong-makgeoll": {
@@ -11202,6 +11736,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "jnj-yetchonmakgeolli-seosi": {
 "n": "Yetchon Makgeolli Seosin",
 "short": "Yetchon Makgeolli",
+"src": "en"
+},
+"jnj-yueojaejeu-hanokjeom": {
+"n": "Your Jazz Hanok Store",
+"short": "Your Jazz Hanok",
 "src": "en"
 },
 "kob-arima-onsen-kin-no-yu": {
@@ -12779,6 +13318,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "TourAPI ChtService2 contentid 332671"
 },
+"sch-ajiteu": {
+"n": "Hideout",
+"short": "",
+"src": "en"
+},
 "sch-andongsikdang": {
 "n": "Andong Restaurant",
 "short": "",
@@ -12799,6 +13343,16 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"sch-bkraunji": {
+"n": "BK Lounge",
+"short": "",
+"src": "en"
+},
+"sch-butda": {
+"n": "Butda",
+"short": "",
+"src": "en"
+},
 "sch-buyeong-yeontansaenggu": {
 "n": "Buyeong Yeontan Gui",
 "short": "",
@@ -12809,6 +13363,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 2360252"
 },
+"sch-chilseongjoseonso": {
+"n": "Chilseong Shipyard",
+"short": "",
+"src": "en"
+},
 "sch-chonggaknedaege": {
 "n": "Chonggakne Daege",
 "short": "",
@@ -12818,6 +13377,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "大浦港",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332670"
+},
+"sch-danggeunmacha": {
+"n": "Danggeun Macha",
+"short": "",
+"src": "en"
 },
 "sch-dongmyeonghang": {
 "n": "東明港",
@@ -12849,6 +13413,31 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "TourAPI ChtService2 contentid 332491"
 },
+"sch-hodujaphwajeom": {
+"n": "Walnut General Store",
+"short": "",
+"src": "en"
+},
+"sch-huihuihyomhyom": {
+"n": "Huihui Hyomhyom",
+"short": "",
+"src": "en"
+},
+"sch-jogaejupging": {
+"n": "Shell Plogging",
+"short": "",
+"src": "en"
+},
+"sch-jugyeongyadok": {
+"n": "Jugyeong Yadok",
+"short": "",
+"src": "en"
+},
+"sch-kape-syeolteo": {
+"n": "Cafe Shelter",
+"short": "",
+"src": "en"
+},
 "sch-mariseutella": {
 "n": "Maris Stella",
 "short": "",
@@ -12864,6 +13453,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "Merienda Sokcho 108",
 "src": "en"
 },
+"sch-neowauisungan": {
+"n": "Moment with You",
+"short": "",
+"src": "en"
+},
 "sch-oeongchihaesuyokjang": {
 "n": "外甕峙海水浴場",
 "short": "",
@@ -12876,6 +13470,11 @@ window.VZTR_ZH_HANT_PLACES = {
 },
 "sch-palpalsundaeguk": {
 "n": "Palpal Sundaeguk",
+"short": "",
+"src": "en"
+},
+"sch-poeta": {
+"n": "Poeta",
 "short": "",
 "src": "en"
 },
@@ -12924,6 +13523,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"sch-wanbyeokhannaldeul": {
+"n": "Perfect Days",
+"short": "",
+"src": "en"
+},
 "sch-wandohoesikdang": {
 "n": "Wando Hoe Restaurant",
 "short": "",
@@ -12938,6 +13542,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "永郎湖",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332668"
+},
+"sch-yoribaka-sokchojeom": {
+"n": "Yoribaka Sokcho Store",
+"short": "Yoribaka Sokcho",
+"src": "en"
 },
 "sel-1million-dance": {
 "n": "1MILLION Dance Studio",
@@ -14624,6 +15233,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 2617626"
 },
+"swn-bintijiton": {
+"n": "Vintage Ton",
+"short": "",
+"src": "en"
+},
 "swn-bukmunyuchihoegwan": {
 "n": "Bukmun Yuchi Hoegwan",
 "short": "",
@@ -14639,9 +15253,19 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 3008583"
 },
+"swn-chillingdeodei": {
+"n": "Chilling the Day",
+"short": "",
+"src": "en"
+},
 "swn-daewangkalguksu": {
 "n": "Daewang Kalguksu",
 "short": "",
+"src": "en"
+},
+"swn-ellipeonteuindeorum": {
+"n": "Elephant in the Room",
+"short": "Elephant in the Room",
 "src": "en"
 },
 "swn-freiburg": {
@@ -14714,6 +15338,21 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"swn-keunsae": {
+"n": "Big Bird",
+"short": "",
+"src": "en"
+},
+"swn-kitaya-suwonhaenggungj": {
+"n": "Kitaya Suwon Haenggung Store",
+"short": "Kitaya Suwon",
+"src": "en"
+},
+"swn-kolhageu": {
+"n": "Kolhag",
+"short": "",
+"src": "en"
+},
 "swn-manseokgongwon": {
 "n": "萬石渠公園",
 "short": "",
@@ -14728,6 +15367,21 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "水原華城博物館",
 "short": "",
 "src": "TourAPI ChtService2 contentid 1863306"
+},
+"swn-myunibeoseu": {
+"n": "Muniverse",
+"short": "",
+"src": "en"
+},
+"swn-nochebueok-pyujeon-peo": {
+"n": "Noche Kitchen Fusion Pub",
+"short": "Noche Kitchen",
+"src": "en"
+},
+"swn-nonsyallanghauseu": {
+"n": "Nonchalant House",
+"short": "",
+"src": "en"
 },
 "swn-nosonggongwon": {
 "n": "老松公園",
@@ -14744,8 +15398,18 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
 },
+"swn-ppyorori-japhwajeom": {
+"n": "Ppyorori General Store",
+"short": "Ppyorori Store",
+"src": "en"
+},
 "swn-raikeuwikeuendeu": {
 "n": "Like Weekend",
+"short": "",
+"src": "en"
+},
+"swn-reokhui": {
+"n": "Reokhui",
 "short": "",
 "src": "en"
 },
@@ -14753,6 +15417,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "西湖公園",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"swn-siyo": {
+"n": "Siyo",
+"short": "",
+"src": "en"
 },
 "swn-suwonhwaseong-hwahongm": {
 "n": "華虹門",
@@ -14784,6 +15453,46 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"swn-yomo-suwonhaenggungjeo": {
+"n": "Yomo Suwon Haenggung Store",
+"short": "Yomo Suwon Haenggung",
+"src": "en"
+},
+"tyg-1988yukhyang-misujeom": {
+"n": "1988 Yukhyang Misu Store",
+"short": "1988 Yukhyang",
+"src": "en"
+},
+"tyg-berona835": {
+"n": "Verona 835",
+"short": "",
+"src": "en"
+},
+"tyg-biento": {
+"n": "Viento",
+"short": "",
+"src": "en"
+},
+"tyg-bit-bintiji": {
+"n": "Bit Vintage",
+"short": "",
+"src": "en"
+},
+"tyg-bitjarutanmanyeo": {
+"n": "Witch on a Broom",
+"short": "",
+"src": "en"
+},
+"tyg-bomnaluichaekbang": {
+"n": "Spring Day Bookshop",
+"short": "",
+"src": "en"
+},
+"tyg-buen": {
+"n": "Buen",
+"short": "",
+"src": "en"
+},
 "tyg-cablecar": {
 "n": "統營纜車",
 "short": "",
@@ -14803,6 +15512,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "Dara公園",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"tyg-deogungiteori": {
+"n": "Deogungiteori",
+"short": "",
+"src": "en"
 },
 "tyg-dongjingimbap": {
 "n": "Dongjin Chungmu Gimbap",
@@ -14829,10 +15543,25 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"tyg-haebeueopikdei": {
+"n": "Have a Pick Day",
+"short": "",
+"src": "en"
+},
+"tyg-haebeupipi": {
+"n": "Have PP",
+"short": "",
+"src": "en"
+},
 "tyg-haejeoteoneolgwangwang": {
 "n": "統營海底隧道",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"tyg-haeok": {
+"n": "Haeok",
+"short": "",
+"src": "en"
 },
 "tyg-hunisirakguk": {
 "n": "Huni Sirakguk",
@@ -14848,6 +15577,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "n": "全爀林美術館",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"tyg-kapemannal": {
+"n": "Cafe Mannal",
+"short": "",
+"src": "en"
 },
 "tyg-kapenyeok": {
 "n": "Cafe Nyeok",
@@ -14909,10 +15643,40 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 3099746"
 },
+"tyg-piumsangjeom": {
+"n": "Pium Shop",
+"short": "",
+"src": "en"
+},
+"tyg-raiteuhauseu": {
+"n": "Lighthouse",
+"short": "",
+"src": "en"
+},
 "tyg-rce": {
 "n": "統營RCE Sejahtera森林",
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 3415253"
+},
+"tyg-ruminoso": {
+"n": "Luminoso",
+"short": "",
+"src": "en"
+},
+"tyg-saeteojaphwajeom": {
+"n": "Saeteo General Store",
+"short": "",
+"src": "en"
+},
+"tyg-samsugapsan": {
+"n": "Samsu Gapsan",
+"short": "",
+"src": "en"
+},
+"tyg-sanppodajji": {
+"n": "Sanpo Dajji",
+"short": "",
+"src": "en"
 },
 "tyg-seopirang": {
 "n": "西崖村",
@@ -14924,9 +15688,19 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"tyg-sseuneunmaeum": {
+"n": "Writing Heart",
+"short": "",
+"src": "en"
+},
 "tyg-tongyeongdonghaesikdan": {
 "n": "Donghae Restaurant",
 "short": "",
+"src": "en"
+},
+"tyg-tongyeongjeontonggongy": {
+"n": "Tongyeong Traditional Crafts Showroom",
+"short": "Tongyeong Crafts",
 "src": "en"
 },
 "tyg-tongyeongsebyeonggwan": {
@@ -14937,6 +15711,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "tyg-wonjomilmulsikdang": {
 "n": "Wonjo Milmul Restaurant",
 "short": "Wonjo Milmul",
+"src": "en"
+},
+"tyg-yeoyeobintijiakaibeu": {
+"n": "Yeoyeo Vintage Archive",
+"short": "Yeoyeo Vintage",
 "src": "en"
 },
 "tyg-yisunsin-park": {
@@ -15749,6 +16528,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "Aqua Planet",
 "src": "TourAPI ChtService2 contentid 2376674"
 },
+"ysu-baegilseop": {
+"n": "Bae Gil-seop",
+"short": "",
+"src": "en"
+},
 "ysu-bamdibul": {
 "n": "Bamdibul街",
 "short": "Bamdibul街",
@@ -15824,6 +16608,11 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"ysu-hideunroseuteori-keopi": {
+"n": "Hidden Roastery & Coffee Bar",
+"short": "Hidden Roastery",
+"src": "en"
+},
 "ysu-hwangi": {
 "n": "Hwangi",
 "short": "",
@@ -15839,10 +16628,20 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 332845"
 },
+"ysu-iutjipjaphwajeom": {
+"n": "Neighbor's General Store",
+"short": "Neighbor's Store",
+"src": "en"
+},
 "ysu-jinnamgwan": {
 "n": "鎮南館",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"ysu-jyuseusallun": {
+"n": "Juice Salon",
+"short": "",
+"src": "en"
 },
 "ysu-kapeyeosueseo": {
 "n": "Cafe Yeosu-eseo",
@@ -15879,8 +16678,28 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "en"
 },
+"ysu-rapikkeu": {
+"n": "Lapique",
+"short": "",
+"src": "en"
+},
+"ysu-rattoakape": {
+"n": "Ratoa Cafe",
+"short": "",
+"src": "en"
+},
 "ysu-sangolsikdang": {
 "n": "Sangol Restaurant",
+"short": "",
+"src": "en"
+},
+"ysu-sasaekuiondo": {
+"n": "Temperature of Contemplation",
+"short": "Contemplation",
+"src": "en"
+},
+"ysu-seonokssi": {
+"n": "Seonokssi",
 "short": "",
 "src": "en"
 },
@@ -15894,10 +16713,50 @@ window.VZTR_ZH_HANT_PLACES = {
 "short": "",
 "src": "한국관광공사 TourAPI ChtService2 contentid 3406853"
 },
+"ysu-sopumhana": {
+"n": "Sopum Hana",
+"short": "",
+"src": "en"
+},
+"ysu-soullaunji": {
+"n": "Soul Lounge",
+"short": "",
+"src": "en"
+},
+"ysu-syampein-syawo": {
+"n": "Champagne Shower",
+"short": "",
+"src": "en"
+},
+"ysu-ttabukape": {
+"n": "Ttabu Cafe",
+"short": "",
+"src": "en"
+},
+"ysu-vmbintiji": {
+"n": "VM Vintage",
+"short": "",
+"src": "en"
+},
+"ysu-yeosubintiji": {
+"n": "Yeosu Vintage",
+"short": "",
+"src": "en"
+},
+"ysu-yeosuchanggo": {
+"n": "Yeosu Warehouse",
+"short": "",
+"src": "en"
+},
 "ysu-yeosujeontongseosijang": {
 "n": "麗水西市場",
 "short": "",
 "src": "뜻 옮김·한자 표기(공식 중문 확인 못 함, 11/27 동우님 기준 ②)"
+},
+"ysu-yeosureulmaedeuphapnid": {
+"n": "Knotting Yeosu",
+"short": "",
+"src": "en"
 },
 "ysu-yeosuyesullaendeu": {
 "n": "麗水藝術園",

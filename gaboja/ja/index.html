@@ -41,7 +41,7 @@
 <script src="inapp.js?v=2"></script>
 <script src="alert.js?v=1" defer></script>
 <script src="auth.js?v=4" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
-<script src="i18n-ja-auto.js?v=4f214851"></script><script src="i18n-ja.js?v=4f214851"></script><script src="i18n.js?v=4f214851"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-ja-auto.js?v=ac8a3a42"></script><script src="i18n-ja.js?v=ac8a3a42"></script><script src="i18n.js?v=ac8a3a42"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <style>
 /* Pretendard 1.3.9 (SIL OFL 1.1) — 공식 배포본(orioncactus/pretendard)을 fonts/에 함께 올림 */
@@ -1802,7 +1802,7 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
 <script src="kr-stn.js?v=1"></script>
 <script src="types.js"></script>
 <script src="chars.js?v=fit3"></script>
-<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=15"><\/script><script src="gen.js?v=22"><\/script><script src="samples.js?v=8"><\/script>');</script>
+<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=15"><\/script><script src="gen.js?v=23"><\/script><script src="samples.js?v=8"><\/script>');</script>
 <script>/* 11/19 W8 보기 전용 공유 링크(#v=id): 서버에 보관된 가이드북을 샘플처럼 띄움 — 이 기기엔 저장 안 함(made 없음). 편집 반영은 VZTR_VIEW_EDITS */
 (function () { var m = location.hash.match(/^#v=([A-Za-z0-9]{12})$/); if (!m) { if (/^#v=/.test(location.hash)) { window.VZTR_VIEW = -1; document.documentElement.classList.add('vnosh'); } return; }   /* 11/29 베타2 q08: 잘리거나 틀린 보기 링크(#v=zzz)는 예시 일정 대신 '찾지 못했어요' */
   try { var x = new XMLHttpRequest(); x.open('GET', 'https://vztr-api.d-chive33-a29.workers.dev/plan/' + m[1], false); x.send();
@@ -3522,7 +3522,7 @@ function fixNotes(d, c) {
 // 엔진 입력 = PLAN.inp (없는 옛 일정은 유형·날짜·도시로 복원). 다른 날·메모(같은 장소)·여행 메모는 그대로
 function loadGen(cb) {
   if (window.GABOJA_GEN) { loadGD(() => cb(window.GABOJA_GEN)); return; }
-  loadGD(() => { try { fetch('gen.js?v=22').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
+  loadGD(() => { try { fetch('gen.js?v=23').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
 }
 let regenBusy = false;
 function regenDay(d, c, dep, arr, fno, done0) {
@@ -3698,14 +3698,32 @@ function altPick(id) {
   ['r', 'info', 'est2', 'drv'].forEach(k => delete c[k]);
   Object.assign(c, { n: (meal ? meal + ' — ' : '') + p.n, sh: p.sh || p.n, l: p.l, say: p.say || '', q: p.q, ck: r.o.unknown ? 'no' : 'ok', pid: r.id, tw: r.tw, oh: r.o.ran, k: p.kind === 'restaurant' ? 'f' : 'p', du: r.du, du0: r.du, pl: 0 });
   if (p.oTx) c.info = [['영업', p.oTx]];
+  const legUndo = reLeg(d, idx);
   NOTES[d.no] = (NOTES[d.no] || []).filter(n => !(n.ref && n.lv !== 'gray' && oldName.includes(n.ref)));
   if (r.o.unknown) NOTES[d.no].push({ lv: 'amber', ref: c.sh, t: c.sh + ' 영업시간 전날 확인' });
   d.clash = recompute(d);
   altCtx = null; closeAll(); renderPlan(c.id); renderNow(); renderTrail(); arcCount();
   toast(FM('‘{x}’ → ‘{y}’ 바꿈', { x: oldName, y: c.sh }), () => {
-    st.archive = st.archive.filter(x => x !== rec); Object.keys(c).forEach(k => delete c[k]); Object.assign(c, before); NOTES[d.no] = JSON.parse(notes0);
+    st.archive = st.archive.filter(x => x !== rec); Object.keys(c).forEach(k => delete c[k]); Object.assign(c, before); legUndo(); NOTES[d.no] = JSON.parse(notes0);
     d.clash = recompute(d); refreshAll(); arcCount();
   }, 5000);
+}
+/* 12/3 q06(가상 베타 2차): 장소를 바꿔도 앞뒤 이동 줄은 옛 장소 기준('걸어서 4분') 그대로였음 → 바꾼 곳 좌표로 앞·뒤 이동(분·걷기/대중교통)을 다시 잼.
+   이동 분 = legMin(엔진 legLL과 같은 식) · 상대편 좌표를 모르면(숙소·비행기 등) 그 줄은 그대로 · 돌려놓기 함수를 돌려줌(바꾸기 취소용) */
+function reLeg(d, idx) {
+  const L = d.list, c = L[idx], P = cLL(c), saved = [];
+  if (P) [[idx - 1, idx - 2, true], [idx + 1, idx + 2, false]].forEach(([mi, oi, into]) => {
+    const m = L[mi], o = L[oi]; if (!m || m.k !== 'm' || m.fly || !o || o.fly || isStay(o)) return; const Q = cLL(o); if (!Q) return;
+    const a = into ? Q : P, b = into ? P : Q, mn = Math.max(3, Math.round(legMin(a, b, d.city)));
+    const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2, km = 12742 * Math.asin(Math.sqrt(x));
+    const walk = km * 1.3 <= 1.6 && mn <= Math.max(3, Math.round(km * 1.3 / 4.5 * 60));
+    saved.push([m, JSON.parse(JSON.stringify(m))]);
+    const plain = /^(걸어서|대중교통)$/.test(m.n || '');   // 엔진이 만든 보통 이동 줄만 이름·수단을 바꿈('숙소로'·'이동'·노선 이름은 분만)
+    m.du = mn; if (m.du0 == null) m.du0 = mn;
+    if (plain) { m.mode = walk ? 'walk' : 'train'; m.n = walk ? '걸어서' : '대중교통'; m.mv = (walk ? '걸어서 · 약 ' : '대중교통 · 약 ') + durTx(mn); if (into) { m.to = c.q; delete m.tc; } }
+    else m.mv = String(m.mv || '').replace(/약\s*(\d+시간\s*)?\d+분/, '약 ' + durTx(mn));
+  });
+  return () => saved.forEach(([m, b]) => { Object.keys(m).forEach(k => delete m[k]); Object.assign(m, b); });
 }
 
 /* ---------- 일정 추가 (v9): 이름 또는 구글 지도 링크 → 장소 DB에서 현지 이름·영업시간·머무는 시간을 찾아

@@ -41,6 +41,17 @@
     PUS: { dest: 'bsn', ap: { name: '김해', q: '김해국제공항', say: '입국 심사 → 짐 찾기 → 경전철 표지판', out: ['11:00', '11:00'], back: ['18:00', '18:00'] },
       toBase: (tr, air) => ({ ...((air.toBase || {})['김해'] || {}) }) },
   };
+  /* 12/3 q11(가상 베타 2차: 23:35 인천 도착인데 공항철도 1시간 그대로) — 공항 나서는 시각(도착 + 1시간)이 시내 가는 막차 뒤면 알림.
+     공식으로 확인한 막차만 시각을 씀(2026-12-03 조사): 인천 T1 공항철도 평일 마지막 23:56(airportrailroad.com 시간표) · 나리타 스카이라이너 T1 23:00(keisei.co.jp).
+     나머지 공항은 막차 시각 미확인 → 23:00 넘어 나서면 '막차 시각 확인'만. 심야버스 노선 이름 = 인천공항 공식 안내(N6000·N6002·N6701·N6703, 시각표 미확인) */
+  const LAST_RAIL = { ICN: { t: 23 * 60 + 56, w: '공항철도', alt: '심야버스(N6000·N6002 등)·택시' }, NRT: { t: 23 * 60, w: '스카이라이너', soft: 1 } };   // 나리타는 스카이라이너 뒤에도 다른 열차가 있을 수 있음(공식 미확인) → 알림만, 이동 줄은 그대로
+  const lateArr = (apK, exit) => {   // exit = 공항 나서는 시각(분, 자정 넘으면 1440+)
+    const e = exit % 1440, late = exit >= 1440 || e >= 23 * 60 || e < 5 * 60; if (!late) return null;
+    const L = LAST_RAIL[apK], ex = exit < 1440 && e >= 5 * 60 ? e : e + 1440;
+    const hhmm = String(Math.floor(L ? L.t / 60 : 0)).padStart(2, '0') + ':' + String(L ? L.t % 60 : 0).padStart(2, '0');
+    if (L && ex > L.t) return L.soft ? { lv: 'amber', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · 다른 열차 막차 확인 · 없으면 택시' } : { lv: 'red', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · ' + L.alt + ' 확인', miss: true };
+    return { lv: 'amber', t: '밤늦게 공항을 나와요 · 시내 가는 막차 시각 먼저 확인 · 놓치면 택시·심야버스' };
+  };
   const CAR_POLICY = {
     // 혼잡 배수 [추정] — 참고 수치: 서울 2025 평균 속도 퇴근 18~20시 19.8 · 휴일 평균 23.9km/h (서울시 자료 인용 보도, heraldk 2026-03-13). 자유 흐름 대비 배수는 한국·일본 모두 근거 못 구함
     metro: { peak: 1.3, day: 1.15, night: 1.0, weekend: 1.2 },   // 대도시 안: 평일 07–10·17–20시 peak / 평일 10–17시 day / 그 밖 night / 주말 10–19시 weekend
@@ -1122,6 +1133,22 @@
         const nm = D.clName[at] || baseName, len = until - 20 - t; if (len < 60) return;
         it.push({ k: 'p', s: t, e: t + len, sh: '자유 시간', n: '자유 시간 — ' + nm, say: '근처 산책·기념품', q: D.clQ[at] || nm }); t += len;
       };
+      const lateMv = (apK, exit, mv) => { const z = lateArr(apK, exit); if (!z) return; nt.unshift({ lv: z.lv, t: z.t }); if (z.miss && mv) Object.assign(mv, { mode: 'car', n: '택시·심야버스', mv: '택시·심야버스 · 약 ' + mnTx(mv.e - mv.s) + ' (대략)' }); };   // 12/3 q11
+      /* 12/3 (11/29 남은 것: 야경 취향인데 밤에 한 곳도 없는 날 큰 도시 20% · 작은 도시 41%) — 밤 조각(addBlock 'night')이 영업시간·거리로 못 들어가면
+         지금 자리 30분 안의 밤 한 곳(이름·설명에 야경·전망·야시장 등 NIGHT_OK · 밤 전용 영업 · 술 취향이면 술집)을 하나만. 제목(blocks)엔 안 넣음 */
+      const barX = p => !!p && (p.kind === 'bar' || (p.tg || []).some(x => x === '술집·밤' || x === '야타이'));
+      const nightOne = (until, onlyBar) => {
+        const from = posFrom(at), view = likes.has('@night') && !onlyBar, bar = likes.has('술집·밤');
+        const cs = Object.keys(PL).filter(id => { const p = PL[id]; if (p.city !== city || usedPlaces.has(id) || SEEN.has(id) || banSet.has(id)) return false;
+          const ni = ['sight', 'street', 'event', 'market'].includes(p.kind) && (NIGHT_OK.test([p.n, p.sh, p.say].join(' ')) || twOf(p, false) === 'night');
+          return ((view && ni) || (bar && barX(p) && p.kind !== 'restaurant')) && leg(from, id).m <= (onlyBar ? 20 : 30); }).sort((a, b) => leg(from, a).m - leg(from, b).m).slice(0, 8);
+        for (const id of cs) { const p = PL[id], r = tryPiece({ id: 'must:night:' + id, name: p.sh || p.n, steps: [{ place: id, stay: Math.min(p.st || 60, 60) }], auto: 1 }, date, t, at);   // 'must:' = 하루 장소 수 상한 예외(밤 한 곳)
+          if (r && !r.fail && r.end <= until) { usedPlaces.add(id); push(r.items); nt.push(...r.warn); t = r.end; at = r.loc; POS = r.pos || r.loc; return true; } }
+        return false;
+      };
+      /* 술 취향인데 밤 조각이 온천·야경 등으로 끝나 술집이 0곳이면 21:45 전까지 20분 안 술집 한 곳(2차) */
+      const nightGo = until => { const ok = addBlock('night', until) || nightOne(until);
+        if (likes.has('술집·밤') && t <= toMin('21:45') && !it.some(x => x.pid && barX(PL[x.pid]))) nightOne(until + 30, true); return ok; };
       // 11/25 KRM: 기차 경로 줄 — 역 타는 곳(20분, 갈아탈 땐 '갈아타기') → 기차(승차권 카드) → 내려서 10분 → 시내 이동. 끝 시각을 돌려줌
       let railUsed = false, railReal = 0, railEst = false, busUsed = false;
       /* 11/25 실제 열차 시각: input.rt['서울역|강릉역|20261202'] = [{ no, grade, dep, arr }] (시작 화면이 서버 /train = 국토교통부 TAGO 로 받아 넣음)
@@ -1166,7 +1193,7 @@
         else if (!F) rest(60, '숙소 체크인 · 휴식'); else if (t < toMin('17:30')) { backMv('숙소로 · 약 ', '숙소로'); it.push({ k: 'p', s: t, e: t + 30, sh: '체크인', n: '숙소 체크인', q: BQ }); t += 30; at = base; POS = base; }
         if (!ate.d) gapFill(dinnerAt(toMin('18:00')));   // 11/29 E4: 체크인·휴식 뒤 저녁까지 2시간 가까이 비면 근처 한 곳
         if (!ate.d) { t = Math.max(t, dinnerAt(toMin('18:00'))); if (t <= toMin('20:30')) addMeal('저녁'); }
-        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30')) addBlock('night', toMin('22:30'));   // 11/29 E2: 야경·술 취향이면 여유형도 첫날 밤 조각
+        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30')) nightGo(toMin('22:30'));   // 11/29 E2: 야경·술 취향이면 여유형도 첫날 밤 조각
       };
       // 13b 당일치기: 도착 뒤 ~ 돌아가는 길(leave) 전까지 숙소 없이 채움 — 끼니 시간대면 식사, 아니면 조각(점심·저녁 전에 끊음)
       const dayFill = leave => {
@@ -1225,6 +1252,7 @@
         it.push({ k: 'p', s: arr, e: arr + ex, sh: AP.name + '공항', n: AP.name + '공항 도착', l: AP.l, say: AP.say, q: AP.q });
         const t1 = Rt ? railGo(Rt, arr + ex, BQ) : (it.push({ k: 'm', s: arr + ex, e: arr + ex + tr, mode: 'train', n: TB[1], mv: TB[1] + ' · 약 ' + mnTx(tr), to: BQ }), arr + ex + tr);
         nt.push({ lv: 'gray', t: '입국 심사·짐 찾기 약 1시간 · 붐비면 더 걸려요' });
+        if (!Rt) lateMv(apK, arr + ex, it[it.length - 1].k === 'm' ? it[it.length - 1] : null);
         if (Rt && Rt.segs.filter(g => g.t === 'rail' && !g.bus).length >= 2) nt.push({ lv: 'gray', t: '직통 열차가 없어 갈아타요 · 시간이 오래 걸려요' });   // 11/28 G10
         t = r5(t1); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin(CK || CS ? '19:30' : '22:30')); }
         title = '도착하자마자 ' + (blocks[0] || '동네 산책'); route = [AP.name + '공항'].concat(Rt ? Rt.segs.filter(g => g.t === 'rail').flatMap(g => [g.from, g.to]) : [], [baseName]);
@@ -1242,6 +1270,7 @@
         it.push({ k: 'p', s: arr, e: arr + 60, sh: AP.name + '공항', n: AP.name + '공항 도착', l: AP.l, say: AP.say, q: AP.q });
         const tr = TB[0];
         it.push({ k: 'm', s: arr + 60, e: arr + 60 + tr, mode: 'train', n: TB[1], mv: TB[1] + ' · 약 ' + mnTx(tr) + '', to: BQ });
+        lateMv(apK, arr + 60, it[it.length - 1]);
         t = r5(arr + 60 + tr); if (!DT) { arriveTail('체크인 전 짐만 보관'); if (mustQ.length && t < toMin('21:30')) flushMust(toMin(CK || CS ? '19:30' : '22:30')); }
         title = '도착하자마자 ' + (blocks[0] || '동네 산책'); route = ['집', DA[2], AP.name + '공항', baseName];
         if (DT) { const ro = route; backIntl(true); title = '당일치기 — ' + (blocks[0] || '동네 산책'); route = ro.concat(route.slice(1)); }
@@ -1325,7 +1354,7 @@
         if (!ate.d && !(KRM && away)) gapFill(dinnerAt(toMin('18:30')));   // 11/29 E4 (가상 베타 2차 q01·q07·q19: 오후 4~5시간 공백) — 휴식 뒤 저녁까지 2시간 가까이 비면 근처 한 곳
         if (!ate.d) { t = Math.max(t, dinnerAt(toMin('18:30'))); if (t <= toMin('21:00')) addMeal('저녁'); }
         if (mustQ.length) showGo(toMin(CK || CS ? '20:45' : '22:30'));   // 11/29 T 저녁 뒤 회차
-        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30') && krB <= 60) addBlock('night', toMin('22:00'));   // 야경·밤 산책을 고르면 여유형도 밤 조각 하나
+        if ((F || likes.has('@night') || likes.has('술집·밤')) && !CK && !CS && t <= toMin('20:30') && krB <= 60) nightGo(toMin('22:00'));   // 야경·밤 산책을 고르면 여유형도 밤 조각 하나
         if (mustQ.length) flushMust(toMin(CK || CS ? '19:30' : '22:00'));   // 11/29 E5: 아이·어르신은 남은 must도 19:30까지만(밤 10시 끝 → 못 넣은 곳 메모)
         const atEnd = at;
         if (KRM && away) { t = r5(railGo(krRoute(at, base), t, BQ)); at = base; POS = base; }   // 11/25 KRM: 당일치기 날은 순서 다시 줄 세우기 없이(기차 줄이 고정) 기차로 숙소
