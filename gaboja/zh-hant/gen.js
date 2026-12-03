@@ -44,12 +44,18 @@
   /* 12/3 q11(가상 베타 2차: 23:35 인천 도착인데 공항철도 1시간 그대로) — 공항 나서는 시각(도착 + 1시간)이 시내 가는 막차 뒤면 알림.
      공식으로 확인한 막차만 시각을 씀(2026-12-03 조사): 인천 T1 공항철도 평일 마지막 23:56(airportrailroad.com 시간표) · 나리타 스카이라이너 T1 23:00(keisei.co.jp).
      나머지 공항은 막차 시각 미확인 → 23:00 넘어 나서면 '막차 시각 확인'만. 심야버스 노선 이름 = 인천공항 공식 안내(N6000·N6002·N6701·N6703, 시각표 미확인) */
-  const LAST_RAIL = { ICN: { t: 23 * 60 + 56, w: '공항철도', alt: '심야버스(N6000·N6002 등)·택시' }, NRT: { t: 23 * 60, w: '스카이라이너', soft: 1 } };   // 나리타는 스카이라이너 뒤에도 다른 열차가 있을 수 있음(공식 미확인) → 알림만, 이동 줄은 그대로
+  const LAST_RAIL = { ICN: { t: 23 * 60 + 56, w: '공항철도', alt: '심야버스(N6000·N6002 등)·택시', nb: 1 }, NRT: { t: 23 * 60, w: '스카이라이너', soft: 1 },   // 나리타는 스카이라이너 뒤에도 다른 열차가 있을 수 있음(공식 미확인) → 알림만, 이동 줄은 그대로
+    /* 12/3 공항 8곳 공식 시각표 조사(평일) — 확인된 것만. 김해(경전철 페이지 2020년)·제주(출처끼리 다름)·대구(시각표 없음)는 미확인 → 일반 '막차 확인' 알림 */
+    GMP: { t: 24 * 60 + 34, w: '공항철도', soft: 1 },   // 김포공항→서울역 일반열차 00:34(airportrailroad.com) · 5·9호선 미확인 → 알림만
+    KIX: { t: 23 * 60 + 9, w: 'JR 간쿠 쾌속', soft: 1 },   // JR 오사카 방면 23:09(2026-10-03 개정, jr-odekake) · 난카이는 더 늦을 수 있음(23:55, 행선 판독 못 함) → 알림만
+    HND: { t: 24 * 60 + 10, w: '게이큐·모노레일', alt: '심야버스(신주쿠·이케부쿠로)·택시', nb: 1 },   // 3터미널 게이큐 0:08(2026-11-24 개정)·모노레일 0:10(2025-03판), 심야버스 0:20~2:20(tokyo-haneda.com)
+    FUK: { t: 23 * 60 + 21, w: '국내선 가는 연락버스', alt2: '시내 직행버스 막차 확인', soft: 1 },   // 국제선→국내선(지하철역) 무료 연락버스 23:21(fukuoka-airport.jp, 방향 표기 없음) → 알림만
+    CTS: { t: 23 * 60 + 21, w: 'JR 쾌속 에어포트', alt: '택시' } };   // 신치토세→삿포로 23:21 매일(jrhokkaidonorikae.com) · 버스 22:55가 더 이름
   const lateArr = (apK, exit) => {   // exit = 공항 나서는 시각(분, 자정 넘으면 1440+)
     const e = exit % 1440, late = exit >= 1440 || e >= 23 * 60 || e < 5 * 60; if (!late) return null;
     const L = LAST_RAIL[apK], ex = exit < 1440 && e >= 5 * 60 ? e : e + 1440;
-    const hhmm = String(Math.floor(L ? L.t / 60 : 0)).padStart(2, '0') + ':' + String(L ? L.t % 60 : 0).padStart(2, '0');
-    if (L && ex > L.t) return L.soft ? { lv: 'amber', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · 다른 열차 막차 확인 · 없으면 택시' } : { lv: 'red', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · ' + L.alt + ' 확인', miss: true };
+    const lt = L ? L.t % 1440 : 0, hhmm = String(Math.floor(lt / 60)).padStart(2, '0') + ':' + String(lt % 60).padStart(2, '0');
+    if (L && ex > L.t) return L.soft ? { lv: 'amber', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · ' + (L.alt2 || '다른 열차 막차 확인') + ' · 없으면 택시' } : { lv: 'red', t: L.w + ' 막차(' + hhmm + ') 뒤에 나와요 · ' + L.alt + ' 확인', miss: true, nb: !!L.nb };
     return { lv: 'amber', t: '밤늦게 공항을 나와요 · 시내 가는 막차 시각 먼저 확인 · 놓치면 택시·심야버스' };
   };
   const CAR_POLICY = {
@@ -1133,7 +1139,7 @@
         const nm = D.clName[at] || baseName, len = until - 20 - t; if (len < 60) return;
         it.push({ k: 'p', s: t, e: t + len, sh: '자유 시간', n: '자유 시간 — ' + nm, say: '근처 산책·기념품', q: D.clQ[at] || nm }); t += len;
       };
-      const lateMv = (apK, exit, mv) => { const z = lateArr(apK, exit); if (!z) return; nt.unshift({ lv: z.lv, t: z.t }); if (z.miss && mv) Object.assign(mv, { mode: 'car', n: '택시·심야버스', mv: '택시·심야버스 · 약 ' + mnTx(mv.e - mv.s) + ' (대략)' }); };   // 12/3 q11
+      const lateMv = (apK, exit, mv) => { const z = lateArr(apK, exit); if (!z) return; nt.unshift({ lv: z.lv, t: z.t }); if (z.miss && mv) { const tn = z.nb ? '택시·심야버스' : '택시'; Object.assign(mv, { mode: 'car', n: tn, mv: tn + ' · 약 ' + mnTx(mv.e - mv.s) + ' (대략)' }); } };   // 12/3 q11
       /* 12/3 (11/29 남은 것: 야경 취향인데 밤에 한 곳도 없는 날 큰 도시 20% · 작은 도시 41%) — 밤 조각(addBlock 'night')이 영업시간·거리로 못 들어가면
          지금 자리 30분 안의 밤 한 곳(이름·설명에 야경·전망·야시장 등 NIGHT_OK · 밤 전용 영업 · 술 취향이면 술집)을 하나만. 제목(blocks)엔 안 넣음 */
       const barX = p => !!p && (p.kind === 'bar' || (p.tg || []).some(x => x === '술집·밤' || x === '야타이'));
