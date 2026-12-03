@@ -3323,6 +3323,7 @@ else if (qsS && (/^q[0-9]$/.test(qsS) || ['intro', 'result', 'types', 'method', 
 } else if (/^(q0|types|method)$/.test(GO_TO)) {   // 11/26 밤 가이드북 '새 여행' = test?from=app&go=new → 유형 있으면 일정 방식부터, 없으면 질문부터 (뒤로 = 가이드북)   // 11/25 새 첫 페이지 버튼: 내 유형 알아보기 = ?go=q0 · 여행 성향들 둘러보기 = ?go=types · 11/26 밤~ 주소 /test · /types (앱에서 온 것·# 있는 주소는 아님)
   if (GO_TO === 'q0') { S.ans = []; S.shuffle = Q.map(q => shuffled(q.o.map((_, i) => i))); }
   S.hist = FROM_APP ? [] : ['intro']; S.step = GO_TO; render();
+  if (GO_TO === 'q0' && window.vztrHit) vztrHit('start');   // 12/4: 첫 페이지 '내 유형 알아보기'(/test)로 바로 질문에 들어오면 go()를 안 거쳐 '질문 시작'이 0으로 세이던 것
 } else if (location.hash) route(); else render();
 S.booted = true;
 </script>
