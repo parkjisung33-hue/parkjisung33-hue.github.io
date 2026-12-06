@@ -199,8 +199,8 @@ html.ph .ctas .gh { padding-bottom: 6px; }
   <div id="wins" aria-hidden="true"></div>
   <div class="tx">
     <h1 class="hl">이번 여행, 나답게.</h1>
-    <p class="q">내 자리는 어디일까?</p>
-    <div class="ctas"><a class="cta" href="test">내 유형 알아보기</a><a class="gh" href="types">여행 성향들 둘러보기</a><button type="button" class="al1" id="alBtn" hidden data-noi18n></button><a class="al1" id="myTrip" href="trip" hidden>내 일정 이어보기 ›</a><a class="al1" id="planGo" href="test?go=plan">여행 일정 바로 만들기 ›</a></div>
+    <div data-nosnippet><p class="q">내 자리는 어디일까?</p>
+    <div class="ctas"><a class="cta" href="test">내 유형 알아보기</a><a class="gh" href="types">여행 성향들 둘러보기</a><button type="button" class="al1" id="alBtn" hidden data-noi18n></button><a class="al1" id="myTrip" href="trip" hidden>내 일정 이어보기 ›</a><a class="al1" id="planGo" href="test?go=plan">여행 일정 바로 만들기 ›</a></div></div><!-- 12/7 구글 검색 설명에 버튼 글자 안 끌려가게 -->
   </div>
   <div class="top">
     <div class="lg"><b class="vz" data-noi18n>vztr<i>.</i></b></div>
@@ -228,7 +228,7 @@ setTheme(DK ? 'dark' : 'light');
 /* 언어별 표 — 키 = 한국어. B(중국어) 세션은 'zh-hans'·'zh-hant' 묶음을 en과 같은 키로 더함(빠진 키는 영어) · TITLE = 탭 제목 */
 const LD = { en: { '이번 여행, 나답게.': 'Pack your personality.', '내 자리는 어디일까?': 'Which seat is yours?', '내 유형 알아보기': 'Find your type', '여행 성향들 둘러보기': 'Browse travel types',
   '내 일정 이어보기 ›': 'Back to my trip ›', '여행 일정 바로 만들기 ›': 'Plan a trip now ›', '개인정보처리방침': 'Privacy Policy', '이용약관': 'Terms of Use', '언어': 'Language',
-  '로컬 탐험형': 'Explorers', '취향 수집형': 'Curators', '명소 정복형': 'Sightseers', '힐링 충전형': 'Rechargers', TITLE: 'VZTR — Pack your personality.' },
+  '로컬 탐험형': 'Explorers', '취향 수집형': 'Curators', '명소 정복형': 'Sightseers', '힐링 충전형': 'Rechargers', TITLE: 'VZTR — Travel Test & Trip Planner' },   // 12/7 동우님 구글 제목 2번(빌드 TITLE·OG와 같게)
   ja: { '이번 여행, 나답게.': '旅は、自分らしく。', '내 자리는 어디일까?': 'あなたの席は、どこ？', '내 유형 알아보기': '自分のタイプを見る', '여행 성향들 둘러보기': '旅のタイプを見てみる',
   '내 일정 이어보기 ›': '自分のプランに戻る ›', '여행 일정 바로 만들기 ›': 'すぐに旅程をつくる ›', '개인정보처리방침': 'プライバシーポリシー', '이용약관': '利用規約', '언어': '言語',
   '로컬 탐험형': 'ローカル探検派', '취향 수집형': 'こだわり収集派', '명소 정복형': '名所制覇派', '힐링 충전형': 'まったり充電派', TITLE: 'VZTR — 旅は、自分らしく。' },
