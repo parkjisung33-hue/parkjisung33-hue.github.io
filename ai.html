@@ -107,8 +107,11 @@
   .toc .row{cursor:pointer}
   .toc b{transition:color .3s ease}
   .toc .row:hover b,.toc .row.on b{color:var(--red)}
-  .toc.has .row:not(.on) em{display:none}
-  .toc .row.rev em{animation:fadein .5s ease both}
+  /* folds: description / thumbnails open and close by smoothly changing height + fading */
+  .fold{display:grid;grid-template-rows:1fr;opacity:1;
+    transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1),opacity .45s ease}
+  .fold > div{min-height:0;overflow:hidden}
+  .fold.shut{grid-template-rows:0fr;opacity:0}
   .hint{margin-top:auto;font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;
     text-transform:uppercase;color:var(--tx2)}
 
@@ -130,8 +133,7 @@
   .cat__cap .tog::before{content:"+ OPEN"}
 
   /* thumbnails that open under the selected project's text */
-  .tth{position:relative;margin-top:1.1cqw;transition:opacity .34s ease,transform .34s ease}
-  .tth.out{opacity:0;transform:translateY(12px)}
+  .tth{position:relative;margin-top:1.1cqw}
   .tth .ph{margin:0;cursor:pointer}
   .tth .ph img{display:block;width:100%;height:100%;object-fit:cover;background:#2a2a2a;
     opacity:.55;transition:opacity .2s ease}
@@ -142,14 +144,14 @@
   .lab{font-family:var(--mono);letter-spacing:0.14em;text-transform:uppercase;color:var(--red);white-space:nowrap}
   .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
   @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-  @keyframes sink{to{opacity:0;transform:translateY(16px)}}
+  @keyframes fadeout{to{opacity:0}}
   @keyframes fadein{from{opacity:0}}
 
   /* big image in the right area */
   .big{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
     gap:0.9cqw;padding:3.4cqw 0 1cqw}
   .big.on{display:flex;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-  .big.out{animation:sink .34s ease both}
+  .big.out{animation:fadeout .45s ease both}
   .big img{max-width:80%;max-height:min(calc(100% - 2.4cqw),34cqw);object-fit:contain;display:block;cursor:pointer}
   .big__cap{font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2)}
   .big__cap .n{color:var(--red);margin-right:0.8cqw}
@@ -195,8 +197,8 @@
       <div class="sh__left">
         <h1 class="sh__title">AI</h1>
         <div class="toc" id="toc">
-          <span class="n">01</span><span class="row" data-open="gshock"><b>G-SHOCK</b> <i>AI Image · Contest Entry</i><em>&ldquo;Santa's Day&rdquo; — a series of 4 plus 2 product cuts for the G-SHOCK AI image contest (Dec 2026). The real watch is composited back in, so the dial and logo match exactly</em></span>
-          <span class="n">02</span><span class="row" data-open="vztr"><b>VZTR</b> <i>AI App Development · <a href="https://vztr.app" target="_blank" rel="noopener">vztr.app ↗</a></i><em>A personality-based travel planner, built solo with Claude Code — planning, brand, UI/UX and launch (Dec 2026). 1,375 places · 19 cities in Korea &amp; Japan · 4 languages</em></span>
+          <span class="n">01</span><div class="row" data-open="gshock"><b>G-SHOCK</b> <i>AI Image · Contest Entry</i><div class="fold ef"><div><em>&ldquo;Santa's Day&rdquo; — a series of 4 plus 2 product cuts for the G-SHOCK AI image contest (Dec 2026). The real watch is composited back in, so the dial and logo match exactly</em></div></div><div class="fold tf shut"><div><div class="tth tth--g"></div></div></div></div>
+          <span class="n">02</span><div class="row" data-open="vztr"><b>VZTR</b> <i>AI App Development · <a href="https://vztr.app" target="_blank" rel="noopener">vztr.app ↗</a></i><div class="fold ef"><div><em>A personality-based travel planner, built solo with Claude Code — planning, brand, UI/UX and launch (Dec 2026). 1,375 places · 19 cities in Korea &amp; Japan · 4 languages</em></div></div><div class="fold tf shut"><div><div class="tth tth--v"></div></div></div></div>
         </div>
         <p class="hint">Select a project to open its gallery</p>
       </div>
@@ -204,7 +206,7 @@
       <div class="R" id="R">
         <div class="covers" id="covers">
           <figure class="cat" data-open="gshock" style="--i:0"><div class="cat__img"><img src="assets/ai/cover_gshock_t.jpg" alt="G-SHOCK — Santa's Day, sleigh"></div><figcaption class="cat__cap"><span><span class="n">01</span><b>G-SHOCK</b> &nbsp;Santa's Day</span><span class="tog"></span></figcaption></figure>
-          <figure class="cat" data-open="vztr" style="--i:1"><div class="cat__img"><img src="assets/ai/cover_vztr_t.jpg" alt="VZTR — travel planner"></div><figcaption class="cat__cap"><span><span class="n">02</span><b>VZTR</b> &nbsp;Travel Planner</span><span class="tog"></span></figcaption></figure>
+          <figure class="cat" data-open="vztr" style="--i:1"><div class="cat__img"><img src="assets/ai/cover_vztr_t.jpg" alt="VZTR — wordmark and characters"></div><figcaption class="cat__cap"><span><span class="n">02</span><b>VZTR</b> &nbsp;Travel Planner</span><span class="tog"></span></figcaption></figure>
         </div>
         <div class="big" id="big" aria-hidden="true">
           <button class="big__x" id="bigX" aria-label="Close">&times;</button>
@@ -303,43 +305,46 @@
   function show(i){if(!shown.length)return;idx=(i+shown.length)%shown.length;var x=shown[idx],n=shown.length;
     bigImg.src=full(x);
     bigCap.innerHTML='<span class="n">'+('0'+(idx+1)).slice(-2)+' / '+('0'+n).slice(-2)+'</span>'+x.c;
-    document.querySelectorAll('.tth .ph').forEach(function(f){f.classList.toggle('on',+f.getAttribute('data-k')===idx);});}
+    document.querySelectorAll('.row.on .tth .ph').forEach(function(f){f.classList.toggle('on',+f.getAttribute('data-k')===idx);});}
   function build(box,k,anim){
     if(k==='gshock'){box.innerHTML=G.map(function(x,i){return '<figure class="ph'+(anim?' rise':'')+'" data-k="'+i+'" style="--i:'+i+'"><img src="'+thumb(x)+'" alt=""></figure>';}).join('');return G;}
     return fitV(box,VS,anim);
+  }
+  var rows=[].slice.call(toc.querySelectorAll('.row')),clr;
+  function rowOf(k){return toc.querySelector('.row[data-open="'+k+'"]');}
+  function fold(k){   /* k = open project, or null = all closed */
+    rows.forEach(function(r){var on=r.getAttribute('data-open')===k;
+      r.classList.toggle('on',on);
+      r.querySelector('.ef').classList.toggle('shut',!!k&&!on);
+      r.querySelector('.tf').classList.toggle('shut',!on);});
+    clearTimeout(clr);   /* empty the folded-away thumbnails once they have faded */
+    clr=setTimeout(function(){rows.forEach(function(r){if(r.getAttribute('data-open')!==cur)r.querySelector('.tth').innerHTML='';});},700);
   }
   function open(k){
     if(busy)return;
     if(cur===k){close();return;}
     cur=k;
-    document.querySelectorAll('.tth').forEach(function(t){t.remove();});
-    toc.classList.add('has');
-    toc.querySelectorAll('.row').forEach(function(r){r.classList.remove('rev');r.classList.toggle('on',r.getAttribute('data-open')===k);});
-    var box=document.createElement('div');box.className='tth tth--'+(k==='gshock'?'g':'v');
-    toc.querySelector('.row[data-open="'+k+'"]').appendChild(box);
-    shown=build(box,k,true);
+    shown=build(rowOf(k).querySelector('.tth'),k,true);
+    fold(k);
     covers.classList.remove('back');covers.classList.add('off');
     big.classList.remove('out');restart(big,'on');big.setAttribute('aria-hidden','false');
     show(0);
   }
   function close(){
     if(!cur||busy)return;busy=true;
-    var t=document.querySelector('.tth');if(t)t.classList.add('out');
+    cur=null;fold(null);
     big.classList.add('out');
     setTimeout(function(){
-      if(t)t.remove();
-      toc.querySelectorAll('.row').forEach(function(r){if(!r.classList.contains('on'))r.classList.add('rev');r.classList.remove('on');});
-      toc.classList.remove('has');
       big.classList.remove('on','out');big.setAttribute('aria-hidden','true');bigImg.removeAttribute('src');
       covers.classList.remove('off');restart(covers,'back');
-      cur=null;shown=[];busy=false;
-    },340);
+      shown=[];busy=false;
+    },450);
   }
-  document.addEventListener('mouseover',function(e){var f=e.target.closest('.tth .ph');if(f)show(+f.getAttribute('data-k'));});
+  document.addEventListener('mouseover',function(e){var f=e.target.closest('.row.on .tth .ph');if(f)show(+f.getAttribute('data-k'));});
   document.addEventListener('click',function(e){
     var t=e.target;
     if(t.closest('a[href]')||t.closest('.theme-tog'))return;
-    var f=t.closest('.tth .ph');if(f){show(+f.getAttribute('data-k'));return;}
+    var f=t.closest('.row.on .tth .ph');if(f){show(+f.getAttribute('data-k'));return;}
     if(cur&&t===bigImg){show(idx+1);return;}
     if(t.closest('.big__x')){close();return;}
     var o=t.closest('[data-open]');if(o){open(o.getAttribute('data-open'));return;}
@@ -350,7 +355,7 @@
     if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);
   });
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
-    if(cur!=='vztr'||busy)return;var box=document.querySelector('.tth');if(box){shown=fitV(box,VS,false);show(idx);}},150);});
+    if(cur!=='vztr'||busy)return;var box=rowOf('vztr').querySelector('.tth');if(box){shown=fitV(box,VS,false);show(idx);}},150);});
 })();
 </script>
 </body>
