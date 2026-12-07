@@ -7,12 +7,12 @@
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=2">
-<meta name="description" content="AI product work by Dongwoo Kim (김동우): VZTR, a personality-based travel planner built solo with AI — service planning, brand, UI/UX and AI-assisted development.">
+<meta name="description" content="AI work by Dongwoo Kim (김동우): G-SHOCK “Santa’s Day” AI image series, and VZTR, a personality-based travel planner built solo with AI — app screens, carousels and social images.">
 <link rel="canonical" href="https://larchive.page/ai.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="L'ARCHIVE — Dongwoo Kim">
 <meta property="og:title" content="AI — L&#x27;ARCHIVE | Dongwoo Kim (김동우)">
-<meta property="og:description" content="AI product work by Dongwoo Kim (김동우): VZTR, a personality-based travel planner built solo with AI — service planning, brand, UI/UX and AI-assisted development.">
+<meta property="og:description" content="AI work by Dongwoo Kim (김동우): G-SHOCK “Santa’s Day” AI image series, and VZTR, a personality-based travel planner built solo with AI — app screens, carousels and social images.">
 <meta property="og:url" content="https://larchive.page/ai.html">
 <meta property="og:image" content="https://larchive.page/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,8 @@
     --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
     --mono:"SF Mono",ui-monospace,"Cascadia Mono","Courier New",monospace;
   }
-  html,body{height:100%}
+  html{height:auto}
+  body{min-height:100dvh}   /* page grows when a gallery opens, so overlays cover it all */
   body{
     background:var(--paper);color:var(--tx);font-family:var(--sans);
     -webkit-font-smoothing:antialiased;position:relative;
@@ -76,101 +77,124 @@
   [data-theme="light"] .tex{mix-blend-mode:multiply;filter:invert(1);opacity:.06}
 
   /* 16:9 sheet, scales to fit either dimension; cqw = 1% of sheet width */
-  .sheet{
-    width:100%;
-    min-height:100dvh;
-    background:transparent;
-    position:relative;
-    container-type:inline-size;
-    display:flex;flex-direction:column;
-    padding:clamp(16px,2.2vw,42px) var(--pad);
-  }
+  .sheet{width:100%;min-height:100dvh;background:transparent;position:relative;
+    container-type:inline-size;display:flex;flex-direction:column;
+    padding:clamp(16px,2.2vw,42px) var(--pad)}
 
-  /* top brand label */
-  .sh__nav{
-    display:flex;gap:clamp(14px,1.8vw,35px);
-    font-family:var(--mono);
-    font-size:0.82cqw;font-weight:700;letter-spacing:0.12em;
-    text-transform:uppercase;
-    position:relative;z-index:1;
-  }
+  /* top nav */
+  .sh__nav{display:flex;gap:clamp(14px,1.8vw,35px);font-family:var(--mono);
+    font-size:0.82cqw;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+    position:relative;z-index:1}
   .sh__nav a{color:var(--tx);text-decoration:none;transition:color .3s ease}
   .sh__nav a:hover,.sh__nav a.active{color:var(--red)}
 
-  /* main = left column (title + toc) / right grid */
+  /* main = left column (title + toc) / right category cards */
   .sh__main{flex:1;display:flex;padding-top:2.1cqw;min-height:0;position:relative;z-index:1}
-
-  .sh__left{flex:1 1 auto;display:flex;flex-direction:column}
-  .sh__title{
-    font-family:var(--sans);font-weight:800;
-    font-size:4.6cqw;letter-spacing:-.03em;line-height:.8;
-    text-transform:uppercase;margin-left:-0.03em;
-    color:var(--red);                 /* dark(흑): burgundy */
-  }
-  [data-theme="light"] .sh__title{color:var(--tx)}   /* light(백): black */
-  .toc{margin-top:3.0cqw;display:grid;
-    grid-template-columns:3.4cqw auto;
-    row-gap:1.5cqw;
-    font-size:0.86cqw;letter-spacing:0.02em;color:var(--tx2)}
+  .sh__left{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding-right:3cqw}
+  .sh__title{font-family:var(--sans);font-weight:800;font-size:4.6cqw;letter-spacing:-.03em;
+    line-height:.8;text-transform:uppercase;margin-left:-0.03em;color:var(--red)}
+  [data-theme="light"] .sh__title{color:var(--tx)}
+  .toc{margin-top:3.0cqw;display:grid;grid-template-columns:3.4cqw auto;row-gap:1.9cqw;
+    font-size:0.86cqw;letter-spacing:0.02em;color:var(--tx2);max-width:34cqw}
   .toc .n{color:var(--red);font-family:var(--mono);padding-top:0.14cqw}
-  .toc b{font-weight:800;color:var(--tx);letter-spacing:0.04em;
-    text-transform:uppercase;font-size:1.02cqw}
-  .toc i{font-style:normal;color:var(--red);font-family:var(--mono);
-    font-size:0.62cqw;letter-spacing:0.1em;text-transform:uppercase;
-    margin-left:0.5cqw;vertical-align:0.12em}
+  .toc b{font-weight:800;color:var(--tx);letter-spacing:0.04em;text-transform:uppercase;font-size:1.02cqw}
+  .toc i{font-style:normal;color:var(--red);font-family:var(--mono);font-size:0.62cqw;
+    letter-spacing:0.1em;text-transform:uppercase;margin-left:0.5cqw;vertical-align:0.12em}
   .toc i a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease}
   .toc i a:hover{border-bottom-color:currentColor}
-  .toc em{display:block;font-style:normal;color:var(--tx2);
-    margin-top:0.32cqw;font-size:0.8cqw;letter-spacing:0.01em}
+  .toc em{display:block;font-style:normal;color:var(--tx2);margin-top:0.32cqw;font-size:0.8cqw;
+    letter-spacing:0.01em;line-height:1.45}
+  .toc .row{cursor:pointer}
+  .toc .row:hover b{color:var(--red)}
+  .hint{margin-top:auto;font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--tx2)}
 
-  /* right 3x3 grid (landscape 3:2 cells) */
-  .sh__grid{flex:0 0 auto;width:54cqw;margin-left:auto;margin-right:0;
-    position:relative;
-    display:grid;grid-template-columns:repeat(3,16.6cqw);
-    justify-content:space-between;row-gap:3.4cqw;align-content:space-between}
-  .cell{display:flex;flex-direction:column}
-  .cell img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;
-    background:#2a2a2a}
-  .cell--hero{grid-column:1/3;grid-row:1/3}
-  .cell--hero img{aspect-ratio:auto;flex:1 1 0;min-height:0;height:100%}
-  .cell figcaption{margin-top:0.66cqw;font-size:0.6cqw;
-    letter-spacing:0.14em;color:var(--tx2)}
+  /* right: two category cards (4:5) */
+  .cats{flex:0 0 auto;width:58cqw;margin-left:auto;display:grid;
+    grid-template-columns:repeat(2,28cqw);justify-content:space-between;align-content:start}
+  .cat{cursor:pointer;display:flex;flex-direction:column}
+  .cat__img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#2a2a2a}
+  .cat__img img{width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+  .cat:hover .cat__img img{transform:scale(1.035)}
+  .cats.has-open .cat:not(.on) .cat__img img{filter:grayscale(1) brightness(.82);opacity:.55}
+  .cat__cap{margin-top:0.8cqw;display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2)}
+  .cat__cap b{color:var(--tx);font-weight:700;font-size:0.82cqw;letter-spacing:0.12em}
+  .cat__cap .n{color:var(--red);margin-right:0.7cqw}
+  .cat__cap .tog{color:var(--red);white-space:nowrap}
+  .cat__cap .tog::before{content:"+ OPEN"}
+  .cat.on .cat__cap .tog::before{content:"\2013  CLOSE"}
 
   /* footer */
-  .sh__foot{display:flex;justify-content:space-between;align-items:flex-end;
+  .sh__foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.6cqw;
     font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.08em;
     color:var(--tx2);text-transform:uppercase;line-height:1.5;position:relative;z-index:1}
-  .sh__foot .foot__right{flex:0 0 auto;width:54cqw;display:flex;
-    justify-content:space-between;align-items:flex-end}
+  .sh__foot .foot__right{flex:0 0 auto;width:58cqw;display:flex;justify-content:space-between;align-items:flex-end}
   .sh__foot .mid{display:flex;gap:2.4cqw}
   .sh__foot .col span{display:block}
-  .sh__foot .col span:first-child{color:var(--red)}   /* [SS.01] code -> burgundy */
-  .sh__foot .right{margin-right:0;text-align:right}
+  .sh__foot .col span:first-child{color:var(--red)}
+  .sh__foot .right{text-align:right}
 
-  /* clickable cells */
-  .cell{cursor:pointer}
-  .cell img{transition:filter .25s ease}
-  .cell:hover img{filter:brightness(1.06)}
+  /* ===== drawer: gallery that unfolds under the sheet ===== */
+  .drawer{position:relative;z-index:1;container-type:inline-size;padding:0 var(--pad);
+    scroll-margin-top:clamp(40px,3.6vw,72px);   /* keep the pane head clear of the fixed theme toggle */
+    display:none}
+  .drawer.open{display:block}
+  /* unfold: images rise in one after another (--i set by script) */
+  .pane.on .ph,.pane.on .grp__lab,.pane.on .cap{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay:calc(var(--i,0) * 40ms)}
+  .pane.on .pane__head{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+  @media (prefers-reduced-motion:reduce){.pane.on *{animation:none!important}}
+  .pane{display:none;padding:3.2cqw 0 4.4cqw;border-top:1px solid color-mix(in srgb,var(--tx2) 35%,transparent)}
+  .pane.on{display:block}
+  .pane__head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.6cqw}
+  .pane__title{font-family:var(--sans);font-weight:800;font-size:3.2cqw;letter-spacing:-.03em;
+    line-height:.8;text-transform:uppercase;color:var(--red)}
+  [data-theme="light"] .pane__title{color:var(--tx)}
+  .pane__meta{font-family:var(--mono);font-size:0.66cqw;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--tx2);text-align:right;line-height:1.7}
+  .pane__meta a{color:var(--red);text-decoration:none}
+  .pane__meta a:hover{text-decoration:underline}
+  .pane__x{background:none;border:0;cursor:pointer;color:var(--tx);opacity:.55;font-family:var(--mono);
+    font-size:1.6cqw;line-height:1;margin-left:2cqw;transition:opacity .2s ease}
+  .pane__x:hover{opacity:1}
+  .grp{margin-top:2.6cqw}
+  .grp:first-of-type{margin-top:0}
+  .grp__lab{font-family:var(--mono);font-size:0.62cqw;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--red);margin-bottom:0.9cqw}
+  /* justified row: every item gets width in proportion to its aspect ratio (--a) -> equal heights */
+  .jrow{display:flex;gap:0.9cqw;align-items:flex-start}
+  .jrow > *{flex:var(--a) 1 calc(var(--g,0) * 0.9cqw);min-width:0}   /* --g = inner gaps of a nested row, so all images end up the same height */
+  .jrow .sub{display:flex;flex-direction:column}
+  .jrow .sub .jrow{gap:0.9cqw}
+  .join{display:flex;gap:0}
+  .join > figure{flex:var(--a) 1 0;min-width:0}
+  .ph{margin:0;cursor:zoom-in}
+  .ph img{width:100%;aspect-ratio:var(--a);object-fit:cover;display:block;background:#2a2a2a;
+    transition:filter .25s ease}
+  .ph:hover img{filter:brightness(1.06)}
+  .ph figcaption,.cap{margin-top:0.6cqw;font-family:var(--mono);font-size:0.56cqw;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--tx2)}
+  .join .ph figcaption{display:none}
+  .gap-l{margin-left:2.2cqw}
 
-  /* ===== in-grid lightbox — fills only the right-half grid area ===== */
-  /* background = page paper colour, so body::before/after effects sit on top
-     and it matches the page exactly in both 흑 / 백 themes */
-  .gb{position:absolute;inset:0;z-index:20;display:none;
-    flex-direction:column;align-items:center;justify-content:center;
-    gap:1.3cqw;background:transparent;cursor:pointer}
-  .gb.open{display:flex}
-  /* hide the 9 thumbnails while open so the real page background (paper +
-     grunge tex + gradient + grain) shows through unchanged — no seam */
-  .sh__grid.lb-open .cell{visibility:hidden}
-  .gb__img{max-width:100%;max-height:80%;width:auto;height:auto;
-    object-fit:contain;display:block}
-  .gb__cap{font-family:var(--mono);color:var(--tx2);
-    font-size:0.72cqw;letter-spacing:0.14em;text-transform:uppercase;text-align:center}
-  .gb__close{position:absolute;top:-0.4cqw;right:-0.4cqw;
-    font-family:var(--mono);font-size:1.5cqw;line-height:1;
-    color:var(--tx);opacity:.55;background:none;border:0;cursor:pointer;
-    padding:0.4cqw 0.55cqw;transition:opacity .2s ease}
-  .gb__close:hover{opacity:1}
+  /* ===== full-screen viewer ===== */
+  .lb{position:fixed;inset:0;z-index:9000;background:var(--paper);display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;display:block}
+  .lb__cap{font-family:var(--mono);color:var(--tx2);font-size:clamp(10px,.72vw,13px);
+    letter-spacing:0.14em;text-transform:uppercase;text-align:center}
+  .lb__nav{position:absolute;top:0;bottom:0;width:18vw;background:none;border:0;cursor:pointer;
+    color:var(--tx);opacity:.4;font-family:var(--mono);font-size:clamp(18px,1.6vw,30px);transition:opacity .2s ease}
+  .lb__nav:hover{opacity:1}
+  .lb__prev{left:0;text-align:left;padding-left:var(--pad)}
+  .lb__next{right:0;text-align:right;padding-right:var(--pad)}
+  .lb__x{position:absolute;top:clamp(15px,2.1vw,40px);left:var(--pad);background:none;border:0;cursor:pointer;
+    color:var(--tx);opacity:.55;font-family:var(--mono);font-size:clamp(16px,1.4vw,26px);line-height:1}
+  .lb__x:hover{opacity:1}
 
   /* ===== black/white theme toggle (POSITIVE / NEGATIVE) — fixed top-right ===== */
   .theme-tog{position:fixed;top:clamp(15px,2.1vw,40px);right:var(--pad);z-index:10000;
@@ -182,16 +206,11 @@
     border-bottom:1.5px solid transparent;padding-bottom:2px;line-height:1}
   .theme-tog .opt.on{color:var(--red);border-bottom-color:var(--red)}
   .theme-tog .sep{color:var(--tx2);opacity:.5;font-weight:400}
+  .lb.open ~ .theme-tog{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
   <div class="tex" aria-hidden="true"></div>
-
-  <button class="theme-tog" id="themeTog" aria-label="Toggle positive / negative theme">
-    <span class="opt" data-v="light">POSITIVE</span>
-    <span class="sep">/</span>
-    <span class="opt" data-v="dark">NEGATIVE</span>
-  </button>
 
   <section class="sheet">
     <nav class="sh__nav">
@@ -206,29 +225,15 @@
       <div class="sh__left">
         <h1 class="sh__title">AI</h1>
         <div class="toc">
-          <span class="n">VZTR</span><span><b>VZTR</b> <i><a href="https://vztr.app" target="_blank" rel="noopener">Travel Planner · vztr.app ↗</a></i><em>Solo project, from idea to launch (Dec 2026) — service planning, brand, UI/UX and AI-assisted development with Claude Code. A personality-based itinerary engine with 1,375 places across 19 cities in Korea &amp; Japan, in four languages</em></span>
-          <span class="n">1.1</span><span><b>16 Travel Types</b> <i>Personality Test</i><em>16 traveler types in four families — Explorers, Curators, Sightseers, Rechargers — each with its own character</em></span>
-          <span class="n">1.2</span><span><b>Boarding Pass</b> <i>Itinerary UI</i><em>Each trip day opens like a boarding pass — flight, airport time and route at a glance</em></span>
-          <span class="n">1.3</span><span><b>Type Test</b> <i>Question Design</i><em>Ten situational questions that read travel style through choices, not self-labels</em></span>
-          <span class="n">1.4</span><span><b>Travel Match</b> <i>Share Card</i><em>Compatibility card between two travelers' types, built to be shared</em></span>
-          <span class="n">1.5</span><span><b>Characters</b> <i>Brand System</i><em>&ldquo;Pack your personality.&rdquo; — 16 characters, brand identity and UI rules</em></span>
-          <span class="n">1.6</span><span><b>Next Step</b> <i>On-Trip Mode</i><em>During the trip, one card — next stop, time left, directions and time adjust</em></span>
+          <span class="n">01</span><span class="row" data-open="gshock"><b>G-SHOCK</b> <i>AI Image · Contest Entry</i><em>&ldquo;Santa's Day&rdquo; — a four-image series made for the G-SHOCK AI image contest (Dec 2026), plus two single product cuts. Generated with AI image models; each watch was rebuilt on a grey stand-in and composited back so the dial and logo match the real product</em></span>
+          <span class="n">02</span><span class="row" data-open="vztr"><b>VZTR</b> <i><a href="https://vztr.app" target="_blank" rel="noopener">Travel Planner · vztr.app ↗</a></i><em>Solo project, from idea to launch (Dec 2026) — service planning, brand, UI/UX and AI-assisted development with Claude Code. A personality-based itinerary engine with 1,375 places across 19 cities in Korea &amp; Japan, in four languages</em></span>
         </div>
+        <p class="hint">Select a project to open its gallery &darr;</p>
       </div>
 
-      <div class="sh__grid">
-        <figure class="cell cell--hero"><img src="assets/ai/h1.jpg" data-full="assets/ai/a1.jpg" alt=""><figcaption>1.1 &nbsp;16 TRAVEL TYPES</figcaption></figure>
-        <figure class="cell"><img src="assets/ai/t2.jpg" data-full="assets/ai/a2.jpg" alt=""><figcaption>1.2 &nbsp;BOARDING PASS</figcaption></figure>
-        <figure class="cell"><img src="assets/ai/t3.jpg" data-full="assets/ai/a3.jpg" alt=""><figcaption>1.3 &nbsp;TYPE TEST</figcaption></figure>
-        <figure class="cell"><img src="assets/ai/t4.jpg" data-full="assets/ai/a4.jpg" alt=""><figcaption>1.4 &nbsp;TRAVEL MATCH</figcaption></figure>
-        <figure class="cell"><img src="assets/ai/t5.jpg" data-full="assets/ai/a5.jpg" alt=""><figcaption>1.5 &nbsp;CHARACTERS</figcaption></figure>
-        <figure class="cell"><img src="assets/ai/t6.jpg" data-full="assets/ai/a6.jpg" alt=""><figcaption>1.6 &nbsp;NEXT STEP</figcaption></figure>
-        
-        <div class="gb" id="gb" aria-hidden="true">
-          <button class="gb__close" id="gbClose" aria-label="Close">&times;</button>
-          <img class="gb__img" id="gbImg" src="" alt="">
-          <figcaption class="gb__cap" id="gbCap"></figcaption>
-        </div>
+      <div class="cats" id="cats">
+        <figure class="cat" data-open="gshock"><div class="cat__img"><img src="assets/ai/cover_gshock_t.jpg" alt="G-SHOCK — Santa's Day, sleigh"></div><figcaption class="cat__cap"><span><span class="n">01</span><b>G-SHOCK</b> &nbsp;Santa's Day</span><span class="tog"></span></figcaption></figure>
+        <figure class="cat" data-open="vztr"><div class="cat__img"><img src="assets/ai/cover_vztr_t.jpg" alt="VZTR — Pack your personality"></div><figcaption class="cat__cap"><span><span class="n">02</span><b>VZTR</b> &nbsp;Travel Planner</span><span class="tog"></span></figcaption></figure>
       </div>
     </div>
 
@@ -240,15 +245,79 @@
       <div class="foot__right">
         <div class="mid">
           <span>01</span>
-          <span>06</span>
+          <span>02</span>
         </div>
         <div class="col right">
-          <span>[AI.06]</span>
+          <span>[AI.02]</span>
           <span>AI &amp; Product</span>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__in">
+
+      <div class="pane" id="pane-gshock">
+        <div class="pane__head">
+          <h2 class="pane__title">G-SHOCK</h2>
+          <div style="display:flex;align-items:flex-end"><p class="pane__meta">AI Image · Contest Entry<br>Dec 2026 · 6 images</p><button class="pane__x" aria-label="Close">&times;</button></div>
+        </div>
+        <div class="jrow">
+          <div class="sub" style="--a:3.2;--g:3">
+            <p class="grp__lab">Santa's Day — series of 4</p>
+            <div class="jrow">
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g1_t.jpg" data-full="assets/ai/gshock/g1.jpg" loading="lazy" alt=""><figcaption>01 &nbsp;Sleigh</figcaption></figure>
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g2_t.jpg" data-full="assets/ai/gshock/g2.jpg" loading="lazy" alt=""><figcaption>02 &nbsp;Ironing</figcaption></figure>
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g3_t.jpg" data-full="assets/ai/gshock/g3.jpg" loading="lazy" alt=""><figcaption>03 &nbsp;Delivery</figcaption></figure>
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g4_t.jpg" data-full="assets/ai/gshock/g4.jpg" loading="lazy" alt=""><figcaption>04 &nbsp;Beach</figcaption></figure>
+            </div>
+          </div>
+          <div class="sub gap-l" style="--a:1.6;--g:1">
+            <p class="grp__lab">Single cuts</p>
+            <div class="jrow">
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g5_t.jpg" data-full="assets/ai/gshock/g5.jpg" loading="lazy" alt=""><figcaption>05 &nbsp;Yellow · Press</figcaption></figure>
+              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g6_t.jpg" data-full="assets/ai/gshock/g6.jpg" loading="lazy" alt=""><figcaption>06 &nbsp;Silver · Laid out</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-vztr">
+        <div class="pane__head">
+          <h2 class="pane__title">VZTR</h2>
+          <div style="display:flex;align-items:flex-end"><p class="pane__meta">Travel Planner · Solo Project<br><a href="https://vztr.app" target="_blank" rel="noopener">vztr.app ↗</a></p><button class="pane__x" aria-label="Close">&times;</button></div>
+        </div>
+        <div class="grp">
+          <p class="grp__lab">App — store screens</p>
+          <div class="jrow" id="vApp"></div>
+        </div>
+        <div class="grp">
+          <p class="grp__lab">Instagram — feed &amp; carousel</p>
+          <div class="jrow" id="vCar"></div>
+        </div>
+        <div class="grp">
+          <p class="grp__lab">Social — English</p>
+          <div class="jrow" id="vSns"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="lb" id="lb" aria-hidden="true">
+    <button class="lb__x" aria-label="Close">&times;</button>
+    <button class="lb__nav lb__prev" aria-label="Previous">&larr;</button>
+    <img id="lbImg" src="" alt="">
+    <p class="lb__cap" id="lbCap"></p>
+    <button class="lb__nav lb__next" aria-label="Next">&rarr;</button>
+  </div>
+
+  <button class="theme-tog" id="themeTog" aria-label="Toggle positive / negative theme">
+    <span class="opt" data-v="light">POSITIVE</span>
+    <span class="sep">/</span>
+    <span class="opt" data-v="dark">NEGATIVE</span>
+  </button>
 
 <script>
 (function(){
@@ -270,34 +339,67 @@
   });
 })();
 (function(){
-  var gb=document.getElementById('gb'),
-      gbImg=document.getElementById('gbImg'),
-      gbCap=document.getElementById('gbCap'),
-      gbClose=document.getElementById('gbClose'),
-      grid=gb.parentNode;
-  function open(src,cap){
-    gbImg.src=src; gbCap.textContent=cap;
-    gb.classList.add('open'); gb.setAttribute('aria-hidden','false');
-    grid.classList.add('lb-open');
+  /* ---- fill galleries ---- */
+  function fig(base,a,cap){
+    return '<figure class="ph" style="--a:'+a+'"><img src="assets/ai/vztr/'+base+'_t.jpg" data-full="assets/ai/vztr/'+base+'.jpg" loading="lazy" alt=""><figcaption>'+cap+'</figcaption></figure>';
+  }
+  var app=['Intro','Type Test','Result','16 Types','Travel Match','Itinerary','Boarding Pass','Pick &amp; Save','Next Step','Cities &amp; Languages'];
+  document.getElementById('vApp').innerHTML=app.map(function(c,i){
+    var k=('0'+(i+1)).slice(-2); return fig('app'+k,'.4603',k+' &nbsp;'+c);}).join('');
+  document.getElementById('vCar').innerHTML=
+    fig('car1','.8','01 &nbsp;Result')+fig('car2','.8','02 &nbsp;Boarding Pass')+fig('car3','.8','03 &nbsp;Travel Match')+
+    '<div class="sub" style="--a:2.4"><div class="join">'+
+      fig('car4','.8','04 &nbsp;16 Types · Carousel 1/3')+fig('car5','.8','05 &nbsp;16 Types · Carousel 2/3')+fig('car6','.8','06 &nbsp;16 Types · Carousel 3/3')+
+    '</div><p class="cap">04–06 &nbsp;16 Types · one carousel, 3 slides</p></div>';
+  var sns=[['sns1','1.7778','Boarding Pass · 16:9'],['sns2','1','Type Test · 1:1'],['sns3','.5625','Character · 9:16'],
+           ['sns4','.5625','On-Trip Guide · 9:16'],['sns5','1','Travel Match · 1:1'],['sns6','1.7778','16 Types · 16:9']];
+  document.getElementById('vSns').innerHTML=sns.map(function(s){return fig(s[0],s[1],s[2]);}).join('');
+
+  /* ---- open / close a category ---- */
+  var drawer=document.getElementById('drawer'), cats=document.getElementById('cats'), cur=null;
+  function open(key){
+    if(cur===key){ close(); return; }
+    cur=key;
+    document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id==='pane-'+key); });
+    document.querySelectorAll('.cat').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-open')===key); });
+    cats.classList.add('has-open');
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+    var n=0; document.querySelectorAll('#pane-'+key+' .ph, #pane-'+key+' .grp__lab, #pane-'+key+' .cap').forEach(function(el){ el.style.setProperty('--i', n++); });
+    requestAnimationFrame(function(){ drawer.scrollIntoView({behavior:'smooth',block:'start'}); });
   }
   function close(){
-    gb.classList.remove('open'); gb.setAttribute('aria-hidden','true');
-    grid.classList.remove('lb-open');
-    gbImg.src='';
+    cur=null; cats.classList.remove('has-open');
+    document.querySelectorAll('.cat').forEach(function(c){ c.classList.remove('on'); });
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(e){ if(e.target.closest('a')) return; open(el.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('.pane__x').forEach(function(b){ b.addEventListener('click',close); });
+
+  /* ---- full-screen viewer ---- */
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), list=[], idx=0;
+  function show(i){
+    idx=(i+list.length)%list.length; var f=list[idx];
+    lbImg.src=f.querySelector('img').getAttribute('data-full');
+    var c=f.querySelector('figcaption'); lbCap.innerHTML=c?c.innerHTML:'';
   }
   document.addEventListener('click',function(e){
-    // while open, a click anywhere (photo, close button, or elsewhere) closes it
-    if(gb.classList.contains('open')){ close(); return; }
-    // while closed, only a thumbnail opens it
-    var cell=e.target.closest('.cell');
-    if(cell){
-      var img=cell.querySelector('img');
-      var cap=cell.querySelector('figcaption');
-      open(img.getAttribute('data-full')||img.currentSrc||img.src, cap?cap.textContent.trim():'');
-    }
+    var f=e.target.closest('.pane .ph'); if(!f) return;
+    list=[].slice.call(f.closest('.pane').querySelectorAll('.ph'));
+    show(list.indexOf(f)); lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+  });
+  function lbClose(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbImg.src=''; }
+  lb.addEventListener('click',function(e){
+    if(e.target.closest('.lb__prev')){ show(idx-1); return; }
+    if(e.target.closest('.lb__next')){ show(idx+1); return; }
+    lbClose();
   });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&gb.classList.contains('open')) close();
+    if(lb.classList.contains('open')){
+      if(e.key==='Escape') lbClose(); else if(e.key==='ArrowLeft') show(idx-1); else if(e.key==='ArrowRight') show(idx+1);
+    }else if(e.key==='Escape' && cur){ close(); }
   });
 })();
 </script>
