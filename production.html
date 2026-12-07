@@ -7,12 +7,12 @@
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=2">
-<meta name="description" content="Film and TVC production by Dongwoo Kim (김동우): LG Styler global TVC, Samsung The Frame, KRAFTON PUBG and the MINDSOS public campaign.">
+<meta name="description" content="Film, TVC and YouTube production by Dongwoo Kim (김동우): LG Styler global TVC, Samsung The Frame, KRAFTON PUBG, the MINDSOS public campaign and Moon Ho Jun's KartRider YouTube channel.">
 <link rel="canonical" href="https://larchive.page/production.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="L'ARCHIVE — Dongwoo Kim">
 <meta property="og:title" content="Production — L&#x27;ARCHIVE | Dongwoo Kim (김동우)">
-<meta property="og:description" content="Film and TVC production by Dongwoo Kim (김동우): LG Styler global TVC, Samsung The Frame, KRAFTON PUBG and the MINDSOS public campaign.">
+<meta property="og:description" content="Film, TVC and YouTube production by Dongwoo Kim (김동우): LG Styler global TVC, Samsung The Frame, KRAFTON PUBG, the MINDSOS public campaign and Moon Ho Jun's KartRider YouTube channel.">
 <meta property="og:url" content="https://larchive.page/production.html">
 <meta property="og:image" content="https://larchive.page/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -121,11 +121,11 @@
   .toc em{display:block;font-style:normal;color:var(--tx2);
     margin-top:0.32cqw;font-size:0.8cqw;letter-spacing:0.01em}
 
-  /* right 3x3 grid (landscape 3:2 cells) */
+  /* right 4x3 grid (16:9 cells) */
   .sh__grid{flex:0 0 auto;width:60cqw;margin-left:auto;margin-right:0;
     position:relative;
-    display:grid;grid-template-columns:repeat(3,18.7cqw);
-    justify-content:space-between;row-gap:2.6cqw;align-content:space-between}
+    display:grid;grid-template-columns:repeat(4,14.1cqw);
+    justify-content:space-between;row-gap:2.6cqw;align-content:start}
   .cell{display:flex;flex-direction:column;cursor:pointer}
   .cell video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;
     background:#2a2a2a;transition:filter .25s ease}
@@ -204,6 +204,7 @@
           <span class="n">1.7</span><span><b>SAMSUNG</b> <i>The Frame · TVC</i><em>Copywriter &amp; translator — English scripts for global social-media content</em></span>
           <span class="n">1.8</span><span><b>KRAFTON</b> <i>PUBG · Dev Interview</i><em>1st assistant director &amp; media planner — led planning, filming &amp; editing; directed the new-map teaser concept</em></span>
           <span class="n">1.9</span><span><b>MINDSOS</b> <i>Public Campaign</i><em>Media planner, videographer &amp; editor — full process from concept to filming and edit, under MORF</em></span>
+          <span class="n">1.10–1.12</span><span><b>MOON HO JUN</b> <i>YouTube · KartRider Pro</i><em>Content planner, videographer &amp; editor — planned, shot and edited the channel's videos, Nov 2020 – Jan 2022 (500K+ subscribers)</em></span>
         </div>
       </div>
 
@@ -217,6 +218,9 @@
         <figure class="cell"><video data-src="assets/production/pv2.mp4" data-yt="EEC4-7XSIsQ" poster="assets/production/poster_samsung.jpg" muted loop playsinline preload="none"></video><figcaption>1.7 &nbsp;SAMSUNG</figcaption></figure>
         <figure class="cell"><video data-src="assets/production/pv1.mp4" data-yt="KIrD6Hn2Hv0" poster="assets/production/poster_krafton.jpg" muted loop playsinline preload="none"></video><figcaption>1.8 &nbsp;KRAFTON</figcaption></figure>
         <figure class="cell"><video data-src="assets/production/pv9.mp4" data-yt="d32I9OjkOpg" poster="assets/production/poster_mindsos.jpg" muted loop playsinline preload="none"></video><figcaption>1.9 &nbsp;MINDSOS</figcaption></figure>
+        <figure class="cell"><video data-yt="OkT_nYQ5yGc" poster="assets/production/poster_moon1.jpg" muted loop playsinline preload="none"></video><figcaption>1.10 &nbsp;MOON HO JUN · 01</figcaption></figure>
+        <figure class="cell"><video data-yt="7YpmgktGG7c" poster="assets/production/poster_moon2.jpg" muted loop playsinline preload="none"></video><figcaption>1.11 &nbsp;MOON HO JUN · 02</figcaption></figure>
+        <figure class="cell"><video data-yt="Hi0I4oVr05g" poster="assets/production/poster_moon3.jpg" muted loop playsinline preload="none"></video><figcaption>1.12 &nbsp;MOON HO JUN · 03</figcaption></figure>
 
         <div class="gb" id="gb" aria-hidden="true">
           <button class="gb__close" id="gbClose" aria-label="Close">&times;</button>
@@ -235,10 +239,10 @@
       <div class="foot__right">
         <div class="mid">
           <span>01</span>
-          <span>09</span>
+          <span>12</span>
         </div>
         <div class="col right">
-          <span>[PR.09]</span>
+          <span>[PR.12]</span>
           <span>Film &amp; Production</span>
         </div>
       </div>
@@ -296,10 +300,11 @@
     gbVid.removeAttribute('src');
   }
 
-  // hover-to-play on the 9 thumbnails (muted preview, same size)
+  // hover-to-play on the 12 thumbnails (muted preview, same size)
   document.querySelectorAll('.cell').forEach(function(fig){
     var v=fig.querySelector('video');
     var path=v.getAttribute('data-src');
+    if(!path) return;   // poster-only cell (no hover clip) — click still opens YouTube
     fig.addEventListener('mouseenter',function(){
       if(gb.classList.contains('open')) return;
       fig._hover=true;
