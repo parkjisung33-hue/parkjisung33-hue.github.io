@@ -40,7 +40,7 @@ document.addEventListener('scroll', function (e) { var t = e.target === document
 <script src="inapp.js?v=2"></script>
 <script src="hit.js?v=1"></script><!-- 11/26 2주차: 유입 숫자 세기(합계만) -->
 <script src="auth.js?v=4" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
-<script src="i18n-zh-hans-auto.js?v=7006204b"></script><script src="i18n-zh-hans.js?v=7006204b"></script><script src="i18n.js?v=7006204b"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-zh-hans-auto.js?v=d61027e6"></script><script src="i18n-zh-hans.js?v=d61027e6"></script><script src="i18n.js?v=d61027e6"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1192,7 +1192,7 @@ html:not([lang="ko"]) .ck2 b { font-size: 0.875rem; letter-spacing: -.03em; }   
 <script src="chars.js?v=fit3"></script>
 <script src="gen-data.js?v=16"></script>
 <script src="sgg.js"></script>
-<script src="gen.js?v=24"></script>
+<script src="gen.js?v=25"></script>
 <script>
 /* ── 데이터: 확정본 v2 (문서/여행앱/2026-11-12_가보자_첫화면질문·16유형_제안_v2.md) ── */
 const AX = [ // 축: 코드 글자 · 이름
@@ -2435,11 +2435,13 @@ function rInfo(s) {
   if (s === 'book' && W5) {   /* 11/20 W5 F1: 도착 공항 + 도착·출국 비행기(시각만, 몰라도 됨) + 숙소 */
     const L = isKR(tr) ? krAps(tr) : AIRPORTS[DEST[tr.city]] || [['ICN', '인천']]; if (!L.some(a => a[0] === tr.airport)) tr.airport = L[0][0]; tr.flight = 'yes';   // 11/25 한국 = 4개 공항(자기 도시 공항 먼저)
     const fo = tr.fo || {}, fb = tr.fb || {}, ex = DEST[tr.city] === 'bsn' ? '해운대' : DEST[tr.city] === 'sel' ? '홍대' : (((cfgOf(tr) || {}).bases || [])[0] || {}).name || '';   // 11/24 일본·제주·대구도
-    const fRow = (k, lab, ff, tl) => `<div class="flr"><span class="fll">${lab}</span><input class="in fno" data-fk="${k}" data-ff="no" placeholder="편명 (예: ${k === 'fo' ? 'KE902' : 'OZ221'})" value="${esc((k === 'fo' ? fo : fb).no || '')}" autocomplete="off" autocapitalize="characters" maxlength="8" aria-label="${lab} 편명"><div class="tms">${tmField(k, ff, (k === 'fo' ? fo : fb)[ff], tl)}</div></div>`;
+    const fRow = (k, lab) => `<div class="flr"><span class="fll">${lab}</span><input class="in fno" data-fk="${k}" data-ff="no" placeholder="편명 (예: ${k === 'fo' ? 'KE902' : 'OZ221'})" value="${esc((k === 'fo' ? fo : fb).no || '')}" autocomplete="off" autocapitalize="characters" maxlength="8" aria-label="${lab} 편명"><div class="tms">${tmField(k, 'dep', (k === 'fo' ? fo : fb).dep, '출발 시각')}${tmField(k, 'arr', (k === 'fo' ? fo : fb).arr, '도착 시각')}</div></div>`;   // 12/7 탑승권: 출발·도착 둘 다(각 공항 현지 시각)
     el = screen(head('공항', '어느 공항에 도착하세요?', '도착 공항에서 일정을 시작해요. 시각은 몰라도 돼요.') + `
       <div class="blk"><div class="sub2">도착 공항</div><div class="seg" id="apSeg">${L.map(a => `<button data-ap="${a[0]}" aria-pressed="${tr.airport === a[0]}">${a[1]} ${a[0]}</button>`).join('')}</div><div class="note">${ICON.info}<span>어느 나라에서 오든 도착 공항부터 짜요</span></div></div>
       ${isKR(tr) ? `<div class="blk"><div class="sub2">출국 공항</div><div class="seg" id="outSeg">${L.map(a => `<button data-oa="${a[0]}" aria-pressed="${(tr.outAp || tr.airport) === a[0]}">${a[1]} ${a[0]}</button>`).join('')}</div>${kxPicks(tr).length > 1 ? `<div class="note">${ICON.info}<span>도시 사이는 기차(KTX)로 이어서 짜요</span></div>` : ''}</div>` : ''}
-      <div class="blk"><div class="flbox" id="fBox">${fRow('fo', '도착 비행기', 'arr', '도착 시각')}${fRow('fb', '출국 비행기', 'dep', '출발 시각')}</div>
+      <div class="blk"><div class="sub2">오는 비행기 출발 공항</div><input class="in" id="wfIn" value="${esc(wapLabel(tr.from))}" placeholder="도시·공항 이름 또는 코드 (예: 오사카, KIX)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="오는 비행기 출발 공항"><div class="adr st" id="wfList" hidden></div></div>
+      <div class="blk"><div class="flbox" id="fBox">${fRow('fo', '도착 비행기')}${fRow('fb', '출국 비행기')}</div>
+        <div class="note fnNote">${ICON.info}<span>편명을 넣으면 공항과 시각이 채워져요</span></div><div class="note">${ICON.info}<span>시각은 각 공항의 현지 시각</span></div>
         <div class="note" id="blHint" hidden>${ICON.info}<span>모르면 비워 두세요 · 나중에 ‘여행 정보 수정’에서 넣어도 돼요</span></div></div>
       <div class="blk" ${tr.day ? 'hidden' : ''}><div class="sub2">숙소</div><div class="seg" id="sSeg"><button data-s="no" aria-pressed="${tr.stay === 'no'}">아직</button><button data-s="yes" aria-pressed="${tr.stay === 'yes'}">정했어요</button></div>
         <input class="in" id="sIn" value="${esc(tr.stayTx || '')}" ${tr.stay === 'no' ? 'hidden' : ''} placeholder="${stayPh(ex)}"><p class="sthint" id="sHint" hidden></p><div class="adr st" id="sList" hidden></div><div class="sw2" id="sw2"></div></div>
@@ -2450,6 +2452,7 @@ function rInfo(s) {
     el.querySelectorAll('[data-kn]').forEach(sg => sg.onclick = e => { const b = e.target.closest('[data-kc]'); if (!b) return; const st = kxStays(tr); st[+sg.dataset.kn] = b.dataset.kc; tr.kxStays = st; sg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); tap(); csDraw(); });   // 11/23 밤마다 숙소 도시
     const outSync = () => { const o = $('#outSeg'); if (o) o.querySelectorAll('[data-oa]').forEach(x => x.setAttribute('aria-pressed', x.dataset.oa === (tr.outAp || tr.airport))); };
     $('#apSeg').onclick = e => { const b = e.target.closest('[data-ap]'); if (!b) return; tr.airport = b.dataset.ap; $('#apSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); outSync(); tap(); };
+    wfWire(el);   // 12/7 출발 공항 찾기
     if ($('#outSeg')) $('#outSeg').onclick = e => { const b = e.target.closest('[data-oa]'); if (!b) return; tr.outAp = b.dataset.oa === tr.airport ? '' : b.dataset.oa; outSync(); tap(); };   // 11/25 출국 공항(도착과 같으면 비움 = 따라감)
     $('#sSeg').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; tr.stay = b.dataset.s; $('#sSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); const i = $('#sIn'); i.hidden = tr.stay === 'no'; { const w = $('#sInNm'); if (w) w.hidden = tr.stay !== 'yes' || !(tr.stayName || looksAddr(i.value)); }   /* 리뷰 11/26: 이름 칸도 같이 */ i.placeholder = stayPh(ex); if (!i.hidden) i.focus(); stayHint(); sw2Draw(); };
     el.querySelectorAll('[data-fk]').forEach(i => i.oninput = () => { const k = i.dataset.fk; tr[k] = tr[k] || {}; tr[k][i.dataset.ff] = i.dataset.ff === 'no' ? i.value.toUpperCase().replace(/\s+/g, '') : i.value; tr.flightTx = flightText(tr); blankHint(); });
@@ -2612,7 +2615,7 @@ function autoRide(root) {
     { const row = inp.closest('.flr'); if (row) { const clr = () => { if (hint.dataset.miss) { hint.textContent = ''; delete hint.dataset.miss; } }; row.querySelectorAll('input:not(.fno), select').forEach(x => { x.addEventListener('input', clr); x.addEventListener('change', clr); }); } }   // 11/29 베타2(q03·q05·q07): 시각을 직접 넣은 뒤에도 '못 찾았어요 · 직접 넣어 주세요'가 남던 것
     inp.addEventListener('input', () => {
       clearTimeout(t); const v = inp.value.toUpperCase().replace(/\s+/g, ''), k = inp.dataset.fk, T = tr0(), my = ++n;
-      if (T[k]) delete T[k].ap;   // 리뷰 V-05: 번호를 바꾸면 예전 조회 공항은 버림
+      if (T[k]) { delete T[k].ap; delete T[k].to; }   // 리뷰 V-05: 번호를 바꾸면 예전 조회 공항은 버림
       const date = k === 'fb' ? (T.end || T.start) : T.start, train = inp.dataset.rt === 'train';
       if (!date || (train ? !/^\d{2,5}$/.test(v) : !/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(v))) { hint.textContent = ''; return; }
       t = setTimeout(() => {
@@ -2624,6 +2627,10 @@ function autoRide(root) {
           const x = train ? (j.list || [])[0] : (j && j.dep && j.dep.t ? j : null);
           if (!x) { hint.dataset.miss = 1; hint.textContent = j && j.e === 'nokey' ? '' : (train ? TX('그날 이 열차를 못 찾았어요', 'Couldn’t find this train on that day') : TX('그날 이 편을 못 찾았어요', 'Couldn’t find this flight on that day')) + ' · ' + TX('시각을 직접 넣어 주세요', 'Please enter the times yourself'); return; }
           const dep = train ? x.dep : x.dep.t, arr = train ? x.arr : x.arr.t;
+          if (!train && W5) { const L5 = isKR(T) ? KR_AP : AIRPORTS[DEST[T.city]] || [], home = k === 'fo' ? x.dep.iata : x.arr.iata, here = k === 'fo' ? x.arr.iata : x.dep.iata, inL = c => L5.some(a => a[0] === c);   // 12/7 탑승권: 편명의 실제 공항으로 출발 공항·도착/출국 공항 맞춤
+            if (home && !inL(home)) { T[k] = T[k] || {}; if (k === 'fo' || !T.from) { T.from = home; wfShow(root); } if (k === 'fb') T.fb.to = home !== T.from ? home : undefined; }
+            if (here && inL(here)) { if (k === 'fo' && here !== T.airport) { T.airport = here; root.querySelectorAll('#apSeg [data-ap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ap === here)); }
+              if (k === 'fb' && isKR(T)) { T.outAp = here === T.airport ? '' : here; root.querySelectorAll('#outSeg [data-oa]').forEach(b => b.setAttribute('aria-pressed', b.dataset.oa === (T.outAp || T.airport))); } } }
           if (!train && !W5) { const ap = k === 'fo' ? x.dep.iata : x.arr.iata, seg = root.querySelector('#depSeg'); T[k] = T[k] || {}; T[k].ap = ap; if (k === 'fo' && seg && ['ICN', 'GMP', 'PUS'].includes(ap) && ap !== (T.depAp || 'ICN')) { T.depAp = ap; seg.querySelectorAll('[data-dep]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dep === ap)); root.querySelectorAll('.flr .fll').forEach(l => { if (/가는 편/.test(l.textContent)) l.textContent = '가는 편 · ' + depName(T) + ' → ' + apName(T); else if (/오는 편/.test(l.textContent)) l.textContent = '오는 편 · ' + apName(T) + ' → ' + depName(T); }); } }   // V-05: 편명의 실제 출발 공항으로 토글 맞춤
           delete hint.dataset.miss; setTm(root, k, 'dep', dep); setTm(root, k, 'arr', arr); T.flightTx = flightText(T); blankHint();
           hint.textContent = train ? `${x.grade} ${x.no.replace(/^0+(?=\d)/, '')}번 · ${dep} 출발 → ${arr} 도착 · 국토교통부 열차정보` : `${x.dep.iata} ${dep} → ${x.arr.iata} ${arr}${x.arr.date && x.arr.date !== x.dep.date ? '(+1)' : ''} · 항공편 정보 AeroDataBox`;
@@ -2635,6 +2642,34 @@ function autoRide(root) {
 function blankHint() { // 비행기·열차 시각을 안 넣었거나 빈칸이 있으면 '나중에 앱에서 넣으면 맞춰져요' 한 줄
   const h = $('#blHint'); if (!h) return; const ins = [...document.querySelectorAll('#fBox [data-fk]')];
   h.hidden = !(S.trip.flight !== 'yes' || ins.some(i => !i.value));
+}
+/* 12/7 W5 방한 탑승권: 출발 공항(해외) 찾기 — 표 = 엔진 GABOJA_GEN.WAP(tools/build_wap.py) [tz, 나라, 짧은 이름 ko·en·ja·zh-hant·zh-hans, 정식 이름 ×5, 도시 ×5] */
+const WLI = ({ ko: 0, en: 1, ja: 2, 'zh-hant': 3, 'zh-hans': 4 })[window.VZTR_LANG] ?? 1;
+const wapOf = c => ((window.GABOJA_GEN || {}).WAP || {})[c] || null;
+const wapLabel = c => { if (!c) return ''; const w = wapOf(c); return w ? c + ' · ' + w[7 + WLI] : c; };
+const wapNorm = v => String(v || '').toLowerCase().normalize('NFKC').replace(/[\s·・,.\-'’()（）]/g, '');
+const WMAIN = ['KIX', 'NRT', 'TPE', 'PVG', 'PEK', 'JFK', 'BKK', 'LHR', 'CDG', 'FUK', 'CTS'];   // 같은 점수면 먼저(도시에 공항이 여럿일 때 대표 국제공항)
+function wapFind(q) {
+  const W = (window.GABOJA_GEN || {}).WAP || {}, n = wapNorm(q); if (!n) return [];
+  const up = n.toUpperCase(), out = [];
+  Object.keys(W).forEach(c => { const w = W[c], names = w.slice(2).map(wapNorm); let r = 0;
+    if (c === up) r = 100; else if (c.startsWith(up)) r = 60; else if (names.some(x => x.startsWith(n))) r = 40; else if (names.some(x => x.includes(n))) r = 20;
+    if (r) out.push([r + (names[WLI] === n ? 5 : names[10 + WLI] === n ? 3 : 0) + (WMAIN.includes(c) ? 1 : 0), c]); });
+  return out.sort((a, b) => b[0] - a[0] || a[1].localeCompare(b[1])).slice(0, 6).map(x => x[1]);
+}
+function wfShow(root) { const i = (root || document).querySelector('#wfIn'); if (i && document.activeElement !== i) i.value = wapLabel(S.trip.from); }
+function wfWire(root) {
+  const inp = root.querySelector('#wfIn'), box = root.querySelector('#wfList'); if (!inp || !box) return;
+  const pick = c => { S.trip.from = c; if (S.trip.fb && S.trip.fb.to === c) delete S.trip.fb.to; inp.value = wapLabel(c); box.hidden = true; tap(); };
+  const draw = () => { const v = inp.value.trim(), L = wapFind(v), raw = v.toUpperCase().replace(/[^A-Z]/g, '');
+    if (!v || v === wapLabel(S.trip.from)) { box.hidden = true; return; }
+    box.hidden = false; box.innerHTML = L.length ? L.map(c => { const w = wapOf(c), full = w[7 + WLI], city = w[12 + WLI];
+      return `<button type="button" data-wc="${c}" data-noi18n><b>${c} · ${esc(w[2 + WLI])}</b><span>${esc(full)}${full.includes(city) || w[2 + WLI] === city ? '' : ' · ' + esc(city)}</span></button>`; }).join('')
+      : raw.length === 3 ? `<button type="button" data-wc="${raw}" data-noi18n><b>${raw}</b></button>` : '<p class="cr">목록에 없으면 공항 코드 세 글자를 넣어 주세요</p>'; };
+  inp.addEventListener('focus', () => { if (inp.value === wapLabel(S.trip.from)) inp.select(); });
+  inp.addEventListener('input', () => { if (!inp.value.trim()) S.trip.from = ''; draw(); });
+  inp.addEventListener('blur', () => setTimeout(() => { if (!box.hidden && document.activeElement !== inp) { box.hidden = true; inp.value = wapLabel(S.trip.from); } }, 200));
+  box.onclick = e => { const b = e.target.closest('[data-wc]'); if (b) pick(b.dataset.wc); };
 }
 const apName = tr => { const L = isKR(tr) ? KR_AP : AIRPORTS[DEST[tr.city]]; if (!L) return '현지 공항'; return (L.find(a => a[0] === tr.airport) || L[0])[1]; };
 // 비행기 편 → 시트에 남길 한 줄 ('가는 편 WE513 09:00→10:50 / 오는 편 …')
@@ -3109,7 +3144,7 @@ let PLANNED = null; // 방금 만든 일정 (DEST에 있는 도시만 — 오사
 function planInput() { // 일정 엔진 입력 (스와이프 미리 만들기·최종 만들기 공통)
   const tr = S.trip, dest = DEST[tr.city];
   const d = n => n ? `${Math.floor(n / 10000)}-${String(Math.floor(n / 100) % 100).padStart(2, '0')}-${String(n % 100).padStart(2, '0')}` : null;
-  const KI = kxIn(tr); return { type: S.type, cond: (tr.cond || []).slice(), start: d(tr.start), nights: nOf(tr), daytrip: !!tr.day || undefined, likes: likeTags(tr.likes), avoid: normAvoid(tr.avoid), flightTx: tr.flight === 'yes' ? tr.flightTx : '', depAp: tr.flight === 'yes' && tr.depAp && tr.depAp !== 'ICN' ? tr.depAp : undefined, fo: tr.flight === 'yes' ? carDep(tr, tr.fo) : null, fb: tr.flight === 'yes' ? carDep(tr, tr.fb) : null, stays: tr.stays && tr.stays.length > 1 ? tr.stays.filter(s => s.st === 'yes' && String(s.name || '').trim()).map(s => ({ city: s.city, name: stayKoNorm(s.name), label: s.name, ll: s.ll || null, nights: s.nights })) : undefined, stayTx: tr.stay !== 'no' ? stayKoNorm(tr.stayTx) : '', stayName: tr.stay === 'yes' && tr.stayName ? tr.stayName : (W5 && tr.stay !== 'no' && tr.stayTx && stayKoNorm(tr.stayTx) !== String(tr.stayTx).trim() ? String(tr.stayTx).trim() : undefined), stayLL: tr.stay !== 'no' && tr.stayLL ? tr.stayLL : undefined, stay2: tr.stay !== 'no' && tr.stay2 && String(tr.stay2.tx || '').trim() && noMidStay(tr) ? tr.stay2 : undefined, stayKind: tr.stay, cityLabel: KI ? kxPicks(tr).join('·') : tr.city, part: KI ? undefined : partOf(tr) || undefined, kx: KI || undefined, dest, airport: krAp(tr) || tr.airport || ((AIRPORTS[dest] || [[]])[0] || [])[0], region: tr.region, sgg: tr.sgg = effSgg(tr), mode: tr.mode, line: tr.line || 0, door: tr.door && tr.door.ll === String(tr.homeLL) ? tr.door.v : undefined, inbound: W5 ? krAp(tr) || tr.airport || ((AIRPORTS[dest] || [[]])[0] || [])[0] : undefined, outbound: isKR(tr) && KI && tr.outAp && tr.outAp !== krAp(tr) ? tr.outAp : undefined, rt: isKR(tr) && KI && tr.rail && tr.rail.st === tr.start ? tr.rail.v : undefined, themes: themeOf(tr).map(o => o[0]), level: tr.visit || undefined, seen: (tr.visit || 1) >= 2 ? seenOf(tr, dest) : undefined };   // 11/20 W5 F1 한국 도착 공항   // 11/20 문 앞 시간(doorNow)
+  const KI = kxIn(tr); return { type: S.type, cond: (tr.cond || []).slice(), start: d(tr.start), nights: nOf(tr), daytrip: !!tr.day || undefined, likes: likeTags(tr.likes), avoid: normAvoid(tr.avoid), flightTx: tr.flight === 'yes' ? tr.flightTx : '', depAp: tr.flight === 'yes' && tr.depAp && tr.depAp !== 'ICN' ? tr.depAp : undefined, fo: tr.flight === 'yes' ? carDep(tr, tr.fo) : null, fb: tr.flight === 'yes' ? carDep(tr, tr.fb) : null, stays: tr.stays && tr.stays.length > 1 ? tr.stays.filter(s => s.st === 'yes' && String(s.name || '').trim()).map(s => ({ city: s.city, name: stayKoNorm(s.name), label: s.name, ll: s.ll || null, nights: s.nights })) : undefined, stayTx: tr.stay !== 'no' ? stayKoNorm(tr.stayTx) : '', stayName: tr.stay === 'yes' && tr.stayName ? tr.stayName : (W5 && tr.stay !== 'no' && tr.stayTx && stayKoNorm(tr.stayTx) !== String(tr.stayTx).trim() ? String(tr.stayTx).trim() : undefined), stayLL: tr.stay !== 'no' && tr.stayLL ? tr.stayLL : undefined, stay2: tr.stay !== 'no' && tr.stay2 && String(tr.stay2.tx || '').trim() && noMidStay(tr) ? tr.stay2 : undefined, stayKind: tr.stay, cityLabel: KI ? kxPicks(tr).join('·') : tr.city, part: KI ? undefined : partOf(tr) || undefined, kx: KI || undefined, dest, airport: krAp(tr) || tr.airport || ((AIRPORTS[dest] || [[]])[0] || [])[0], region: tr.region, sgg: tr.sgg = effSgg(tr), mode: tr.mode, line: tr.line || 0, door: tr.door && tr.door.ll === String(tr.homeLL) ? tr.door.v : undefined, inbound: W5 ? krAp(tr) || tr.airport || ((AIRPORTS[dest] || [[]])[0] || [])[0] : undefined, wfrom: W5 && tr.from ? tr.from : undefined, wto: W5 && tr.fb && tr.fb.to ? tr.fb.to : undefined, outbound: isKR(tr) && KI && tr.outAp && tr.outAp !== krAp(tr) ? tr.outAp : undefined, rt: isKR(tr) && KI && tr.rail && tr.rail.st === tr.start ? tr.rail.v : undefined, themes: themeOf(tr).map(o => o[0]), level: tr.visit || undefined, seen: (tr.visit || 1) >= 2 ? seenOf(tr, dest) : undefined };   // 11/20 W5 F1 한국 도착 공항   // 11/20 문 앞 시간(doorNow)
 }
 function buildPlan() {
   const tr = S.trip; PLANNED = null;

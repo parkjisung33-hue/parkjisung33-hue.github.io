@@ -41,7 +41,7 @@
 <script src="inapp.js?v=2"></script>
 <script src="alert.js?v=1" defer></script>
 <script src="auth.js?v=4" defer></script><!-- 11/30 계정·로그인(서버 AUTH_ON 꺼져 있으면 안 보임) -->
-<script src="i18n-zh-hant-auto.js?v=045aeb53"></script><script src="i18n-zh-hant.js?v=045aeb53"></script><script src="i18n.js?v=045aeb53"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
+<script src="i18n-zh-hant-auto.js?v=40de7b17"></script><script src="i18n-zh-hant.js?v=40de7b17"></script><script src="i18n.js?v=40de7b17"></script><!-- 11/20 W5 언어 틀 (영어판 = /en/, 사전 i18n-en.js는 배포 때 en/에만 붙음) -->
 <link rel="stylesheet" href="fonts/vztr-fonts.css?v=2"><!-- 11/19 글꼴: 굵은 한글 IBM Plex Sans KR · 보통 한글 Pretendard · 영문·숫자 IBM Plex Sans -->
 <style>
 /* Pretendard 1.3.9 (SIL OFL 1.1) — 공식 배포본(orioncactus/pretendard)을 fonts/에 함께 올림 */
@@ -135,6 +135,8 @@ h2 { margin: 0; font-size: 1.3125rem; font-weight: 800; letter-spacing: -.03em; 
 .pass .hd { padding: 1.125rem 1.25rem 1rem; display: flex; flex-direction: column; gap: 0.875rem; }
 .pass .lbl { display: flex; justify-content: space-between; align-items: center; }
 .pass .route { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: end; gap: 0.625rem; }
+.pass.wi .route { align-items: start; }   /* 12/7 W5 방한 탑승권: 번역판에서 한쪽 이름·시각만 두 줄이 돼도 공항 코드 높이는 맞춤 */
+.pass.wi .route .plane { align-self: center; }
 .code { font-family: var(--mono); font-weight: 500; font-size: 2rem; line-height: 1; letter-spacing: .02em; }
 .pass .place { font-size: 0.8125rem; color: var(--sub); margin-top: 0.375rem; }
 .pass .to { text-align: right; }
@@ -331,7 +333,7 @@ details.sec > summary + * { margin-top: 0.375rem; }
 .bcard b { font-size: 1rem; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 .bcard .sub { font-size: 0.8125rem; color: var(--sub); text-wrap: pretty; }
 .bcard .bacts { display: flex; gap: 0.5rem; margin-top: 0.5rem; width: 100%; }
-.bcard .bacts .btn { flex: 1; }
+.bcard .bacts .btn { flex: 1; padding: 0 0.5rem; }   /* 12/7 번역판 한 줄 유지(넓은 글꼴 See suggestions 잘림) — 버튼이 칸을 꽉 채워 글자는 가운데라 한국어판 겉모습 그대로 */
 
 /* 자세히: 목록 */
 .list { border-radius: var(--r-lg); padding: 0.75rem 1rem 0.5rem; overflow: hidden; }   /* 11/23 동우님: 첫 줄(이동 줄)이 위 테두리에 붙어 보여 위 0.25 → 0.75rem */
@@ -1802,7 +1804,7 @@ input::placeholder, textarea::placeholder, .rideedit .rfno::placeholder, .rideed
 <script src="kr-stn.js?v=1"></script>
 <script src="types.js"></script>
 <script src="chars.js?v=fit3"></script>
-<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=16"><\/script><script src="gen.js?v=24"><\/script><script src="samples.js?v=9"><\/script>');</script>
+<script>/* 공유용 샘플(#sample=키): 엔진·장소 DB·샘플 입력을 바로 불러와 그 자리에서 일정을 만듦 (저장 안 함) */ if (window.VZTR_FX || /#sample=[\w-]+|#v=\w{12}/.test(location.hash)) document.write('<script src="gen-data.js?v=16"><\/script><script src="gen.js?v=25"><\/script><script src="samples.js?v=10"><\/script>');</script>
 <script>/* 11/19 W8 보기 전용 공유 링크(#v=id): 서버에 보관된 가이드북을 샘플처럼 띄움 — 이 기기엔 저장 안 함(made 없음). 편집 반영은 VZTR_VIEW_EDITS */
 (function () { var m = location.hash.match(/^#v=([A-Za-z0-9]{12})$/); if (!m) { if (/^#v=/.test(location.hash)) { window.VZTR_VIEW = -1; document.documentElement.classList.add('vnosh'); } return; }   /* 11/29 베타2 q08: 잘리거나 틀린 보기 링크(#v=zzz)는 예시 일정 대신 '찾지 못했어요' */
   try { var x = new XMLHttpRequest(); x.open('GET', 'https://vztr-api.d-chive33-a29.workers.dev/plan/' + m[1], false); x.send();
@@ -2042,7 +2044,9 @@ const EXT_IC = '<svg class="extic" viewBox="0 0 24 24" aria-hidden="true"><path 
 const PIN_IC = '<svg class="pinic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';   // 11/25 고정 표시 핀 아이콘
 const isCar = c => !!c && !!c.fly && c.ride === 'car';
 const dayOf = c => c && /^\d/.test(c.id || '') ? DAYS[parseInt(c.id, 10) - 1] : null;   // 일정 id '2-5' → 그 날 (직접 추가 'u3'는 null)
-const tmx = (d, c) => d && d.tbd ? '–' : String(c.s).replace('(다음 날)', '⁺¹');   // 시각 미정인 날은 시각 대신 – · 11/29 베타2(q02·q11): 좁은 시각 칸에서 '00:39(다음 날)'이 세 줄로 꺾이던 것 → 탑승권처럼 '00:39⁺¹'
+const tmx = (d, c) => d && d.tbd ? '–' : fdp(c);
+/* 12/7 W5 방한 탑승권(엔진 wFly): 해외 공항 출발·도착은 그 공항 현지 시각 ls·le(일정 줄 s·e는 한국 시각) · ld/led = 날짜 차 → ⁻¹/⁺¹ */
+const fdp = c => c.wi && c.ls ? c.ls + (c.ld < 0 ? '⁻¹' : '') : String(c.s).replace('(다음 날)', '⁺¹');   // 시각 미정인 날은 시각 대신 – · 11/29 베타2(q02·q11): 좁은 시각 칸에서 '00:39(다음 날)'이 세 줄로 꺾이던 것 → 탑승권처럼 '00:39⁺¹'
 const rideWord = c => isCar(c) ? '차 출발' : c.ride === 'train' ? '열차' : '비행기';
 /* ---------- 시간대 제약 (11/13) ----------
    밤에만 의미 있는 일정(야경·일루미네이션·바·이자카야·포장마차 등) = 'night' → 17:30 전에 못 둠(옮김·추가 막음)
@@ -2218,7 +2222,8 @@ function liveFly() {
 function liveTop() {
   const n = nowRef(), lf = liveFly();
   let h;
-  if (n.phase === 'before') h = '<div class="stateline"><span class="stc">출발 전</span><span class="dd">D-' + n.left + '</span><span class="tx">출발 ' + fullDate(dateOfDay(DAYS[0])) + '</span></div>';   // 11/28 I17(B91): 여행 전 모든 날 머리에 '오늘 11월 28일'이 붙어 그날 날짜로 읽히던 것 → 출발하는 날을 보여 줌
+  if (n.phase === 'before') { const f0 = DAYS[0].list.find(x => x.fly), off = f0 && f0.ld < 0 ? f0.ld : 0, dd0 = dateOfDay(DAYS[0]); if (off) dd0.setDate(dd0.getDate() + off);   // 12/7 W5: 해외에서 전날 출발(뉴욕 등)이면 출발 날짜·D-n도 그날
+    h = '<div class="stateline"><span class="stc">출발 전</span><span class="dd">D-' + Math.max(0, n.left + off) + '</span><span class="tx">출발 ' + fullDate(dd0) + '</span></div>'; }   // 11/28 I17(B91): 여행 전 모든 날 머리에 '오늘 11월 28일'이 붙어 그날 날짜로 읽히던 것 → 출발하는 날을 보여 줌
   else if (n.phase === 'during') h = '<div class="stateline"><span class="stc">여행 중</span><span class="dd">DAY ' + (n.day + 1) + '</span><span class="tx">' + fullDate(n.t) + ' · ' + toT(n.min) + '</span></div>';
   else h = '<div class="stateline"><span class="stc end">여행 끝</span><span class="tx">' + tripDates() + ' · 기록에 저장됨</span></div>';
   // 11/14 #17: 탑승권은 그 비행기 타는 날(출발일·돌아오는 날)을 볼 때만 맨 위에. 다른 날엔 상태 줄만
@@ -2248,7 +2253,7 @@ function dayHead(d) {
     const c = nw.cur, nm = c ? (c.k === 'm' ? '이동 중 · ' + (c.n || '') : (c.sh || c.n)) : (nw.nx ? '다음 일정까지 여유' : '오늘 일정 끝');
     const goId = c && c.k !== 'm' ? c.id : nw.nx ? nw.nx.id : '';
     h += '<button class="nowbar glass"' + (goId ? ' data-goto="' + goId + '"' : '') + '><i class="pulse"></i><b>현재 ' + toT(nw.min) + '</b><span class="cur">' + esc(nm) + '</span>'
-      + (nw.nx ? '<span class="nx">' + (nw.nx.fly ? '<span>다음</span> ' : '다음 ') + (d.tbd ? '' : nw.nx.s + ' ') + (nw.nx.fly ? flyHtml(nw.nx, 1, 3) + (nw.nx.fno ? ' ' + esc(nw.nx.fno) : '') : esc(nw.nx.sh || nw.nx.n)) + '</span>' : '') + '</button>';   
+      + (nw.nx ? '<span class="nx">' + (nw.nx.fly ? '<span>다음</span> ' : '다음 ') + (d.tbd ? '' : fdp(nw.nx) + ' ') + (nw.nx.fly ? flyHtml(nw.nx, 1, 3) + (nw.nx.fno ? ' ' + esc(nw.nx.fno) : '') : esc(nw.nx.sh || nw.nx.n)) + '</span>' : '') + '</button>';   
   }
   return h;
 }
@@ -2288,6 +2293,7 @@ const carDurAt = (c, depMin) => c.car && c.car.d ? c.car.d[Math.min(23, Math.max
 /* 11/25 영어판 기차표: 큰 글자(코드) = 'Dongdaegu' 밑 칸에 'Dongdaegu Station'을 또 쓰면 두 줄 → 'Station'만 (한국어판·비행기는 그대로) */
 const lnS = l => window.VZTR_FX ? l : String(l).replace(/^(KTX|ITX)-(?=[가-힣])/, '');   // 11/25 한국어 승차권 '열차' 칸: 'KTX-이음 752' → '이음 752'(칸이 좁음 · 영어판은 사전이 번역)
 const pnOf = (c, k) => { const nm = c.fly[k], I = window.VZTR_I18N, cd0 = c.fly[k - 1];
+  if (c.wi && nm === cd0) return '';   // 12/7 표에 없는 해외 공항 = 코드만
   if (c.bus && !window.VZTR_FX) return esc((nm.indexOf(cd0) === 0 && nm.length > cd0.length ? nm.slice(cd0.length) : nm).replace(/^(고속|시외)버스터미널$/, '$1버스').replace(/^종합버스터미널$/, '터미널').replace(/터미널$/, (x, i, w) => w.length > 4 ? '' : x) || '터미널');   /* 11/25 버스 작은 글씨(4자 칸): '속초시외버스터미널' → '시외버스' · 동서울터미널 → '동서울' */
   if (c.ride === 'train' && window.VZTR_LANG === 'en' && I && I.t) { const f = I.t(nm), cd = I.t(cd0); if (f && cd && f === cd + ' Station') return 'Station';
     if (c.bus && f) return esc((cd && f.indexOf(cd + ' ') === 0 ? f.slice(cd.length + 1) : f).replace(/ Bus Terminal$| Terminal$|^Bus Terminal$/, '') || 'Terminal'); }   /* 영어: 'Sokcho Intercity Terminal' → 'Intercity' · 'Dong Seoul Terminal' → 'Dong Seoul' */
@@ -2295,11 +2301,12 @@ const pnOf = (c, k) => { const nm = c.fly[k], I = window.VZTR_I18N, cd0 = c.fly[
     if (c.ride === 'train' && f && cd && (f === cd + '駅' || f === cd + '站')) return esc(f.slice(cd.length));
     if (c.bus && f && !/[가-힣]/.test(f)) { const g = (cd && f.indexOf(cd) === 0 && f.length > cd.length ? f.slice(cd.length) : f).trim(); return esc(g.replace(/^(高速|市外)バスターミナル$/, '$1バス').replace(/^総合バスターミナル$/, 'ターミナル').replace(/^(高速|市外|长途|長途)(巴士|客运|客運)?(总站|總站|客运站|客運站)$/, '$1$2').replace(/(バス)?ターミナル$/, (x, b, i, w) => w.length > 6 ? '' : x).replace(/(客运站|客運站)$/, (x, i, w) => w.length > 3 ? '' : x) || (window.VZTR_LANG === 'ja' ? 'ターミナル' : window.VZTR_LANG === 'zh-hant' ? '客運站' : '客运站')); } }   /* 11/27 최종 검수: 중국어 '东首尔客运站' → '东首尔'(예전 '东首尔站'은 기차역으로 읽힘) · 빈 칸 대신 그 언어 말 */
   return esc(nm); };
-const plLine = (name, tx) => '<div class="place pl1">' + (name ? '<span class="pn">' + name + '</span>' + (tx ? '<span class="tt">' + (window.VZTR_LANG === 'en' ? '' : '· ') : '') : '<span class="tt">') + (tx || !name ? String(tx).replace(/\(다음 날\)/, '<sup>+1</sup>') + '</span>' : '') + '</div>';
+const plLine = (name, tx) => '<div class="place pl1">' + (name ? '<span class="pn">' + name + '</span>' + (tx ? '<span class="tt">' + (window.VZTR_LANG === 'en' ? '' : '· ') : '') : '<span class="tt">') + (tx || !name ? String(tx).replace(/\(다음 날\)/, '<sup>+1</sup>').replace(/\(전날\)/, '<sup>−1</sup>') + '</span>' : '') + '</div>';
 function flyCard(d, c, cls, top) {
   const CAR = isCar(c), TR = c.ride === 'train', tbd = !!d.tbd, nw = nowOf(d), live = / live/.test(cls || '');
-  const arr = toT(Math.max(toMin(c.s) - (c.pre || 120), 0));
-  const tag = nw && c === nw.cur ? (CAR || TR ? '지금 이동 중' : '지금 비행 중') : live ? (nowRef().phase === 'before' ? '출발 ' + dShort(d) : '오늘 탑승') : (PLAN ? (PLAN.nick || '') : 'MIA');
+  const arr = c.wi && c.ls !== undefined ? (c.ls ? toT((toMin(c.ls) - 120 + 1440) % 1440) : '') : toT(Math.max(toMin(c.s) - (c.pre || 120), 0));
+  const WI = !!c.wi, dT = WI && c.ls !== undefined ? (c.ls ? c.ls + (c.ld < 0 ? '(전날)' : '') : '') : c.s, aT = WI && c.le !== undefined ? (c.le ? c.le + (c.led > 0 ? '(다음 날)' : c.led < 0 ? '(전날)' : '') : '') : c.e, fDu = WI ? (c.fd ? durTx(c.fd) : '–') : durTx(c.du);   // 12/7 W5 현지 시각·시차 넣은 비행 시간
+  const tag = nw && c === nw.cur ? (CAR || TR ? '지금 이동 중' : '지금 비행 중') : live ? (nowRef().phase === 'before' ? '출발 ' + (c.fdt ? dShort({ date: c.fdt }) : dShort(d)) : '오늘 탑승') : (PLAN ? (PLAN.nick || '') : 'MIA');   // 12/7 W5: 전날 출발이면 그 날짜
   const att = top ? 'data-flyday="' + DAYS.indexOf(d) + '" data-fid="' + c.id + '"' : 'data-key="' + c.id + '" data-fixed="1"';
   const ic = CAR ? CAR_SVG : TR ? (c.bus ? BUS_SVG : TRAIN_SVG) : PLANE_SVG, kc = CAR ? ' k' : '';
   // 11/14 D2: 종류별 색 띠(양쪽) · 아이콘 · 머리 글자 / 첫 방문 때만 빛줄기 한 번 / 출발 24시간 안이면 테두리 맥박 + '곧 출발' 줄
@@ -2308,7 +2315,7 @@ function flyCard(d, c, cls, top) {
   const dep = !tbd && c.s ? dateOfDay(d).getTime() + toMin(c.s) * 60000 : 0, left = live && dep ? Math.ceil((dep - clock().getTime()) / 60000) : 0, soon = left > 0 && left <= 1440;
   const sheen = live && !st.sheenDone; if (live) st.sheenDone = true;
   const ban = soon ? '<div class="ban"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="one">곧 출발 · ' + durTx(left) + ' 남음</span></div>' : '';
-  const open = '<div class="pass flycard glass has-band ' + tc + (cls || '') + (soon ? ' soon' : '') + (sheen ? ' sheen1' : '') + '" ' + att + ' role="button" tabindex="0"><i class="band l"></i><i class="band r"></i>' + ban;
+  const open = '<div class="pass flycard glass has-band ' + tc + (c.wi ? ' wi' : '') + (cls || '') + (soon ? ' soon' : '') + (sheen ? ' sheen1' : '') + '" ' + att + ' role="button" tabindex="0"><i class="band l"></i><i class="band r"></i>' + ban;
   const hdL = '<div class="lbl"><span class="eyebrow lt">' + lbl + '</span><span class="eyebrow' + (live ? ' live-tag' : '') + '">' + esc(tag) + '</span></div>';
   const code = (i) => '<div class="code' + kc + '">' + esc(c.fly[i]) + '</div>';
   const pl = tx => plLine('', tx);
@@ -2331,11 +2338,11 @@ function flyCard(d, c, cls, top) {
   }
   return open
     + '<div class="hd">' + hdL
-    + '<div class="route"><div><div class="code">' + c.fly[0] + '</div>' + plLine(pnOf(c, 1), c.s) + '</div>'
-    + '<div class="plane' + (TR ? ' tr' : '') + '">' + ic + '<small>' + durTx(c.du) + '</small></div>'
-    + '<div class="to"><div class="code">' + c.fly[2] + '</div>' + plLine(pnOf(c, 3), c.e) + '</div></div></div>'
+    + '<div class="route"><div><div class="code">' + esc(c.fly[0]) + '</div>' + plLine(pnOf(c, 1), dT) + '</div>'
+    + '<div class="plane' + (TR ? ' tr' : '') + '">' + ic + '<small>' + fDu + '</small></div>'
+    + '<div class="to"><div class="code">' + esc(c.fly[2]) + '</div>' + plLine(pnOf(c, 3), aT) + '</div></div></div>'
     + '<div class="perf"></div>'
-    + '<div class="fields"><div class="fld"><span>날짜</span><b>' + d.date + '</b></div><div class="fld"><span>' + (TR ? (c.bus ? '터미널 도착' : '역 도착') : '공항 도착') + '</span><b>' + arr + '까지</b></div><div class="fld"><span>' + (c.fno ? (TR ? '열차' : '편명') : TR ? '소요' : '비행') + '</span><b>' + (c.fno ? esc((TR && c.line ? lnS(c.line) + ' ' : '') + c.fno) : durTx(c.du)) + '</b></div></div></div>';
+    + '<div class="fields"><div class="fld"><span>날짜</span><b>' + (c.fdt || d.date) + '</b></div><div class="fld"><span>' + (TR ? (c.bus ? '터미널 도착' : '역 도착') : '공항 도착') + '</span><b>' + (arr ? arr + '까지' : '–') + '</b></div><div class="fld"><span>' + (c.fno ? (TR ? '열차' : '편명') : TR ? '소요' : '비행') + '</span><b>' + (c.fno ? esc((TR && c.line ? lnS(c.line) + ' ' : '') + c.fno) : fDu) + '</b></div></div></div>';
 }
 // 11/15 #24: 시각 미정인 날 = 블록이 왜 순서만 있는지 한 줄 안내
 function tbdNote(d) {
@@ -2379,7 +2386,7 @@ function blocks(d) {
     if (!b.length) return;
     h += '<div class="band"><div class="bh"><b>' + (d.tbd ? '가는 순서' : PIECE[bi]) + '</b><span>' + (d.tbd ? '' : b[0].s) + '</span>' + (hint ? '<em class="dhint">' + DRAG_IC + (d.tbd ? '꾹 눌러 끌면 순서 이동' : '꾹 눌러 끌면 시간 이동') + '</em>' : '') + '</div><div class="tiles">'; hint = false;
     b.forEach(c => {
-      if (c.fly) { h += '<button class="tile flyref fix wide" data-key="' + c.id + '" data-fixed="1" style="flex-grow:' + c.du + '"><span class="t">' + (d.tbd ? '<span class="ord">' + (b.indexOf(c) + 1) + '번째</span>' : c.s) + '<span class="sp"></span>' + rideTi(c) + '</span><span class="n one">' + flyHtml(c, 0, 2) + '</span></button>'; return; }
+      if (c.fly) { h += '<button class="tile flyref fix wide" data-key="' + c.id + '" data-fixed="1" style="flex-grow:' + (c.wi ? Math.min(c.du, 150) : c.du) + '"><span class="t">' + (d.tbd ? '<span class="ord">' + (b.indexOf(c) + 1) + '번째</span>' : fdp(c)) + '<span class="sp"></span>' + rideTi(c) + '</span><span class="n one">' + flyHtml(c, 0, 2) + '</span></button>'; return; }
       const fx = fixedOf(c), isNow = nw && c === nw.cur, pills = (isNow ? '<span class="now-pill">지금</span>' : '') + memoBadge(c);
       h += '<button class="tile ' + c.k + (fx ? ' fix' : '') + (pills ? ' wide' : '') + (isNow ? ' now-on' : pastOf(nw, c) ? ' past-on' : '') + '" data-key="' + c.id + '"' + (fx ? ' data-fixed="1"' : '') + ' style="flex-grow:' + Math.max(30, c.du) + '">'
         + '<span class="t">' + dotHtml(d, c) + (d.tbd ? '<span class="ord">' + (b.indexOf(c) + 1) + '번째</span>' : c.s) + '<span class="sp"></span>' + (pills ? '<span class="pills">' + pills + '</span>' : '') + themeIc(c) + '</span>'
@@ -3054,7 +3061,7 @@ function memoOf(key) {
 // 비행기·열차·차 시각 고치기 (카드를 누르면 시트 맨 위): 비행기 = 편명·출발·도착 / 열차 = 출발·도착 / 차 = 출발(도착은 자동 계산)
 function rideEditHtml(d, c) {
   const CAR = isCar(c), TR = c.ride === 'train', tb = !!d.tbd, hh = x => String(x).slice(0, 5);
-  const dep = tb ? '' : hh(c.s), arr = tb ? '' : hh(c.e);
+  const dep = tb ? '' : c.wi && c.ls !== undefined ? c.ls : hh(c.s), arr = tb ? '' : c.wi && c.le !== undefined ? c.le : hh(c.e);   // 12/7 W5 = 현지 시각
   const row = (l, inner) => '<div class="row2 wl"><span>' + l + '</span>' + inner + '</div>';
   const dd = dateOfDay(d), iso = ymdOf(dd);   // 12/2 리뷰: 24시간 더하기 = 서머타임 끝나는 날 하루 어긋남(해외 기기)
   const tf = (k, lab, v) => '<label class="tmw"><span class="tml">' + lab + '</span><input class="tm" data-rf="' + k + '" inputmode="numeric" pattern="[0-9:]*" maxlength="5" placeholder="--:--" autocomplete="off" value="' + v + '" aria-label="' + lab + ' 시각 (숫자 4자리)"></label>';   // 11/20: 시작 화면과 같은 시각 칸
@@ -3522,7 +3529,7 @@ function fixNotes(d, c) {
 // 엔진 입력 = PLAN.inp (없는 옛 일정은 유형·날짜·도시로 복원). 다른 날·메모(같은 장소)·여행 메모는 그대로
 function loadGen(cb) {
   if (window.GABOJA_GEN) { loadGD(() => cb(window.GABOJA_GEN)); return; }
-  loadGD(() => { try { fetch('gen.js?v=24').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
+  loadGD(() => { try { fetch('gen.js?v=25').then(r => r.arrayBuffer()).then(b => { (0, eval)(new TextDecoder('utf-8').decode(b)); cb(window.GABOJA_GEN || null); }).catch(() => cb(null)); } catch (_) { cb(null); } });
 }
 let regenBusy = false;
 function regenDay(d, c, dep, arr, fno, done0) {
@@ -3584,7 +3591,7 @@ function rideSave() {
   if (!/^\d{1,2}:\d{2}$/.test(dep)) return bad('출발 시각을 입력해 주세요');
   if (!CAR && !/^\d{1,2}:\d{2}$/.test(arr)) return bad('도착 시각을 입력해 주세요');
   const dep1 = toMin(dep), du1 = CAR ? carDurAt(c, dep1) : (toMin(arr) >= dep1 ? toMin(arr) - dep1 : toMin(arr) + 1440 - dep1);
-  if (du1 < 10 || du1 > 18 * 60) return bad('출발·도착 시각을 다시 확인해 주세요');
+  if (!c.wi && (du1 < 10 || du1 > 18 * 60)) return bad('출발·도착 시각을 다시 확인해 주세요');   // 12/7 W5 해외 구간은 시차 때문에 현지 시각 차가 비행 시간이 아님(엔진이 시간대로 계산)
   const wasTbd = !!d.tbd, wasDflt = !!(c.car && c.car.dflt), same = !wasTbd && !wasDflt && dep1 === toMin(c.o) && du1 === c.du && (c.fno || '') === fno;
   if (same) { closeAll(); toast('바뀐 것 없음'); return; }
   if (!CAR && c.ride !== 'train' && PLAN && (d.no === 1 || d.no === DAYS.length)) {
