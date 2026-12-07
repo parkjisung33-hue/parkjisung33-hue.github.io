@@ -105,27 +105,58 @@
   .toc em{display:block;font-style:normal;color:var(--tx2);margin-top:0.32cqw;font-size:0.8cqw;
     letter-spacing:0.01em;line-height:1.45}
   .toc .row{cursor:pointer}
-  .toc .row:hover b{color:var(--red)}
+  .toc b{transition:color .3s ease}
+  .toc .row:hover b,.toc .row.on b{color:var(--red)}
+  .toc.has .row:not(.on) em{display:none}
+  .toc .row.rev em{animation:fadein .5s ease both}
   .hint{margin-top:auto;font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;
     text-transform:uppercase;color:var(--tx2)}
 
-  /* right: two category cards (4:5) */
-  .cats{flex:0 0 auto;width:58cqw;margin-left:auto;display:grid;
-    grid-template-columns:repeat(2,28cqw);justify-content:space-between;align-content:start}
-  .cat{cursor:pointer;display:flex;flex-direction:column}
-  .cat__img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#2a2a2a}
+  /* right area: two covers (3:4) -> when a project opens, one big image */
+  .R{flex:0 0 auto;width:58cqw;margin-left:auto;position:relative}
+  .covers{display:flex;gap:2.2cqw;justify-content:flex-end}
+  .covers.off{display:none}
+  .covers.back .cat{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 80ms)}
+  .cat{width:17cqw;cursor:pointer;display:flex;flex-direction:column;margin:0}
+  .cat__img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#2a2a2a}
   .cat__img img{width:100%;height:100%;object-fit:cover;display:block;
-    transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .cat:hover .cat__img img{transform:scale(1.035)}
-  .cats.has-open .cat:not(.on) .cat__img img{filter:grayscale(1) brightness(.82);opacity:.55}
-  .cat__cap{margin-top:0.8cqw;display:flex;justify-content:space-between;align-items:baseline;
+  .cat__cap{margin-top:0.8cqw;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;
     font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2)}
   .cat__cap b{color:var(--tx);font-weight:700;font-size:0.82cqw;letter-spacing:0.12em}
   .cat__cap .n{color:var(--red);margin-right:0.7cqw}
-  .cat__cap .tog{color:var(--red);white-space:nowrap}
+  .cat__cap .tog{color:var(--red)}
   .cat__cap .tog::before{content:"+ OPEN"}
-  .cat.on .cat__cap .tog::before{content:"\2013  CLOSE"}
 
+  /* thumbnails that open under the selected project's text */
+  .tth{position:relative;margin-top:1.1cqw;transition:opacity .34s ease,transform .34s ease}
+  .tth.out{opacity:0;transform:translateY(12px)}
+  .tth .ph{margin:0;cursor:pointer}
+  .tth .ph img{display:block;width:100%;height:100%;object-fit:cover;background:#2a2a2a;
+    opacity:.55;transition:opacity .2s ease}
+  .tth .ph:hover img,.tth .ph.on img{opacity:1}
+  .tth--g{display:grid;grid-template-columns:repeat(3,6cqw);gap:0.6cqw}
+  .tth--g .ph img{aspect-ratio:4/5;height:auto}
+  .tth--v{height:21cqw}
+  .lab{font-family:var(--mono);letter-spacing:0.14em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+  @keyframes sink{to{opacity:0;transform:translateY(16px)}}
+  @keyframes fadein{from{opacity:0}}
+
+  /* big image in the right area */
+  .big{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:0.9cqw;padding:3.4cqw 0 1cqw}
+  .big.on{display:flex;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .big.out{animation:sink .34s ease both}
+  .big img{max-width:80%;max-height:min(calc(100% - 2.4cqw),34cqw);object-fit:contain;display:block;cursor:pointer}
+  .big__cap{font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx2)}
+  .big__cap .n{color:var(--red);margin-right:0.8cqw}
+  .big__x{position:absolute;top:0;right:0;background:none;border:0;cursor:pointer;color:var(--tx);opacity:.55;
+    font-family:var(--mono);font-size:1.4cqw;line-height:1;transition:opacity .2s ease}
+  .big__x:hover{opacity:1}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   /* footer */
   .sh__foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.6cqw;
     font-family:var(--mono);font-size:0.6cqw;letter-spacing:0.08em;
@@ -135,66 +166,6 @@
   .sh__foot .col span{display:block}
   .sh__foot .col span:first-child{color:var(--red)}
   .sh__foot .right{text-align:right}
-
-  /* ===== drawer: gallery that unfolds under the sheet ===== */
-  .drawer{position:relative;z-index:1;container-type:inline-size;padding:0 var(--pad);
-    scroll-margin-top:clamp(40px,3.6vw,72px);   /* keep the pane head clear of the fixed theme toggle */
-    display:none}
-  .drawer.open{display:block}
-  /* unfold: images rise in one after another (--i set by script) */
-  .pane.on .ph,.pane.on .grp__lab,.pane.on .cap{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
-    animation-delay:calc(var(--i,0) * 40ms)}
-  .pane.on .pane__head{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-  @media (prefers-reduced-motion:reduce){.pane.on *{animation:none!important}}
-  .pane{display:none;padding:3.2cqw 0 4.4cqw;border-top:1px solid color-mix(in srgb,var(--tx2) 35%,transparent)}
-  .pane.on{display:block}
-  .pane__head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.6cqw}
-  .pane__title{font-family:var(--sans);font-weight:800;font-size:3.2cqw;letter-spacing:-.03em;
-    line-height:.8;text-transform:uppercase;color:var(--red)}
-  [data-theme="light"] .pane__title{color:var(--tx)}
-  .pane__meta{font-family:var(--mono);font-size:0.66cqw;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--tx2);text-align:right;line-height:1.7}
-  .pane__meta a{color:var(--red);text-decoration:none}
-  .pane__meta a:hover{text-decoration:underline}
-  .pane__x{background:none;border:0;cursor:pointer;color:var(--tx);opacity:.55;font-family:var(--mono);
-    font-size:1.6cqw;line-height:1;margin-left:2cqw;transition:opacity .2s ease}
-  .pane__x:hover{opacity:1}
-  .grp{margin-top:2.6cqw}
-  .grp:first-of-type{margin-top:0}
-  .grp__lab{font-family:var(--mono);font-size:0.62cqw;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--red);margin-bottom:0.9cqw}
-  /* justified row: every item gets width in proportion to its aspect ratio (--a) -> equal heights */
-  .jrow{display:flex;gap:0.9cqw;align-items:flex-start}
-  .jrow > *{flex:var(--a) 1 calc(var(--g,0) * 0.9cqw);min-width:0}   /* --g = inner gaps of a nested row, so all images end up the same height */
-  .jrow .sub{display:flex;flex-direction:column}
-  .jrow .sub .jrow{gap:0.9cqw}
-  .join{display:flex;gap:0}
-  .join > figure{flex:var(--a) 1 0;min-width:0}
-  .ph{margin:0;cursor:zoom-in}
-  .ph img{width:100%;aspect-ratio:var(--a);object-fit:cover;display:block;background:#2a2a2a;
-    transition:filter .25s ease}
-  .ph:hover img{filter:brightness(1.06)}
-  .ph figcaption,.cap{margin-top:0.6cqw;font-family:var(--mono);font-size:0.56cqw;letter-spacing:0.13em;
-    text-transform:uppercase;color:var(--tx2)}
-  .join .ph figcaption{display:none}
-  .gap-l{margin-left:2.2cqw}
-
-  /* ===== full-screen viewer ===== */
-  .lb{position:fixed;inset:0;z-index:9000;background:var(--paper);display:none;
-    flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:zoom-out}
-  .lb.open{display:flex}
-  .lb img{max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;display:block}
-  .lb__cap{font-family:var(--mono);color:var(--tx2);font-size:clamp(10px,.72vw,13px);
-    letter-spacing:0.14em;text-transform:uppercase;text-align:center}
-  .lb__nav{position:absolute;top:0;bottom:0;width:18vw;background:none;border:0;cursor:pointer;
-    color:var(--tx);opacity:.4;font-family:var(--mono);font-size:clamp(18px,1.6vw,30px);transition:opacity .2s ease}
-  .lb__nav:hover{opacity:1}
-  .lb__prev{left:0;text-align:left;padding-left:var(--pad)}
-  .lb__next{right:0;text-align:right;padding-right:var(--pad)}
-  .lb__x{position:absolute;top:clamp(15px,2.1vw,40px);left:var(--pad);background:none;border:0;cursor:pointer;
-    color:var(--tx);opacity:.55;font-family:var(--mono);font-size:clamp(16px,1.4vw,26px);line-height:1}
-  .lb__x:hover{opacity:1}
 
   /* ===== black/white theme toggle (POSITIVE / NEGATIVE) — fixed top-right ===== */
   .theme-tog{position:fixed;top:clamp(15px,2.1vw,40px);right:var(--pad);z-index:10000;
@@ -206,7 +177,6 @@
     border-bottom:1.5px solid transparent;padding-bottom:2px;line-height:1}
   .theme-tog .opt.on{color:var(--red);border-bottom-color:var(--red)}
   .theme-tog .sep{color:var(--tx2);opacity:.5;font-weight:400}
-  .lb.open ~ .theme-tog{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -224,16 +194,23 @@
     <div class="sh__main">
       <div class="sh__left">
         <h1 class="sh__title">AI</h1>
-        <div class="toc">
-          <span class="n">01</span><span class="row" data-open="gshock"><b>G-SHOCK</b> <i>AI Image · Contest Entry</i><em>&ldquo;Santa's Day&rdquo; — a four-image series made for the G-SHOCK AI image contest (Dec 2026), plus two single product cuts. Generated with AI image models; each watch was rebuilt on a grey stand-in and composited back so the dial and logo match the real product</em></span>
-          <span class="n">02</span><span class="row" data-open="vztr"><b>VZTR</b> <i><a href="https://vztr.app" target="_blank" rel="noopener">Travel Planner · vztr.app ↗</a></i><em>Solo project, from idea to launch (Dec 2026) — service planning, brand, UI/UX and AI-assisted development with Claude Code. A personality-based itinerary engine with 1,375 places across 19 cities in Korea &amp; Japan, in four languages</em></span>
+        <div class="toc" id="toc">
+          <span class="n">01</span><span class="row" data-open="gshock"><b>G-SHOCK</b> <i>AI Image · Contest Entry</i><em>&ldquo;Santa's Day&rdquo; — a series of 4 plus 2 product cuts for the G-SHOCK AI image contest (Dec 2026). The real watch is composited back in, so the dial and logo match exactly</em></span>
+          <span class="n">02</span><span class="row" data-open="vztr"><b>VZTR</b> <i>AI App Development · <a href="https://vztr.app" target="_blank" rel="noopener">vztr.app ↗</a></i><em>A personality-based travel planner, built solo with Claude Code — planning, brand, UI/UX and launch (Dec 2026). 1,375 places · 19 cities in Korea &amp; Japan · 4 languages</em></span>
         </div>
-        <p class="hint">Select a project to open its gallery &darr;</p>
+        <p class="hint">Select a project to open its gallery</p>
       </div>
 
-      <div class="cats" id="cats">
-        <figure class="cat" data-open="gshock"><div class="cat__img"><img src="assets/ai/cover_gshock_t.jpg" alt="G-SHOCK — Santa's Day, sleigh"></div><figcaption class="cat__cap"><span><span class="n">01</span><b>G-SHOCK</b> &nbsp;Santa's Day</span><span class="tog"></span></figcaption></figure>
-        <figure class="cat" data-open="vztr"><div class="cat__img"><img src="assets/ai/cover_vztr_t.jpg" alt="VZTR — Pack your personality"></div><figcaption class="cat__cap"><span><span class="n">02</span><b>VZTR</b> &nbsp;Travel Planner</span><span class="tog"></span></figcaption></figure>
+      <div class="R" id="R">
+        <div class="covers" id="covers">
+          <figure class="cat" data-open="gshock" style="--i:0"><div class="cat__img"><img src="assets/ai/cover_gshock_t.jpg" alt="G-SHOCK — Santa's Day, sleigh"></div><figcaption class="cat__cap"><span><span class="n">01</span><b>G-SHOCK</b> &nbsp;Santa's Day</span><span class="tog"></span></figcaption></figure>
+          <figure class="cat" data-open="vztr" style="--i:1"><div class="cat__img"><img src="assets/ai/cover_vztr_t.jpg" alt="VZTR — travel planner"></div><figcaption class="cat__cap"><span><span class="n">02</span><b>VZTR</b> &nbsp;Travel Planner</span><span class="tog"></span></figcaption></figure>
+        </div>
+        <div class="big" id="big" aria-hidden="true">
+          <button class="big__x" id="bigX" aria-label="Close">&times;</button>
+          <img id="bigImg" alt="">
+          <p class="big__cap" id="bigCap"></p>
+        </div>
       </div>
     </div>
 
@@ -254,64 +231,6 @@
       </div>
     </div>
   </section>
-
-  <section class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer__in">
-
-      <div class="pane" id="pane-gshock">
-        <div class="pane__head">
-          <h2 class="pane__title">G-SHOCK</h2>
-          <div style="display:flex;align-items:flex-end"><p class="pane__meta">AI Image · Contest Entry<br>Dec 2026 · 6 images</p><button class="pane__x" aria-label="Close">&times;</button></div>
-        </div>
-        <div class="jrow">
-          <div class="sub" style="--a:3.2;--g:3">
-            <p class="grp__lab">Santa's Day — series of 4</p>
-            <div class="jrow">
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g1_t.jpg" data-full="assets/ai/gshock/g1.jpg" loading="lazy" alt=""><figcaption>01 &nbsp;Sleigh</figcaption></figure>
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g2_t.jpg" data-full="assets/ai/gshock/g2.jpg" loading="lazy" alt=""><figcaption>02 &nbsp;Ironing</figcaption></figure>
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g3_t.jpg" data-full="assets/ai/gshock/g3.jpg" loading="lazy" alt=""><figcaption>03 &nbsp;Delivery</figcaption></figure>
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g4_t.jpg" data-full="assets/ai/gshock/g4.jpg" loading="lazy" alt=""><figcaption>04 &nbsp;Beach</figcaption></figure>
-            </div>
-          </div>
-          <div class="sub gap-l" style="--a:1.6;--g:1">
-            <p class="grp__lab">Single cuts</p>
-            <div class="jrow">
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g5_t.jpg" data-full="assets/ai/gshock/g5.jpg" loading="lazy" alt=""><figcaption>05 &nbsp;Yellow · Press</figcaption></figure>
-              <figure class="ph" style="--a:.8"><img src="assets/ai/gshock/g6_t.jpg" data-full="assets/ai/gshock/g6.jpg" loading="lazy" alt=""><figcaption>06 &nbsp;Silver · Laid out</figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pane" id="pane-vztr">
-        <div class="pane__head">
-          <h2 class="pane__title">VZTR</h2>
-          <div style="display:flex;align-items:flex-end"><p class="pane__meta">Travel Planner · Solo Project<br><a href="https://vztr.app" target="_blank" rel="noopener">vztr.app ↗</a></p><button class="pane__x" aria-label="Close">&times;</button></div>
-        </div>
-        <div class="grp">
-          <p class="grp__lab">App — store screens</p>
-          <div class="jrow" id="vApp"></div>
-        </div>
-        <div class="grp">
-          <p class="grp__lab">Instagram — feed &amp; carousel</p>
-          <div class="jrow" id="vCar"></div>
-        </div>
-        <div class="grp">
-          <p class="grp__lab">Social — English</p>
-          <div class="jrow" id="vSns"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="lb" id="lb" aria-hidden="true">
-    <button class="lb__x" aria-label="Close">&times;</button>
-    <button class="lb__nav lb__prev" aria-label="Previous">&larr;</button>
-    <img id="lbImg" src="" alt="">
-    <p class="lb__cap" id="lbCap"></p>
-    <button class="lb__nav lb__next" aria-label="Next">&rarr;</button>
-  </div>
 
   <button class="theme-tog" id="themeTog" aria-label="Toggle positive / negative theme">
     <span class="opt" data-v="light">POSITIVE</span>
@@ -339,68 +258,99 @@
   });
 })();
 (function(){
-  /* ---- fill galleries ---- */
-  function fig(base,a,cap){
-    return '<figure class="ph" style="--a:'+a+'"><img src="assets/ai/vztr/'+base+'_t.jpg" data-full="assets/ai/vztr/'+base+'.jpg" loading="lazy" alt=""><figcaption>'+cap+'</figcaption></figure>';
-  }
-  var app=['Intro','Type Test','Result','16 Types','Travel Match','Itinerary','Boarding Pass','Pick &amp; Save','Next Step','Cities &amp; Languages'];
-  document.getElementById('vApp').innerHTML=app.map(function(c,i){
-    var k=('0'+(i+1)).slice(-2); return fig('app'+k,'.4603',k+' &nbsp;'+c);}).join('');
-  document.getElementById('vCar').innerHTML=
-    fig('car1','.8','01 &nbsp;Result')+fig('car2','.8','02 &nbsp;Boarding Pass')+fig('car3','.8','03 &nbsp;Travel Match')+
-    '<div class="sub" style="--a:2.4"><div class="join">'+
-      fig('car4','.8','04 &nbsp;16 Types · Carousel 1/3')+fig('car5','.8','05 &nbsp;16 Types · Carousel 2/3')+fig('car6','.8','06 &nbsp;16 Types · Carousel 3/3')+
-    '</div><p class="cap">04–06 &nbsp;16 Types · one carousel, 3 slides</p></div>';
-  var sns=[['sns1','1.7778','Boarding Pass · 16:9'],['sns2','1','Type Test · 1:1'],['sns3','.5625','Character · 9:16'],
-           ['sns4','.5625','On-Trip Guide · 9:16'],['sns5','1','Travel Match · 1:1'],['sns6','1.7778','16 Types · 16:9']];
-  document.getElementById('vSns').innerHTML=sns.map(function(s){return fig(s[0],s[1],s[2]);}).join('');
+  /* ---- data ---- */
+  var A='assets/ai/';
+  function it(d,f,a,c,j){return {d:d,f:f,a:a,c:c,j:j||0};}
+  var G=[['g1','Sleigh'],['g2','Ironing'],['g3','Delivery'],['g4','Beach'],['g5','Yellow · Press'],['g6','Silver · Laid out']]
+        .map(function(x,i){return it('gshock',x[0],.8,(i<4?"Santa's Day · ":'Single cut · ')+x[1]);});
+  var VS=[
+    {lab:'App — store screens',gm:1.8,items:['Intro','Type Test','Result','16 Types','Travel Match','Itinerary','Boarding Pass','Pick &amp; Save','Next Step','Cities &amp; Languages']
+      .map(function(c,i){var k=('0'+(i+1)).slice(-2);return it('vztr','app'+k,.4603,'App · '+c);})},
+    {lab:'Instagram — feed &amp; carousel',items:[it('vztr','car1',.8,'Instagram · Result'),it('vztr','car2',.8,'Instagram · Boarding Pass'),it('vztr','car3',.8,'Instagram · Travel Match'),
+      it('vztr','car4',.8,'Instagram · 16 Types 1/3'),it('vztr','car5',.8,'Instagram · 16 Types 2/3',1),it('vztr','car6',.8,'Instagram · 16 Types 3/3',1)]},
+    {lab:'Social — English',items:[it('vztr','sns1',1.7778,'Social · Boarding Pass 16:9'),it('vztr','sns2',1,'Social · Type Test 1:1'),it('vztr','sns3',.5625,'Social · Character 9:16'),
+      it('vztr','sns4',.5625,'Social · On-Trip Guide 9:16'),it('vztr','sns5',1,'Social · Travel Match 1:1'),it('vztr','sns6',1.7778,'Social · 16 Types 16:9')]}];
+  function thumb(x){return A+x.d+'/'+x.f+'_t.jpg';}
+  function full(x){return A+x.d+'/'+x.f+'.jpg';}
 
-  /* ---- open / close a category ---- */
-  var drawer=document.getElementById('drawer'), cats=document.getElementById('cats'), cur=null;
-  function open(key){
-    if(cur===key){ close(); return; }
-    cur=key;
-    document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id==='pane-'+key); });
-    document.querySelectorAll('.cat').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-open')===key); });
-    cats.classList.add('has-open');
-    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
-    var n=0; document.querySelectorAll('#pane-'+key+' .ph, #pane-'+key+' .grp__lab, #pane-'+key+' .cap').forEach(function(el){ el.style.setProperty('--i', n++); });
-    requestAnimationFrame(function(){ drawer.scrollIntoView({behavior:'smooth',block:'start'}); });
+  /* ---- VZTR thumbnails: each section split into 1-3 balanced rows, one shared image height, as big as fits ---- */
+  function split(items,r){if(r<=1)return [items];var tot=items.reduce(function(a,x){return a+x.a;},0),rows=[[]],acc=0,k=1;
+    items.forEach(function(x){if(rows.length<r&&acc>=tot*k/r-x.a/2&&rows[rows.length-1].length&&!x.j){rows.push([]);k++;}rows[rows.length-1].push(x);acc+=x.a;});return rows;}
+  function fitV(box,secs,anim){
+    var W=box.clientWidth,H=box.clientHeight,gap=Math.round(W*.016),rg=Math.round(W*.022),ig=Math.round(gap*1.1),
+        fs=Math.max(9,Math.round(W*.016)),labH=Math.round(fs*2.2);
+    function evalR(rs){var rows=[];secs.forEach(function(s,si){split(s.items,rs[si]).forEach(function(r,ri){rows.push({s:si,first:!ri,items:r});});});
+      var h=(H-secs.length*labH-(secs.length-1)*rg-(rows.length-secs.length)*ig)/rows.length;
+      rows.forEach(function(r){var g=gap*(secs[r.s].gm||1),sa=0,n=0;r.items.forEach(function(x,i){sa+=x.a;if(i&&!x.j)n++;});h=Math.min(h,(W-n*g)/sa);});
+      return {h:h,rows:rows};}
+    var best=null,rs=secs.map(function(){return 1;});
+    (function rec(i){if(i===secs.length){var e=evalR(rs);if(!best||e.h>best.h+.5)best=e;return;}
+      for(var r=1;r<=Math.min(3,secs[i].items.length);r++){rs[i]=r;rec(i+1);}})(0);
+    var h=Math.floor(best.h),out=[],idx=0,html='',rc=anim?' rise':'';
+    best.rows.forEach(function(r,ri){var s=secs[r.s],g=Math.round(gap*(s.gm||1));
+      if(r.first)html+=(ri?'</div>':'')+'<div style="margin-top:'+(ri?rg:0)+'px"><p class="lab'+rc+'" style="font-size:'+fs+'px;height:'+labH+'px;--i:'+idx+'">'+s.lab+'</p>';
+      html+='<div style="display:flex;align-items:flex-start;'+(r.first?'':'margin-top:'+ig+'px')+'">';
+      r.items.forEach(function(x,i){html+='<figure class="ph'+rc+'" data-k="'+idx+'" style="--i:'+idx+';width:'+Math.round(x.a*h)+'px;margin-left:'+(i&&!x.j?g:0)+'px">'+
+        '<img src="'+thumb(x)+'" alt="" style="height:'+h+'px"></figure>';out.push(x);idx++;});
+      html+='</div>';});
+    box.innerHTML=html+'</div>';return out;
+  }
+
+  /* ---- open / close ---- */
+  var toc=document.getElementById('toc'),covers=document.getElementById('covers'),big=document.getElementById('big'),
+      bigImg=document.getElementById('bigImg'),bigCap=document.getElementById('bigCap'),cur=null,busy=false,shown=[],idx=0;
+  function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+  function show(i){if(!shown.length)return;idx=(i+shown.length)%shown.length;var x=shown[idx],n=shown.length;
+    bigImg.src=full(x);
+    bigCap.innerHTML='<span class="n">'+('0'+(idx+1)).slice(-2)+' / '+('0'+n).slice(-2)+'</span>'+x.c;
+    document.querySelectorAll('.tth .ph').forEach(function(f){f.classList.toggle('on',+f.getAttribute('data-k')===idx);});}
+  function build(box,k,anim){
+    if(k==='gshock'){box.innerHTML=G.map(function(x,i){return '<figure class="ph'+(anim?' rise':'')+'" data-k="'+i+'" style="--i:'+i+'"><img src="'+thumb(x)+'" alt=""></figure>';}).join('');return G;}
+    return fitV(box,VS,anim);
+  }
+  function open(k){
+    if(busy)return;
+    if(cur===k){close();return;}
+    cur=k;
+    document.querySelectorAll('.tth').forEach(function(t){t.remove();});
+    toc.classList.add('has');
+    toc.querySelectorAll('.row').forEach(function(r){r.classList.remove('rev');r.classList.toggle('on',r.getAttribute('data-open')===k);});
+    var box=document.createElement('div');box.className='tth tth--'+(k==='gshock'?'g':'v');
+    toc.querySelector('.row[data-open="'+k+'"]').appendChild(box);
+    shown=build(box,k,true);
+    covers.classList.remove('back');covers.classList.add('off');
+    big.classList.remove('out');restart(big,'on');big.setAttribute('aria-hidden','false');
+    show(0);
   }
   function close(){
-    cur=null; cats.classList.remove('has-open');
-    document.querySelectorAll('.cat').forEach(function(c){ c.classList.remove('on'); });
-    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
-    window.scrollTo({top:0,behavior:'smooth'});
+    if(!cur||busy)return;busy=true;
+    var t=document.querySelector('.tth');if(t)t.classList.add('out');
+    big.classList.add('out');
+    setTimeout(function(){
+      if(t)t.remove();
+      toc.querySelectorAll('.row').forEach(function(r){if(!r.classList.contains('on'))r.classList.add('rev');r.classList.remove('on');});
+      toc.classList.remove('has');
+      big.classList.remove('on','out');big.setAttribute('aria-hidden','true');bigImg.removeAttribute('src');
+      covers.classList.remove('off');restart(covers,'back');
+      cur=null;shown=[];busy=false;
+    },340);
   }
-  document.querySelectorAll('[data-open]').forEach(function(el){
-    el.addEventListener('click',function(e){ if(e.target.closest('a')) return; open(el.getAttribute('data-open')); });
-  });
-  document.querySelectorAll('.pane__x').forEach(function(b){ b.addEventListener('click',close); });
-
-  /* ---- full-screen viewer ---- */
-  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), list=[], idx=0;
-  function show(i){
-    idx=(i+list.length)%list.length; var f=list[idx];
-    lbImg.src=f.querySelector('img').getAttribute('data-full');
-    var c=f.querySelector('figcaption'); lbCap.innerHTML=c?c.innerHTML:'';
-  }
+  document.addEventListener('mouseover',function(e){var f=e.target.closest('.tth .ph');if(f)show(+f.getAttribute('data-k'));});
   document.addEventListener('click',function(e){
-    var f=e.target.closest('.pane .ph'); if(!f) return;
-    list=[].slice.call(f.closest('.pane').querySelectorAll('.ph'));
-    show(list.indexOf(f)); lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
-  });
-  function lbClose(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbImg.src=''; }
-  lb.addEventListener('click',function(e){
-    if(e.target.closest('.lb__prev')){ show(idx-1); return; }
-    if(e.target.closest('.lb__next')){ show(idx+1); return; }
-    lbClose();
+    var t=e.target;
+    if(t.closest('a[href]')||t.closest('.theme-tog'))return;
+    var f=t.closest('.tth .ph');if(f){show(+f.getAttribute('data-k'));return;}
+    if(cur&&t===bigImg){show(idx+1);return;}
+    if(t.closest('.big__x')){close();return;}
+    var o=t.closest('[data-open]');if(o){open(o.getAttribute('data-open'));return;}
+    if(cur)close();   /* anywhere else closes, same as × */
   });
   document.addEventListener('keydown',function(e){
-    if(lb.classList.contains('open')){
-      if(e.key==='Escape') lbClose(); else if(e.key==='ArrowLeft') show(idx-1); else if(e.key==='ArrowRight') show(idx+1);
-    }else if(e.key==='Escape' && cur){ close(); }
+    if(!cur)return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);
   });
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
+    if(cur!=='vztr'||busy)return;var box=document.querySelector('.tth');if(box){shown=fitV(box,VS,false);show(idx);}},150);});
 })();
 </script>
 </body>
